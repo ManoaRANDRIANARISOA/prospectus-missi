@@ -14,7 +14,9 @@
 
 ## Pôle Local Madagascar & Océan Indien (/mg)
 - Study Agent Pro (Écoles & Lycées) : https://missi-innovation.web.app/education/presentation-visuelle
-- Study Home PWA (Homeschooling) : https://missi-innovation.web.app/education/homeschooling-pwa
+- Study Agent — Édition Pédagogie Freinet : https://missi-innovation.web.app/education/study-agent-freinet
+- Study Agent — Édition Pédagogie Montessori : https://missi-innovation.web.app/education/study-agent-montessori
+- Study Home PWA (Instruction en famille / Homeschooling) : https://missi-innovation.web.app/education/homeschooling-pwa
 - ResiPro Suite (Hôtels, Lodges & Restaurants) : https://missi-innovation.web.app/hotellerie/presentation-visuelle | https://missi-innovation.web.app/hotellerie/resipro
 - ERP Société & Commerce (NIF/STAT, TVA 20%, Stocks, Paie CNaPS/IRSA) : https://missi-innovation.web.app/entreprises/erp-societe
 - TourAgent Pro (Tour-Opérateurs & Flotte 4x4) : https://missi-innovation.web.app/tourisme/tour-operator

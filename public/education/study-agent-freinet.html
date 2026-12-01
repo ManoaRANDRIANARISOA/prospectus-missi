@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Study Agent • Édition Pédagogie Freinet &amp; Lien Familles | Missi Innovation</title>
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="index, follow">
   <meta name="description" content="Solution de gestion scolaire, pilotage mobile hors-ligne et espace parent photos sécurisé conçue pour les écoles à pédagogie Freinet à Madagascar.">
   <link rel="canonical" href="https://missi-innovation.web.app/education/study-agent-freinet">
   <link rel="icon" type="image/svg+xml" href="/assets/img/missi_favicon.svg">
@@ -21,11 +21,11 @@
       --ink: #1D1B18;
       --ink-2: #4A443E;
       --ink-muted: #787067;
-      --rust: #A45A3D;
-      --rust-dark: #86442B;
-      --rust-soft: #F6EAE3;
-      --sage: #235E46;
-      --sage-soft: #E8F3EE;
+      --rust: #7B533E;
+      --rust-dark: #5C3C2B;
+      --rust-soft: #EFE6DB;
+      --sage: #3D5241;
+      --sage-soft: #EAEFE9;
       --amber-soft: #FDF3E3;
       --amber: #9C5A14;
       --border: #E6DDD3;
@@ -579,10 +579,53 @@
 
     footer { padding: 24px 0 40px; font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-    /* LIGHTBOX */
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20, 18, 16, 0.92); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    /* LIGHTBOX INTERACTIVE ZOOM & PAN */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(20, 18, 16, 0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 14px 20px; user-select: none;
+    }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .lb-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 96vw; gap: 10px; padding-bottom: 8px;
+    }
+    .lb-controls {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(43, 28, 21, 0.88); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px; padding: 3px 8px;
+    }
+    .lb-btn {
+      background: transparent; border: none; color: #F6F1E9; font-weight: 700; font-size: 13px;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.16); }
+    .lb-close {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px;
+    }
+    .lb-close:hover { background: var(--rust); }
+    #lb-vp {
+      flex: 1; width: 100%; max-width: 96vw; max-height: 82vh; overflow: auto;
+      display: flex; padding: 16px; touch-action: pan-x pan-y;
+    }
+    .lightbox img {
+      display: block; margin: auto; flex-shrink: 0;
+      max-width: 92vw; max-height: 78vh; width: auto; height: auto;
+      border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      cursor: zoom-in;
+      transition: width 0.16s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .lightbox img.is-zoomed { cursor: grab; }
+    #lb-vp.is-panning .lightbox img { cursor: grabbing; transition: none; }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .offer-card, .opt-card, .model-card, .ief-spotlight {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      }
+    }
 
     /* RESPONSIVE */
     @media (max-width: 980px) {
@@ -1119,6 +1162,11 @@
                     <span class="promo-chip">Tarif Partenaire Pilote</span>
                   </div>
                   <div class="big-price">
+                    <span class="num">6 900 000 Ar</span>
+                    <span class="unit">unique</span>
+                  </div>
+                  <div class="mini-terms">
+                    Droit d'usage perpétuel &nbsp;·&nbsp; <strong>6 mois d'hébergement cloud offerts</strong> &nbsp;·&nbsp; Rentabilisé en &lt; 2 ans
                   </div>
                 </div>
               </div>
@@ -1232,14 +1280,17 @@
           </p>
         </div>
 
-        <!-- OPTION PHARE FREINET : HOMESCHOOLING -->
+        <!-- OPTION PHARE FREINET : STUDY HOME -->
         <div class="ief-spotlight">
           <div>
             <span class="pill pill-sage">Option phare • Nouveau relais de revenus</span>
-            <h3>Pôle Homeschooling (Instruction en Famille) à vos couleurs</h3>
+            <h3>Pôle Study Home (Instruction en Famille) à vos couleurs</h3>
             <p>
               Proposez votre pédagogie Freinet à des familles éloignées ou expatriées sous la marque de votre école : plans de travail hebdomadaires, carnet de réussites et suivi à distance — une source de revenus récurrents supplémentaire.
             </p>
+            <div style="margin-top: 12px;">
+              <a href="homeschooling-pwa" class="btn btn-ghost" style="display:inline-flex; align-items:center; gap:6px; font-size:13px;">Découvrir le dossier Study Home PWA →</a>
+            </div>
           </div>
           <div class="ief-mini">
             <div style="display:flex; justify-content:space-between; font-weight:700;">
@@ -1366,20 +1417,38 @@
             <a href="https://wa.me/261347151789?text=Bonjour%2C%20je%20souhaite%20planifier%20une%20d%C3%A9monstration%20de%20Study%20Agent%20%C3%89dition%20Freinet." class="cta-btn-wa" target="_blank" rel="noopener">
               Échanger sur WhatsApp (+261 34 71 517 89)
             </a>
+            <a href="../configurateur?secteur=freinet" class="cta-btn-tel">
+              ⚙️ Simuler votre configuration Freinet sur mesure →
+            </a>
             <span class="cta-meta">Démonstration gratuite • Sur site à Antananarivo ou en visioconférence</span>
           </div>
         </div>
 
         <footer>
           <span>© 2026 Missi Innovation — Solutions Logicielles Métiers • Madagascar</span>
-          <span>Study Agent • Édition Pédagogie Freinet &amp; Lien Familles</span>
+          <span style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="presentation-visuelle" style="text-decoration:underline;">Study Agent Pro</a>
+            <a href="study-agent-montessori" style="text-decoration:underline;">Édition Montessori</a>
+            <a href="homeschooling-pwa" style="text-decoration:underline;">Study Home PWA</a>
+          </span>
         </footer>
       </div>
     </section>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi">
-    <img id="lightbox-img" src="" alt="Capture agrandie">
+    <div class="lb-bar" onclick="event.stopPropagation()">
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" onclick="lbZoomOut()">−</button>
+        <button type="button" class="lb-btn" id="lb-pct" onclick="lbReset()">100%</button>
+        <button type="button" class="lb-btn" onclick="lbZoomIn()">+</button>
+      </div>
+      <span style="font-size:12px; color:#D6D3D1;">Cliquez ou utilisez la molette pour zoomer / glisser</span>
+      <button type="button" class="lb-close" id="lb-close" title="Fermer (Échap)">✕</button>
+    </div>
+    <div id="lb-vp">
+      <img id="lightbox-img" src="" alt="Capture agrandie" draggable="false">
+    </div>
   </div>
 
   <script>
@@ -1405,18 +1474,87 @@
       });
     });
 
-    // Lightbox zoom
+    // Lightbox zoom & pan
     const lb = document.getElementById('lightbox');
+    const lbVp = document.getElementById('lb-vp');
     const lbImg = document.getElementById('lightbox-img');
+    const lbPct = document.getElementById('lb-pct');
+    let lbZoom = 1, lbBaseW = 0, lbDragged = false, lbDown = false, lbStartX = 0, lbStartY = 0, lbScrollL = 0, lbScrollT = 0;
+
+    function lbApply(ax, ay, oldZ) {
+      if (lbPct) lbPct.textContent = Math.round(lbZoom * 100) + '%';
+      if (lbZoom <= 1.02) {
+        lbZoom = 1; lbBaseW = 0;
+        lbImg.style.width = 'auto'; lbImg.style.maxWidth = '92vw'; lbImg.style.maxHeight = '78vh';
+        lbImg.classList.remove('is-zoomed'); lbVp.scrollLeft = 0; lbVp.scrollTop = 0;
+        return;
+      }
+      if (!lbBaseW) {
+        const natW = lbImg.naturalWidth || 900, natH = lbImg.naturalHeight || 600;
+        const maxW = Math.max(240, lbVp.clientWidth - 32), maxH = Math.max(180, lbVp.clientHeight - 32);
+        lbBaseW = Math.max(lbImg.getBoundingClientRect().width || 0, Math.round(natW * Math.min(maxW / natW, maxH / natH, 1.6)));
+      }
+      const r = lbVp.getBoundingClientRect();
+      const rx = typeof ax === 'number' ? ax - r.left : lbVp.clientWidth / 2;
+      const ry = typeof ay === 'number' ? ay - r.top : lbVp.clientHeight / 2;
+      const kx = (lbVp.scrollLeft + rx) / Math.max(1, lbVp.scrollWidth);
+      const ky = (lbVp.scrollTop + ry) / Math.max(1, lbVp.scrollHeight);
+      lbImg.style.maxWidth = 'none'; lbImg.style.maxHeight = 'none';
+      lbImg.style.width = Math.round(lbBaseW * lbZoom) + 'px';
+      lbImg.classList.add('is-zoomed');
+      if (oldZ === 1 && typeof ax !== 'number') {
+        lbVp.scrollLeft = Math.max(0, (lbVp.scrollWidth - lbVp.clientWidth) / 2);
+        lbVp.scrollTop = Math.max(0, (lbVp.scrollHeight - lbVp.clientHeight) / 2);
+      } else {
+        lbVp.scrollLeft = Math.max(0, kx * lbVp.scrollWidth - rx);
+        lbVp.scrollTop = Math.max(0, ky * lbVp.scrollHeight - ry);
+      }
+    }
+    function lbSet(z, x, y) { const o = lbZoom; lbZoom = Math.min(3.5, Math.max(1, Math.round(z * 100) / 100)); lbApply(x, y, o); }
+    window.lbZoomIn = (x, y) => lbSet(lbZoom + 0.4, x, y);
+    window.lbZoomOut = (x, y) => lbSet(lbZoom <= 1.4 ? 1 : lbZoom - 0.4, x, y);
+    window.lbReset = () => lbSet(1);
+
     document.querySelectorAll('.zoomable').forEach(img => {
       img.addEventListener('click', () => {
         lbImg.src = img.src;
         lb.classList.add('open');
+        lbSet(1);
       });
     });
-    lb.addEventListener('click', () => lb.classList.remove('open'));
+    lbImg.addEventListener('click', e => {
+      e.stopPropagation();
+      if (lbDragged) { lbDragged = false; return; }
+      lbSet(lbZoom <= 1.05 ? 1.8 : 1, e.clientX, e.clientY);
+    });
+    lbVp.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (e.deltaY < 0) lbZoomIn(e.clientX, e.clientY); else lbZoomOut(e.clientX, e.clientY);
+    }, { passive: false });
+    lbVp.addEventListener('mousedown', e => {
+      if (e.button !== 0 || lbZoom <= 1) return;
+      lbDown = true; lbDragged = false; lbStartX = e.clientX; lbStartY = e.clientY;
+      lbScrollL = lbVp.scrollLeft; lbScrollT = lbVp.scrollTop; lbVp.classList.add('is-panning');
+    });
+    window.addEventListener('mouseup', () => {
+      if (!lbDown) return;
+      lbDown = false; lbVp.classList.remove('is-panning');
+      setTimeout(() => { lbDragged = false; }, 40);
+    });
+    lbVp.addEventListener('mousemove', e => {
+      if (!lbDown || lbZoom <= 1) return;
+      const dx = e.clientX - lbStartX, dy = e.clientY - lbStartY;
+      if (Math.hypot(dx, dy) > 4) lbDragged = true;
+      if (lbDragged) { e.preventDefault(); lbVp.scrollLeft = lbScrollL - dx; lbVp.scrollTop = lbScrollT - dy; }
+    });
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    lbVp.addEventListener('click', e => { if (e.target === lbVp && !lbDragged) lb.classList.remove('open'); });
     document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') lb.classList.remove('open');
+      else if (e.key === '+' || e.key === '=') lbZoomIn();
+      else if (e.key === '-') lbZoomOut();
+      else if (e.key === '0') lbReset();
     });
   </script>
 </body>

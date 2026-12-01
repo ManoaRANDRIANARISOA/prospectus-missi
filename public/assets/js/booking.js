@@ -335,5 +335,33 @@
     }[ch]));
   }
 
-  document.addEventListener('DOMContentLoaded', initBookingModal);
+  function initScrollReveals() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = document.querySelectorAll('.pole-card, .case-card, .step-card, .it-card, .showcase-card, .faq-item, .cta-banner');
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return;
+    const vh = window.innerHeight || 800;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.92) {
+        el.classList.add('is-revealed');
+      } else {
+        el.classList.add('missi-sr-item');
+        obs.observe(el);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initBookingModal();
+    initScrollReveals();
+  });
 })();

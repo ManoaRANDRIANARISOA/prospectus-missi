@@ -65,37 +65,39 @@
   
   <style>
     :root {
-      --canvas: #FAF9F5;
-      --surface: #FFFFFF;
-      --surface-warm: #F6F4ED;
-      --surface-subtle: #FBFBF9;
+      --canvas: #F6F1E9;
+      --surface: #FDFBF8;
+      --surface-warm: #EBE3D5;
+      --surface-subtle: #F2ECE2;
+      --surface-dark: #2B1C15;
       
-      --border: #E8E5DD;
-      --border-subtle: #F2EFE8;
-      --border-accent: #E8D3BF;
+      --border: #D8CBB8;
+      --border-subtle: #E6DDD0;
+      --border-accent: #C2AD96;
       
       --text: #3B2820;
-      --text-muted: #57534E;
-      --text-soft: #78716C;
-      --text-light: #A8A29E;
+      --text-muted: #624D42;
+      --text-soft: #8E796B;
+      --text-light: #A89688;
       
       --brand-primary: #3B2820;
-      --brand-charcoal: #4A3329;
+      --brand-charcoal: #2B1C15;
       --brand-copper: #7B533E;
-      --brand-copper-dark: #5E3D2C;
+      --brand-copper-dark: #5C3C2B;
       --brand-copper-light: #EFE6DB;
       --brand-copper-border: #C2AD96;
+      --brand-accent-on-dark: #C8A282;
       
-      --brand-amber: #D97706;
-      --brand-amber-light: #FEF3C7;
+      --brand-amber: #7B533E;
+      --brand-amber-light: #EFE6DB;
       
       --status-emerald: #4A5D4E;
       --status-bg: #EAEFE9;
       --status-border: #C5D2C7;
 
-      --shadow-sm: 0 1px 3px 0 rgba(28, 25, 23, 0.04);
-      --shadow-md: 0 4px 10px -1px rgba(28, 25, 23, 0.06), 0 2px 4px -2px rgba(28, 25, 23, 0.03);
-      --shadow-lg: 0 14px 28px -4px rgba(28, 25, 23, 0.08), 0 4px 10px -2px rgba(28, 25, 23, 0.03);
+      --shadow-sm: 0 1px 3px 0 rgba(59, 40, 32, 0.05);
+      --shadow-md: 0 4px 10px -1px rgba(59, 40, 32, 0.07), 0 2px 4px -2px rgba(59, 40, 32, 0.04);
+      --shadow-lg: 0 14px 28px -4px rgba(43, 28, 21, 0.1), 0 4px 10px -2px rgba(43, 28, 21, 0.04);
       
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -121,8 +123,9 @@
 
     /* HEADER */
     .top-header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(246, 241, 233, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -195,7 +198,7 @@
     }
     .btn-copper:hover {
       background: var(--brand-copper-dark);
-      box-shadow: 0 2px 8px rgba(194, 103, 43, 0.35);
+      box-shadow: 0 4px 12px rgba(92, 60, 43, 0.28);
     }
 
     .btn-copper-light {
@@ -204,7 +207,7 @@
       border-color: var(--brand-copper-border);
     }
     .btn-copper-light:hover {
-      background: #faeae0;
+      background: #E6DDD0;
     }
 
     .btn-outline {
@@ -302,16 +305,16 @@
     .sector-tab-btn:hover {
       border-color: var(--brand-copper);
       color: var(--brand-copper-dark);
-      background: #FFFDFB;
+      background: var(--surface);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(194, 103, 43, 0.12);
+      box-shadow: 0 4px 12px rgba(59, 40, 32, 0.1);
     }
 
     .sector-tab-btn.active {
-      background: linear-gradient(135deg, #7B533E 0%, #5E3D2C 100%);
-      color: white;
-      border-color: #824229;
-      box-shadow: 0 4px 14px rgba(194, 103, 43, 0.35);
+      background: linear-gradient(135deg, #7B533E 0%, #5C3C2B 100%);
+      color: #FDFBF8;
+      border-color: #5C3C2B;
+      box-shadow: 0 4px 14px rgba(59, 40, 32, 0.24);
     }
 
     .sector-tab-btn.active .sector-icon {
@@ -325,13 +328,13 @@
 
     /* RECOMMENDED PACK SPOTLIGHT BANNER */
     .pack-spotlight {
-      background: linear-gradient(135deg, #FFFDFB 0%, #FAF6EE 100%);
+      background: linear-gradient(135deg, #FDFBF8 0%, #F2ECE2 100%);
       border: 2px solid var(--brand-copper-border);
       border-left: 6px solid var(--brand-copper);
       border-radius: var(--radius-md);
       padding: 1.5rem 1.8rem;
       margin-bottom: 2.2rem;
-      box-shadow: 0 6px 20px rgba(194, 103, 43, 0.08);
+      box-shadow: 0 6px 20px rgba(59, 40, 32, 0.08);
       display: grid;
       grid-template-columns: 1.6fr 1fr;
       gap: 1.5rem;
@@ -434,14 +437,14 @@
       align-items: center;
       gap: 0.5rem;
       background: var(--brand-copper);
-      color: white;
+      color: #FDFBF8;
       border: 1px solid var(--brand-copper);
       font-weight: 700;
       font-size: 0.88rem;
       padding: 0.65rem 1.25rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(194, 103, 43, 0.28);
+      box-shadow: 0 4px 12px rgba(92, 60, 43, 0.22);
       transition: all 0.2s ease;
     }
 
@@ -465,7 +468,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid var(--border);
-      background: white;
+      background: var(--surface);
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -478,9 +481,9 @@
 
     .filter-btn.active {
       background: var(--brand-copper);
-      color: white;
+      color: #FDFBF8;
       border-color: var(--brand-copper);
-      box-shadow: 0 2px 8px rgba(194, 103, 43, 0.25);
+      box-shadow: 0 2px 8px rgba(92, 60, 43, 0.22);
     }
 
     /* MODULES GRID */
@@ -512,7 +515,7 @@
 
     .module-card.selected {
       border-color: var(--brand-copper);
-      box-shadow: 0 0 0 1.5px var(--brand-copper), 0 8px 24px rgba(194, 103, 43, 0.12);
+      box-shadow: 0 0 0 1.5px var(--brand-copper), 0 8px 24px rgba(59, 40, 32, 0.1);
     }
 
     .module-thumb-wrap {
@@ -659,13 +662,13 @@
 
     /* CUSTOM INQUIRY BOX (PRESTATION SUR-MESURE & ENVOI WHATSAPP) */
     .custom-inquiry-box {
-      background: #FFFDF9;
+      background: var(--surface);
       border: 2px dashed var(--brand-copper-border);
       border-radius: var(--radius-md);
       padding: 2rem 2.2rem;
       margin-top: 2.5rem;
       margin-bottom: 3rem;
-      box-shadow: 0 4px 16px rgba(194, 103, 43, 0.06);
+      box-shadow: 0 4px 16px rgba(59, 40, 32, 0.06);
     }
 
     .custom-inquiry-header {
@@ -688,19 +691,20 @@
       flex-shrink: 0;
     }
 
-    /* STICKY QUOTE BAR */
+    /* STICKY QUOTE BAR (LIN & BRUNS NOBLES) */
     .quote-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(28, 25, 23, 0.98);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      color: white;
+      background: rgba(43, 28, 21, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(200, 162, 130, 0.28);
+      color: #F6F1E9;
       padding: 0.85rem 1.5rem;
       z-index: 100;
-      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 -10px 28px rgba(43, 28, 21, 0.28);
     }
 
     .quote-bar-inner {
@@ -729,7 +733,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #A8A29E;
+      color: #D8CBB8;
       font-weight: 700;
     }
 
@@ -738,10 +742,11 @@
       font-weight: 800;
       font-size: 1.25rem;
       line-height: 1.2;
+      color: #FDFBF8;
     }
 
     .quote-stat-val.copper {
-      color: #E8833A;
+      color: #C8A282;
     }
 
     .quote-actions {
@@ -853,22 +858,22 @@
     <div class="sector-nav-wrap">
       <div class="sector-nav-title">Sélectionnez Votre Secteur d'Activité :</div>
       <div class="sector-tabs">
-        <button class="sector-tab-btn active" onclick="switchSector('education', this)">
+        <button class="sector-tab-btn active" data-sector="education" onclick="switchSector('education', this)">
           <span class="sector-icon">🎓</span> Éducation &amp; Scolarité
         </button>
-        <button class="sector-tab-btn" onclick="switchSector('hotellerie', this)">
+        <button class="sector-tab-btn" data-sector="hotellerie" onclick="switchSector('hotellerie', this)">
           <span class="sector-icon">🏨</span> Hôtellerie &amp; Restauration
         </button>
-        <button class="sector-tab-btn" onclick="switchSector('tourisme', this)">
+        <button class="sector-tab-btn" data-sector="tourisme" onclick="switchSector('tourisme', this)">
           <span class="sector-icon">🧭</span> Tourisme &amp; Réceptifs
         </button>
-        <button class="sector-tab-btn" onclick="switchSector('entreprise', this)">
+        <button class="sector-tab-btn" data-sector="entreprise" onclick="switchSector('entreprise', this)">
           <span class="sector-icon">🏢</span> Entreprises &amp; PME / Négoce
         </button>
-        <button class="sector-tab-btn" onclick="switchSector('homeschooling', this)">
-          <span class="sector-icon">🏡</span> Homeschooling &amp; Familles
+        <button class="sector-tab-btn" data-sector="homeschooling" onclick="switchSector('homeschooling', this)">
+          <span class="sector-icon">🏡</span> Study Home (Homeschooling)
         </button>
-        <button class="sector-tab-btn" onclick="switchSector('crossdomaine', this)">
+        <button class="sector-tab-btn" data-sector="crossdomaine" onclick="switchSector('crossdomaine', this)">
           <span class="sector-icon">🌐</span> Prestation Libre &amp; Sur-Mesure
         </button>
       </div>
@@ -962,7 +967,7 @@
           <button type="button" class="btn btn-outline" onclick="copyQuoteSummary()" style="font-size: 0.85rem; padding: 0.65rem 1.15rem;">
             📋 Copier le Récapitulatif Devis
           </button>
-          <button type="button" class="btn btn-copper" onclick="sendViaWhatsApp()" style="background: #25D366; border-color: #20BA5A; font-size: 0.88rem; padding: 0.65rem 1.35rem; font-weight: 800;">
+          <button type="button" class="btn btn-copper" onclick="sendViaWhatsApp()" style="background: #4A5D4E; border-color: #3B4B3E; font-size: 0.88rem; padding: 0.65rem 1.35rem; font-weight: 800;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Envoyer Ma Demande sur WhatsApp Direct
           </button>
         </div>
@@ -977,7 +982,7 @@
       <div class="quote-stats">
         <div class="quote-stat-item">
           <span class="quote-stat-label">Formule Active</span>
-          <span class="quote-stat-val" id="statConfigName" style="font-size: 0.95rem; color: #E8D3BF;">Pack Intégral</span>
+          <span class="quote-stat-val" id="statConfigName" style="font-size: 0.95rem; color: #C8A282;">Pack Intégral</span>
         </div>
         <div class="quote-stat-item">
           <span class="quote-stat-label">Modules Inclus</span>
@@ -985,11 +990,11 @@
         </div>
         <div class="quote-stat-item">
           <span class="quote-stat-label">Abonnement Mensuel</span>
-          <span class="quote-stat-val copper" id="statMonthly">149 000 Ar <span style="font-size: 0.72rem; color: #D6D3D1;">/ mois</span></span>
+          <span class="quote-stat-val copper" id="statMonthly">149 000 Ar <span style="font-size: 0.72rem; color: #D8CBB8;">/ mois</span></span>
         </div>
         <div class="quote-stat-item">
           <span class="quote-stat-label">Frais Déploiement &amp; Matériel</span>
-          <span class="quote-stat-val" id="statOneShot">250 000 Ar <span style="font-size: 0.7rem; color: #A8A29E;">(One-shot)</span></span>
+          <span class="quote-stat-val" id="statOneShot">250 000 Ar <span style="font-size: 0.7rem; color: #A89688;">(One-shot)</span></span>
         </div>
       </div>
 
@@ -1037,6 +1042,7 @@
         categories: [
           { key: "all", label: "Tous les Modules" },
           { key: "scolaire", label: "🏫 Scolarité & Bulletins" },
+          { key: "pedagogie", label: "🌱 Pédagogies Freinet & Montessori" },
           { key: "caisse", label: "💰 Caisse & Billetage" },
           { key: "comm", label: "📲 Communication Parents" },
           { key: "rh", label: "👥 RH & Paie Enseignants" },
@@ -1247,6 +1253,40 @@
               "Matériel neuf sous garantie avec remplacement express"
             ],
             img: "assets/img/pack_imprimante_cutout.webp"
+          },
+          {
+            id: "edu_m13",
+            category: "pedagogie",
+            tag: "Option Freinet",
+            rateText: "+25 000 Ar / mois",
+            cost: 25000,
+            hardware: 0,
+            required: false,
+            title: "Module Pédagogie Freinet & Portail Photos Familles",
+            desc: "Suivi par plans de travail hebdomadaires, ceintures de compétences, textes libres et fil photos d'ateliers cloisonné par enfant.",
+            bullets: [
+              "Plans de travail, brevets & ceintures sans notes figées",
+              "Portail Parents sécurisé (droit à l'image validé)",
+              "Passerelle vers Study Home (Instruction en Famille)"
+            ],
+            img: "assets/img/09_gestion_matieres_programmes.webp"
+          },
+          {
+            id: "edu_m14",
+            category: "pedagogie",
+            tag: "Option Montessori",
+            rateText: "+25 000 Ar / mois",
+            cost: 25000,
+            hardware: 0,
+            required: false,
+            title: "Module Pédagogie Montessori (Ambiances 3-6 / 6-12)",
+            desc: "Suivi individualisé par aires Montessori (Vie Pratique, Sensoriel, Langage, Mathématiques), jalons Présenté/En cours/Acquis et observations.",
+            bullets: [
+              "Carnet d'observation par ambiance sans notes chiffrées",
+              "Fiches de progression par matériel Montessori",
+              "Partage privé de bilans & photos d'ateliers aux parents"
+            ],
+            img: "assets/img/09_gestion_matieres_programmes.webp"
           }
         ]
       },
@@ -1864,11 +1904,11 @@
       },
 
       homeschooling: {
-        name: "Homeschooling & Familles",
+        name: "Study Home (Homeschooling & Familles)",
         appTitle: "Study Home PWA",
-        heroPill: "🏡 HOMESCHOOLING &bull; INSTRUCTION EN FAMILLE &amp; COURS PRIVÉS",
-        heroTitle: "L'Espace Pédagogique Tout-en-Un pour Votre Famille",
-        heroDesc: "Développé avec et pour les familles éducatrices : planning modulable, check-list des matières et programmes à cocher, rappels d'échéances et livret d'évaluation conforme.",
+        heroPill: "🏡 STUDY HOME &bull; HOMESCHOOLING, INSTRUCTION EN FAMILLE &amp; COURS PRIVÉS",
+        heroTitle: "Study Home : L'Espace Pédagogique Tout-en-Un pour Votre Famille",
+        heroDesc: "Développé avec et pour les familles éducatrices sous le nom Study Home : planning modulable, check-list des matières et programmes à cocher, rappels d'échéances et livret d'évaluation conforme.",
         baseCost: 39000,
         deploymentFee: 50000,
         pack: {
@@ -2280,6 +2320,12 @@
 
       // Calcul du devis
       calculateQuote();
+
+      if (window.history && window.history.replaceState && btn) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("secteur", sectorKey);
+        window.history.replaceState(null, "", nextUrl.toString());
+      }
     }
 
     // Rendu dynamique de la bannière Pack Recommandé
@@ -2492,7 +2538,7 @@
         });
 
         configLabel = data.pack.name;
-        document.getElementById("statConfigName").style.color = "#F59E0B";
+        document.getElementById("statConfigName").style.color = "#C8A282";
 
       } else {
         // Mode À la carte :
@@ -2508,13 +2554,13 @@
         });
 
         configLabel = "Formule Socle & Options À la Carte";
-        document.getElementById("statConfigName").style.color = "#FFFFFF";
+        document.getElementById("statConfigName").style.color = "#FDFBF8";
       }
 
       document.getElementById("statConfigName").textContent = configLabel;
       document.getElementById("statCount").textContent = count + " modules sélectionnés";
-      document.getElementById("statMonthly").innerHTML = formatAr(monthlyTotal) + ' <span style="font-size: 0.72rem; color: #D6D3D1;">/ mois</span>';
-      document.getElementById("statOneShot").innerHTML = formatAr(oneShotTotal) + ' <span style="font-size: 0.7rem; color: #A8A29E;">(Déploiement & Matériel)</span>';
+      document.getElementById("statMonthly").innerHTML = formatAr(monthlyTotal) + ' <span style="font-size: 0.72rem; color: #D8CBB8;">/ mois</span>';
+      document.getElementById("statOneShot").innerHTML = formatAr(oneShotTotal) + ' <span style="font-size: 0.7rem; color: #A89688;">(Déploiement & Matériel)</span>';
     }
 
     // Gestion de l'upload de photo / document
@@ -2566,7 +2612,7 @@
         msg += "\n*(Note : Une pièce jointe a été préparée : " + selectedFileAttachment.name + ")*\n";
       }
 
-      const waUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
+      const waUrl = "https://wa.me/261347151789?text=" + encodeURIComponent(msg);
       window.open(waUrl, "_blank");
     }
 
@@ -2618,9 +2664,50 @@
       document.getElementById("lightboxModal").classList.remove("active");
     }
 
-    // Initialisation au chargement
+    // Correspondance des alias d'URL (?secteur=...)
+    const SECTOR_ALIASES = {
+      education: "education",
+      ecole: "education",
+      scolaire: "education",
+      freinet: "education",
+      montessori: "education",
+      hotellerie: "hotellerie",
+      hotel: "hotellerie",
+      resipro: "hotellerie",
+      tourisme: "tourisme",
+      tour: "tourisme",
+      touragent: "tourisme",
+      entreprise: "entreprise",
+      entreprises: "entreprise",
+      erp: "entreprise",
+      pme: "entreprise",
+      homeschooling: "homeschooling",
+      "study-home": "homeschooling",
+      studyhome: "homeschooling",
+      famille: "homeschooling",
+      crossdomaine: "crossdomaine",
+      "sur-mesure": "crossdomaine",
+      surmesure: "crossdomaine",
+      web: "crossdomaine"
+    };
+
+    // Initialisation au chargement avec prise en compte de ?secteur=
     document.addEventListener("DOMContentLoaded", () => {
-      switchSector("education", document.querySelector(".sector-tab-btn.active"));
+      const params = new URLSearchParams(window.location.search);
+      const rawParam = (params.get("secteur") || params.get("sector") || "").toLowerCase().trim();
+      const targetSector = SECTOR_ALIASES[rawParam] || "education";
+      const targetBtn =
+        document.querySelector(`.sector-tab-btn[data-sector="${targetSector}"]`) ||
+        document.querySelector(".sector-tab-btn");
+
+      switchSector(targetSector, targetBtn);
+
+      // Pré-sélection du module pédagogique si demandé via ?secteur=freinet ou montessori
+      if (rawParam === "freinet" && !selectedModuleIds.has("edu_m13")) {
+        toggleModule("edu_m13");
+      } else if (rawParam === "montessori" && !selectedModuleIds.has("edu_m14")) {
+        toggleModule("edu_m14");
+      }
     });
   </script>
 </body>

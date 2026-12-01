@@ -1,9 +1,10 @@
 /* ==========================================================================
-   MISSI INNOVATION — WEBGL WATER RIPPLE CANVAS (LONGUE PORTÉE & LIN/BRUN)
-   - Plan d'eau calme, large et subtil : ondes dépassant les bords de l'écran
-   - Crête blanc pur + touche Châtaigne Clair (#C8A282) + micro-ombre Brun Noyer
+   MISSI INNOVATION — WEBGL WATER RIPPLE CANVAS (CRISTALLIN & CAUSTIQUES 3D)
+   - Plan d'eau translucide réaliste : rides capillaires multiples, normales 3D marquées
+   - Reflet spéculaire blanc pur + caustiques de réfraction type fond de piscine sur Lin
+   - Dissipation organique nette (aucun halo flou en fin de course)
    - Désactivé sur mobile/tactile & prefers-reduced-motion: reduce
-   - Auto-pause après 7.6s d'inactivité et quand l'onglet est caché
+   - Auto-pause après 6.0s d'inactivité et quand l'onglet est caché
    ========================================================================== */
 (function initPureWaterCanvas() {
   'use strict';
@@ -71,85 +72,104 @@
       float totalH = 0.0;
       vec2 grad = vec2(0.0);
 
-      // Sillage curseur : portée et amortissement doux (4.8s)
+      // 1. Sillage fluide du curseur : crête + ride capillaire nette (3.4s)
       for (int i = 0; i < MAX_WAKE; i++) {
         vec4 w = u_wake[i];
         float age = u_time - w.z;
-        if (age > 0.0 && age < 4.8) {
+        if (age > 0.0 && age < 3.4) {
           vec2 diff = screenPos - w.xy;
           float dist = length(diff);
           if (dist > 0.5) {
             vec2 dir = diff / dist;
-            float waveR = age * 125.0;
+            float waveR = age * 114.0;
             float dR = dist - waveR;
-            float sigma = 26.0 + age * 16.0;
+            float sigma = 14.0 + age * 8.5;
             float env = exp(-(dR * dR) / (2.0 * sigma * sigma));
-            float damping = exp(-age * 0.62);
-            float dispersion = 1.0 / sqrt(1.0 + waveR * 0.0022);
-            float fadeOut = smoothstep(4.8, 3.2, age);
-            float k = 0.085;
-            float amp = 0.20 * env * damping * dispersion * fadeOut * min(1.15, w.w * 0.85);
-            totalH += amp * cos(k * dR);
-            grad += dir * amp * (-k * sin(k * dR) - (dR / (sigma * sigma)) * cos(k * dR));
+            float damping = exp(-age * 0.92);
+            float dispersion = 1.0 / sqrt(1.0 + waveR * 0.0052);
+            float fadeOut = smoothstep(3.4, 2.1, age);
+
+            float k1 = 0.165;
+            float k2 = 0.34;
+            float amp = 0.36 * env * damping * dispersion * fadeOut * min(1.15, w.w * 0.85);
+
+            float wave = cos(k1 * dR) + 0.32 * cos(k2 * dR + 0.65);
+            float dWave = -k1 * sin(k1 * dR) - 0.32 * k2 * sin(k2 * dR + 0.65);
+
+            totalH += amp * wave;
+            grad += dir * amp * (dWave - (dR / (sigma * sigma)) * wave);
           }
         }
       }
 
-      // Clics / gouttes : ondes larges et calmes dépassant les bords de l'écran (7.2s)
+      // 2. Impact de goutte / clic : train d'ondes capillaires nettes jusqu'aux bords (5.4s)
       for (int j = 0; j < MAX_DROPS; j++) {
         vec4 d = u_drops[j];
         float age = u_time - d.z;
-        if (age > 0.0 && age < 7.2) {
+        if (age > 0.0 && age < 5.4) {
           vec2 diff = screenPos - d.xy;
           float dist = length(diff);
           if (dist > 0.5) {
             vec2 dir = diff / dist;
-            float waveR = age * 195.0;
+            float waveR = age * 172.0;
             float dR = dist - waveR;
-            float sigma = 34.0 + age * 20.0;
+            float sigma = 21.0 + age * 10.5;
             float env = exp(-(dR * dR) / (2.0 * sigma * sigma));
-            float damping = exp(-age * 0.38);
-            float dispersion = 1.0 / sqrt(1.0 + waveR * 0.0022);
-            float fadeOut = smoothstep(7.2, 5.1, age);
-            float k = 0.068;
-            float amp = 0.32 * env * damping * dispersion * fadeOut * d.w;
-            totalH += amp * cos(k * dR);
-            grad += dir * amp * (-k * sin(k * dR) - (dR / (sigma * sigma)) * cos(k * dR));
+            float damping = exp(-age * 0.52);
+            float dispersion = 1.0 / sqrt(1.0 + waveR * 0.0038);
+            float fadeOut = smoothstep(5.4, 3.6, age);
+
+            float k1 = 0.135;
+            float k2 = 0.275;
+            float amp = 0.58 * env * damping * dispersion * fadeOut * d.w;
+
+            float wave = cos(k1 * dR) + 0.36 * cos(k2 * dR + 0.55);
+            float dWave = -k1 * sin(k1 * dR) - 0.36 * k2 * sin(k2 * dR + 0.55);
+
+            totalH += amp * wave;
+            grad += dir * amp * (dWave - (dR / (sigma * sigma)) * wave);
           }
         }
       }
 
       float slope = length(grad);
-      if (slope < 0.0001 && abs(totalH) < 0.0001) {
+      if (slope < 0.0004 && abs(totalH) < 0.0004) {
         gl_FragColor = vec4(0.0);
         return;
       }
 
-      vec3 normal = normalize(vec3(-grad * 10.5, 1.0));
-      vec3 light = normalize(vec3(-0.35, 0.45, 0.8));
+      // Normale physique 3D marquée pour un vrai relief d'eau translucide
+      vec3 normal = normalize(vec3(-grad * 21.5, 1.0));
+      vec3 light = normalize(vec3(-0.38, 0.48, 0.79));
       vec3 eye = vec3(0.0, 0.0, 1.0);
       vec3 halfVec = normalize(light + eye);
-      float spec = pow(max(0.0, dot(normal, halfVec)), 22.0);
+
+      // Reflet spéculaire cristallin net sur les crêtes + brillance soyeuse
+      float specSharp = pow(max(0.0, dot(normal, halfVec)), 38.0);
+      float specSoft = pow(max(0.0, dot(normal, halfVec)), 9.0);
       float crest = max(0.0, totalH);
       float trough = max(0.0, -totalH);
       float backSlope = max(0.0, dot(normal, -light));
-      float caustic = crest * slope * 2.0;
 
-      vec3 pureWhite = vec3(1.0, 1.0, 1.0);
-      vec3 lightChestnut = vec3(0.784, 0.635, 0.510);
-      vec3 walnutShadow = vec3(0.231, 0.157, 0.125);
+      // Caustique de focalisation lumineuse type fond de piscine translucide
+      float caustic = pow(crest, 1.2) * slope * 2.35;
+
+      vec3 crystalWhite = vec3(1.0, 1.0, 1.0);
+      vec3 ivoryMist = vec3(0.99, 0.975, 0.955);
+      vec3 refractShadow = vec3(0.24, 0.18, 0.15);
 
       vec3 litColor =
-        pureWhite * (spec * 1.9 + caustic * 0.85) +
-        lightChestnut * (spec * 0.24 + caustic * 0.22 + slope * 0.14);
+        crystalWhite * (specSharp * 2.1 + caustic * 1.05) +
+        ivoryMist * (specSoft * 0.32 + slope * 0.12);
 
-      float litAlpha = clamp(spec * 1.05 + caustic * 0.72 + slope * 0.20, 0.0, 0.34);
+      // Opacité calibrée pour préserver la lisibilité tout en gardant des rides nettes jusqu'au bout
+      float litAlpha = clamp(specSharp * 1.15 + caustic * 0.78 + specSoft * 0.22, 0.0, 0.62);
 
-      // Micro-ombre de réfraction Brun Noyer (~4-6% max) dans les creux
-      float shadeAlpha = clamp((trough * 0.35 + backSlope * 0.18) * min(slope * 2.4, 1.0), 0.0, 0.06);
+      // Ombre de réfraction optique dans les creux (donne l'illusion de profondeur 3D sur le Lin)
+      float shadeAlpha = clamp((trough * 0.42 + backSlope * 0.24) * min(slope * 3.0, 1.0), 0.0, 0.095);
 
-      float totalAlpha = clamp(litAlpha + shadeAlpha, 0.0, 0.36);
-      vec3 premult = litColor * litAlpha + walnutShadow * shadeAlpha * (1.0 - min(litAlpha, 1.0));
+      float totalAlpha = clamp(litAlpha + shadeAlpha, 0.0, 0.66);
+      vec3 premult = litColor * litAlpha + refractShadow * shadeAlpha * (1.0 - min(litAlpha, 1.0));
       gl_FragColor = vec4(clamp(premult, 0.0, 1.0), totalAlpha);
     }
   `;
@@ -190,7 +210,6 @@
 
   let lastActivityTime = -10000;
   let rafId = null;
-  let zenTimer = null;
 
   function ensureAnimating() {
     if (document.hidden || reducedMotion.matches || mobileOrCoarse.matches) return;
@@ -232,7 +251,7 @@
       }
       const dt = Math.max(8, Math.min(60, now - lastWakeTime));
       const dist = Math.hypot(e.clientX - lastWakeX, e.clientY - lastWakeY);
-      if (dist > 16) {
+      if (dist > 15) {
         const speed = Math.min(dist / dt, 2.2);
         addWakePoint(e.clientX, e.clientY, speed);
         lastWakeX = e.clientX;
@@ -254,12 +273,12 @@
     { capture: true, passive: true }
   );
 
-  // Bonus : onde douce déclenchée au clic sur le bouton Découvrir avant le scroll
+  // Onde douce déclenchée au point d'impact de la goutte sous la pilule Découvrir
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.discover-cascade-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         const rect = pill.getBoundingClientRect();
-        addDrop(rect.left + rect.width / 2, rect.bottom + 26, 0.9);
+        addDrop(rect.left + rect.width / 2, rect.bottom + 34, 0.95);
       });
     });
   });
@@ -280,8 +299,8 @@
       return;
     }
 
-    // Pause automatique après 7.6s d'inactivité (aucune onde coupée avant sa sortie d'écran)
-    if (now - lastActivityTime > 7600) {
+    // Pause automatique après 6.0s d'inactivité (laisse les ondes de 5.4s se dissiper intégralement)
+    if (now - lastActivityTime > 6000) {
       gl.clearColor(0.0, 0.0, 0.0, 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       rafId = null;
@@ -302,18 +321,17 @@
 
   function scheduleZenDrop() {
     const delay = 14000 + Math.random() * 4000;
-    zenTimer = setTimeout(() => {
+    setTimeout(() => {
       if (!document.hidden && !reducedMotion.matches && !mobileOrCoarse.matches) {
-        addDrop(width * (0.28 + Math.random() * 0.44), height * (0.25 + Math.random() * 0.45), 0.65);
+        addDrop(width * (0.28 + Math.random() * 0.44), height * (0.25 + Math.random() * 0.45), 0.78);
       }
       scheduleZenDrop();
     }, delay);
   }
 
-  // Onde d'accueil zen + gouttelette spontanée toutes les 14-18s (rAF toujours en pause quand inactif)
   setTimeout(() => {
     if (!document.hidden && !reducedMotion.matches && !mobileOrCoarse.matches) {
-      addDrop(width * 0.52, height * 0.34, 0.72);
+      addDrop(width * 0.52, height * 0.34, 0.88);
     }
     scheduleZenDrop();
   }, 240);

@@ -181,10 +181,39 @@
           </a>
           <div class="discover-drop-track" aria-hidden="true">
             <div class="discover-drop-thread"></div>
-            <svg class="discover-droplet" viewBox="0 0 10 14" fill="currentColor">
-              <path d="M5 0.5 C5 0.5 9.5 6.4 9.5 9.4 A4.5 4.5 0 1 1 0.5 9.4 C0.5 6.4 5 0.5 5 0.5 Z" />
+            <svg class="discover-droplet" viewBox="0 0 20 28" fill="none">
+              <defs>
+                <radialGradient id="crystal-drop-body" cx="38%" cy="62%" r="62%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                  <stop offset="48%" stop-color="#FDFBF8" stop-opacity="0.42" />
+                  <stop offset="82%" stop-color="#C8A282" stop-opacity="0.30" />
+                  <stop offset="100%" stop-color="#7B533E" stop-opacity="0.34" />
+                </radialGradient>
+                <linearGradient id="crystal-drop-rim" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                  <stop offset="55%" stop-color="#C8A282" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#3B2820" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+              <circle cx="10" cy="2.2" r="1.3" fill="#FFFFFF" fill-opacity="0.9" stroke="#C8A282" stroke-opacity="0.45" stroke-width="0.5" />
+              <path d="M10 5.5 C10 5.5 16.5 13.8 16.5 18.2 A6.5 6.5 0 1 1 3.5 18.2 C3.5 13.8 10 5.5 10 5.5 Z"
+                fill="url(#crystal-drop-body)" stroke="url(#crystal-drop-rim)" stroke-width="0.85" />
+              <ellipse cx="7.7" cy="15.8" rx="1.5" ry="2.8" transform="rotate(-18 7.7 15.8)" fill="#FFFFFF" fill-opacity="0.92" />
+              <path d="M6.2 21.3 A4.8 4.8 0 0 0 13.8 21.3" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.9" stroke-linecap="round" />
+            </svg>
+            <svg class="discover-drop-splash" viewBox="0 0 16 20" fill="none">
+              <defs>
+                <linearGradient id="crystal-splash-col" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                  <stop offset="65%" stop-color="#F6F1E9" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#C8A282" stop-opacity="0.25" />
+                </linearGradient>
+              </defs>
+              <circle cx="8" cy="3" r="1.9" fill="#FFFFFF" fill-opacity="0.95" stroke="#C8A282" stroke-opacity="0.45" stroke-width="0.6" />
+              <path d="M6.4 18 C6.9 13.5 7.2 9.5 8 7.2 C8.8 9.5 9.1 13.5 9.6 18 Z" fill="url(#crystal-splash-col)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.6" />
             </svg>
             <div class="discover-drop-ripple"></div>
+            <div class="discover-drop-ripple-outer"></div>
           </div>
         </div>
 

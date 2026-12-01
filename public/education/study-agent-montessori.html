@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Agent • Édition Pédagogie Montessori &amp; Ambiances | Missi Innovation</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Solution de gestion scolaire 100% hors-ligne, carnets d'observation par aires et matériel Montessori, pilotage mobile Direction et espace parent photos sécurisé pour écoles Montessori à Madagascar.">
+  <meta name="keywords" content="logiciel ecole montessori madagascar, suivi materiel montessori carnet observation, logiciel gestion scolaire antananarivo, study agent montessori, missi innovation">
+  <link rel="canonical" href="https://missi-innovation.web.app/education/study-agent-montessori">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_MG">
+  <meta property="og:title" content="Study Agent • Édition Pédagogie Montessori &amp; Ambiances | Missi Innovation">
+  <meta property="og:description" content="Suivi individuel par aires Montessori (Présenté / En cours / Acquis), portail parents photos et gestion financière 100% hors-ligne.">
+  <meta property="og:url" content="https://missi-innovation.web.app/education/study-agent-montessori">
+  <meta property="og:image" content="https://missi-innovation.web.app/assets/img/02_tableau_de_bord_directeur.webp">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/missi_favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F1E9;
+      --surface: #FFFFFF;
+      --surface-warm: #EFE6DB;
+      --surface-tint: #FBF5EE;
+      --espresso: #2B1C15;
+      --ink: #3B2820;
+      --ink-2: #574B44;
+      --ink-muted: #78716C;
+      --rust: #7B533E;
+      --rust-dark: #5C3C2B;
+      --rust-soft: #EFE6DB;
+      --sage: #3D5241;
+      --sage-soft: #EAEFE9;
+      --amber-soft: #FDF3E3;
+      --amber: #8C5312;
+      --border: #E8D3BF;
+      --border-strong: #D6BFA8;
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(246, 241, 233, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 11px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-logo { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-size: 15px; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: var(--sage); font-weight: 700; }
+
+    .nav-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--rust); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-family: inherit; font-size: 13.5px; font-weight: 600;
+      padding: 9px 16px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+    }
+    .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--rust); color: var(--rust-dark); }
+    .btn-primary { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
+    .btn-primary:hover { background: #2D3E30; }
+    .btn-copper { background: var(--rust); color: #FFFFFF; border-color: var(--rust); }
+    .btn-copper:hover { background: var(--rust-dark); }
+
+    /* HERO */
+    .hero { padding: 44px 0 54px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: 99px;
+      background: var(--sage-soft); color: var(--sage);
+      border: 1px solid #C5D2C7;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(27px, 3.2vw, 39px); line-height: 1.18; margin-bottom: 14px; }
+    .hero-lead { font-size: 15.5px; color: var(--ink-2); margin-bottom: 20px; }
+
+    .hero-checks { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .hero-check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-2); }
+    .hero-check svg { width: 18px; height: 18px; color: var(--sage); flex-shrink: 0; margin-top: 2px; }
+    .hero-check strong { color: var(--ink); }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .mac-window {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 22px 46px rgba(43, 28, 21, 0.11);
+    }
+    .mac-titlebar {
+      background: #EFE9E0; padding: 9px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--ink-2);
+    }
+    .mac-dots { display: flex; gap: 6px; }
+    .mac-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mac-dots i:nth-child(1) { background: #D9776C; }
+    .mac-dots i:nth-child(2) { background: #E3B35C; }
+    .mac-dots i:nth-child(3) { background: #6FA67B; }
+    .mac-status-pill { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; }
+    .mac-status-live { background: var(--sage-soft); color: var(--sage); }
+    .mac-status-future { background: var(--amber-soft); color: var(--amber); }
+
+    .hero-screen-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; }
+    .hero-screen-foot {
+      padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-muted);
+    }
+    .hero-screen-foot strong { color: var(--ink); }
+
+    /* BAND PROOFS */
+    .proof-band { background: var(--espresso); color: #F6F1E9; padding: 28px 0; }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .proof-item { border-left: 2px solid #C8A282; padding-left: 18px; }
+    .proof-num { font-family: 'Lora', Georgia, serif; font-size: 24px; font-weight: 700; color: #FFFFFF; line-height: 1.15; margin-bottom: 4px; }
+    .proof-desc { font-size: 13px; color: #D6CCC2; line-height: 1.48; }
+
+    /* SECTIONS */
+    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    section.alt-bg { background: var(--surface); }
+    .section-head { max-width: 760px; margin-bottom: 30px; }
+    .section-num { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin-bottom: 7px; }
+    .section-head h2 { font-size: clamp(23px, 2.7vw, 31px); line-height: 1.24; margin-bottom: 9px; }
+    .section-head p { font-size: 14.5px; color: var(--ink-2); }
+
+    /* PILLARS & AIRES MONTESSORI */
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 24px; }
+    .icon-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; }
+    .icon-badge { width: 42px; height: 42px; border-radius: 10px; background: var(--rust-soft); color: var(--rust); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .icon-badge.sage { background: var(--sage-soft); color: var(--sage); }
+    .icon-badge svg { width: 21px; height: 21px; }
+    .icon-card h3 { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+    .icon-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+    .aires-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 22px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    }
+    .aire-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px;
+    }
+    .aire-box strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+    .aire-box span { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; display: block; }
+    .aire-tag { display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--sage-soft); color: var(--sage); }
+
+    /* GALLERY & FUTURE MOBILE */
+    .sub-label-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .gallery-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink-2); font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+    }
+    .tab-btn svg { width: 15px; height: 15px; }
+    .tab-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    .shot-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .shot-img-wrap { position: relative; background: #EFEAE3; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .shot-img-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; transition: transform 0.25s ease; }
+    .shot-img-wrap:hover img { transform: scale(1.02); }
+    .zoom-hint { position: absolute; bottom: 9px; right: 9px; background: rgba(43, 28, 21, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; pointer-events: none; }
+    .shot-body { padding: 16px 18px; }
+    .shot-body h3 { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .shot-body p { font-size: 13.5px; color: var(--ink-2); }
+
+    .future-wrap { margin-top: 40px; }
+    .future-body { background: linear-gradient(180deg, #F8F4EE 0%, #F1E9DF 100%); padding: 28px; }
+    .future-intro { margin-bottom: 22px; }
+    .future-intro h3 { font-size: 21px; margin-bottom: 4px; }
+    .future-intro p { font-size: 14px; color: var(--ink-2); max-width: 700px; }
+
+    .mobile-duo { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 24px; align-items: stretch; }
+    .phone-showcase { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px; box-shadow: 0 10px 26px rgba(43, 28, 21, 0.06); display: flex; flex-direction: column; }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; }
+
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-sage { background: var(--sage-soft); color: var(--sage); }
+    .pill-rust { background: var(--rust-soft); color: var(--rust-dark); }
+
+    .phone-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
+    .phone-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
+    .phone-kpi span { display: block; font-size: 11px; color: var(--ink-muted); }
+    .phone-kpi strong { font-size: 15.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .phone-items { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+    .phone-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 12px; }
+    .phone-item strong { display: block; font-size: 12.5px; }
+    .phone-item small { color: var(--ink-muted); font-size: 11px; }
+
+    .progress-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .progress-row { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; }
+    .progress-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .track { height: 7px; background: #E4D7C7; border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; background: var(--sage); border-radius: 99px; }
+
+    /* FORMULES & TARIFS */
+    .partner-banner {
+      background: linear-gradient(135deg, #FBF5EE 0%, #EFE6DB 100%);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .partner-banner p { font-size: 13.5px; color: var(--ink-2); flex: 1; min-width: 260px; }
+
+    .billing-toggle-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .billing-toggle {
+      display: inline-flex; background: rgba(255, 255, 255, 0.85); padding: 4px;
+      border-radius: 10px; border: 1px solid var(--border-strong);
+    }
+    .billing-btn {
+      padding: 9px 16px; border: none; border-radius: 7px; background: transparent;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s ease;
+    }
+    .billing-btn.active { background: var(--espresso); color: #F6F1E9; }
+    .mini-tag { background: var(--sage-soft); color: var(--sage); font-size: 10.5px; padding: 2px 7px; border-radius: 99px; }
+    .billing-btn.active .mini-tag { background: var(--rust); color: #FFFFFF; }
+
+    .offers-stack { display: flex; flex-direction: column; gap: 22px; }
+    .offer-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 28px;
+      box-shadow: 0 8px 24px rgba(43, 28, 21, 0.04);
+    }
+    .offer-card.vip {
+      border: 1.8px solid var(--sage);
+      background: linear-gradient(160deg, #FFFFFF 0%, #F4F7F4 100%);
+      box-shadow: 0 14px 36px rgba(61, 82, 65, 0.10);
+    }
+    .offer-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 28px;
+      padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .offer-title-area { flex: 1; min-width: 0; }
+    .tier-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .tier-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .vip-badge { background: var(--sage); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+    .offer-title-area h3 { font-size: 23px; line-height: 1.22; margin-bottom: 5px; }
+    .offer-title-area .sub { font-size: 14px; color: var(--ink-2); max-width: 540px; }
+
+    .price-area { text-align: right; flex-shrink: 0; }
+    .price-view { display: none; }
+    .price-view.active { display: block; }
+    .price-top-line { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 2px; white-space: nowrap; }
+    .strike { font-size: 13px; color: var(--ink-muted); text-decoration: line-through; }
+    .discount-pill { background: var(--rust); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .promo-chip { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--sage-soft); color: var(--sage); }
+
+    .big-price { display: flex; align-items: baseline; justify-content: flex-end; gap: 5px; white-space: nowrap; margin: 2px 0 5px; }
+    .big-price .num { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .offer-card.vip .big-price .num { color: var(--sage); }
+    .big-price .unit { font-size: 14px; color: var(--ink-muted); font-weight: 600; }
+    .mini-terms { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+    .mini-terms strong { color: var(--ink); }
+
+    .features-2col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px;
+      list-style: none; margin-bottom: 22px;
+    }
+    .features-2col li {
+      display: grid; grid-template-columns: 18px 1fr; align-items: start; gap: 10px;
+      font-size: 13.5px; color: var(--ink-2); line-height: 1.5;
+    }
+    .features-2col li svg { width: 16px; height: 16px; color: var(--sage); margin-top: 3px; }
+    .features-2col li strong { color: var(--ink); }
+
+    .offer-footer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding-top: 16px; border-top: 1px dashed var(--border-strong); flex-wrap: wrap;
+    }
+    .alt-price-note { font-size: 13px; color: var(--ink-2); }
+    .alt-price-note strong { color: var(--ink); }
+
+    .extras-row { margin-top: 22px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+    .extra-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; display: flex; align-items: center; gap: 15px; }
+    .extra-box img { width: 76px; height: auto; object-fit: contain; flex-shrink: 0; }
+    .extra-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .extra-box p { font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
+
+    /* MODELS & OPTIONS */
+    .models-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 20px; align-items: stretch; }
+    .model-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
+    .model-card.sovereign { background: var(--surface-tint); border: 1.5px solid #D9B7A5; }
+    .model-analogy { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rust); margin-bottom: 6px; }
+    .model-card h3 { font-size: 19px; margin-bottom: 8px; }
+    .model-card p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; }
+    .model-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .model-bullets li { font-size: 13px; color: var(--ink-2); padding-left: 15px; position: relative; line-height: 1.46; }
+    .model-bullets li::before { content: "✓"; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+    .model-bullets li strong { color: var(--ink); }
+    .model-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--ink); }
+
+    .ief-spotlight {
+      background: var(--surface-tint); border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 24px 26px; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: center;
+      margin-bottom: 22px;
+    }
+    .ief-spotlight h3 { font-size: 21px; margin: 8px 0 6px; }
+    .ief-spotlight p { font-size: 14px; color: var(--ink-2); }
+    .ief-mini {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ief-row { display: flex; justify-content: space-between; align-items: center; padding-top: 7px; border-top: 1px dashed var(--border); }
+
+    .opt-grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .opt-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 17px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .opt-ico { width: 34px; height: 34px; border-radius: 8px; background: var(--rust-soft); color: var(--rust); display: flex; align-items: center; justify-content: center; }
+    .opt-ico.sage { background: var(--sage-soft); color: var(--sage); }
+    .opt-ico svg { width: 18px; height: 18px; }
+    .opt-card h4 { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .opt-card span { font-size: 12.5px; color: var(--ink-2); line-height: 1.42; }
+
+    /* REASSURANCE & CTA */
+    .reassure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 34px; }
+    .reassure-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .reassure-card h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+    .reassure-card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+    .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 34px; }
+    .step-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; display: flex; gap: 13px; align-items: flex-start; }
+    .step-num { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--sage); line-height: 1; }
+    .step-box strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .step-box span { font-size: 12.5px; color: var(--ink-2); }
+
+    .cta-box {
+      background: var(--espresso); color: #F6F1E9; border-radius: 16px; padding: 34px 38px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+    }
+    .cta-box h2 { color: #FFFFFF; font-size: clamp(22px, 2.5vw, 28px); margin-bottom: 8px; }
+    .cta-box p { color: #CFC7BE; font-size: 14.5px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 10px; }
+    .cta-btn-wa {
+      background: var(--sage); color: #FFFFFF; padding: 13px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 14.5px; text-align: center; transition: background 0.15s ease;
+    }
+    .cta-btn-wa:hover { background: #2D3E30; }
+    .cta-btn-tel { border: 1px solid rgba(255,255,255,0.22); color: #F6F1E9; padding: 11px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-align: center; }
+    .cta-btn-tel:hover { background: rgba(255,255,255,0.08); }
+    .cta-meta { font-size: 12px; color: #C2B8AE; text-align: center; }
+
+    footer { padding: 24px 0 40px; font-size: 12.5px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* LIGHTBOX INTERACTIVE ZOOM & PAN */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(20, 18, 16, 0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 14px 20px; user-select: none;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 96vw; gap: 10px; padding-bottom: 8px;
+    }
+    .lb-controls {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(43, 28, 21, 0.88); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px; padding: 3px 8px;
+    }
+    .lb-btn {
+      background: transparent; border: none; color: #F6F1E9; font-weight: 700; font-size: 13px;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.16); }
+    .lb-close {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px;
+    }
+    .lb-close:hover { background: var(--rust); }
+    #lb-vp {
+      flex: 1; width: 100%; max-width: 96vw; max-height: 82vh; overflow: auto;
+      display: flex; padding: 16px; touch-action: pan-x pan-y;
+    }
+    .lightbox img {
+      display: block; margin: auto; flex-shrink: 0;
+      max-width: 92vw; max-height: 78vh; width: auto; height: auto;
+      border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      cursor: zoom-in;
+      transition: width 0.16s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .lightbox img.is-zoomed { cursor: grab; }
+    #lb-vp.is-panning .lightbox img { cursor: grabbing; transition: none; }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .offer-card, .opt-card, .model-card, .ief-spotlight, .icon-card {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .proof-grid, .pillars-grid, .tab-panel.active, .mobile-duo,
+      .extras-row, .models-grid, .ief-spotlight, .reassure-grid, .steps-strip, .cta-box {
+        grid-template-columns: 1fr;
+      }
+      .aires-strip { grid-template-columns: repeat(2, 1fr); }
+      .opt-grid-8 { grid-template-columns: repeat(2, 1fr); }
+      .offer-header { flex-direction: column; gap: 14px; }
+      .price-area { text-align: left; width: 100%; }
+      .price-top-line, .big-price { justify-content: flex-start; }
+      .mini-terms { white-space: normal; }
+    }
+
+    @media (max-width: 680px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      section { padding: 44px 0; }
+      .hero { padding: 34px 0 42px; }
+      .topbar-actions .btn-ghost { display: none; }
+      .features-2col, .opt-grid-8, .aires-strip { grid-template-columns: 1fr; }
+      .offer-card { padding: 20px 16px; }
+      .big-price .num { font-size: 28px; }
+      .future-body { padding: 16px; }
+      .cta-box { padding: 26px 18px; }
+      .offer-footer-bar { flex-direction: column; align-items: stretch; }
+      .offer-footer-bar .btn { width: 100%; }
+      .billing-toggle { width: 100%; }
+      .billing-btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 12.5px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; font-size: 12px; }
+      .topbar, .gallery-tabs, .billing-toggle-wrap, .cta-actions, .zoom-hint { display: none !important; }
+      .tab-panel { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+      .price-view { display: block !important; margin-bottom: 6px; }
+      section, .hero { padding: 18px 0; }
+      .offer-card, .model-card, .opt-card, .shot-card, .reassure-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/mg" class="brand">
+        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" class="brand-logo" width="34" height="34">
+        <div class="brand-text">
+          <span class="brand-name">Missi Innovation</span>
+          <span class="brand-sub">Study Agent • Édition Montessori</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#approche">Ambiances</a>
+        <a href="#produit">Écrans réels</a>
+        <a href="#futur-mobile">Portail Parents</a>
+        <a href="#formules">Formules</a>
+        <a href="#acquisition">Acquisition</a>
+        <a href="#perspectives">Options</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Imprimer</button>
+        <a href="#contact" class="btn btn-primary">Planifier une démo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Édition Pédagogie Montessori &amp; Ambiances • Madagascar</span>
+            <h1>Préservez l'âme de vos ambiances Montessori tout en pilotant sereinement votre établissement.</h1>
+            <p class="hero-lead">
+              Un logiciel pensé pour les écoles et maisons des enfants Montessori (18 mois – 15 ans) : suivi individuel par matériel et aires sans notes chiffrées, fil photos d'ambiance cloisonné pour les familles, et gestion financière 100 % hors-ligne.
+            </p>
+
+            <div class="hero-checks">
+              <div class="hero-check">
+                <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Suivi fidèle au matériel Montessori :</strong> Vie Pratique, Sensoriel, Langage, Mathématiques et Culture — progression <em>Présenté / En cours / Acquis</em>.</span>
+              </div>
+              <div class="hero-check">
+                <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Portail Familles &amp; Observations :</strong> chaque parent reçoit le récit et les photos des découvertes de son enfant sans exposer les autres élèves.</span>
+              </div>
+              <div class="hero-check">
+                <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Caisse scellée, impayés &amp; paie CNaPS/IRSA :</strong> toute la gestion administrative et comptable 100 % autonome même sans connexion Internet.</span>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#formules" class="btn btn-primary">Découvrir les 2 formules</a>
+              <a href="../configurateur?secteur=montessori" class="btn btn-copper">⚙️ Configurer pour mon école</a>
+            </div>
+          </div>
+
+          <div class="mac-window">
+            <div class="mac-titlebar">
+              <div class="mac-dots"><i></i><i></i><i></i></div>
+              <span>Study Agent • Tableau de Bord Direction</span>
+              <span class="mac-status-pill mac-status-live">En production</span>
+            </div>
+            <img src="../assets/img/02_tableau_de_bord_directeur.webp" alt="Tableau de bord Direction Study Agent" class="hero-screen-img zoomable" width="1440" height="900">
+            <div class="hero-screen-foot">
+              <span><strong>Pilotage temps réel :</strong> caisse, écolages, effectifs multi-ambiances</span>
+              <span>Cliquez pour zoomer ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROOF BAND -->
+    <div class="proof-band">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="proof-item">
+            <div class="proof-num">100 % Hors-Ligne</div>
+            <div class="proof-desc">Aucune coupure JIRAMA ni panne Internet ne bloque votre secrétariat ou la clôture du billetage 18h.</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-num">5 Aires &amp; Carnets</div>
+            <div class="proof-desc">Fiches d'observation nominatives de la Communauté Enfantine (18-36 mois) jusqu'au Collège Erdkinder.</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-num">Zéro Note Sanction</div>
+            <div class="proof-desc">Valorise le rythme personnel de l'enfant auprès des familles tout en gérant la passerelle bulletins officiels au besoin.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 : APPROCHE MONTESSORI -->
+    <section id="approche">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-num">01 — Pensé pour les ambiances multi-âges Montessori</div>
+          <h2>Respecte votre liberté pédagogique tout en blindant la rigueur financière.</h2>
+          <p>
+            Les logiciels scolaires classiques imposent des trimestres rigides et des notes sur 20. Study Agent Édition Montessori respecte l'esprit de Maria Montessori tout en soulageant vos éducateurs des tâches administratives.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="icon-card">
+            <div class="icon-badge sage">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3>Ambiances multi-âges &amp; période sensible</h3>
+            <p>
+              Organisez vos groupes librement (Nido 18-36 mois, Maison des Enfants 3-6 ans, Élémentaire 6-12 ans, Erdkinder) sans contrainte de classes figées.
+            </p>
+          </div>
+
+          <div class="icon-card">
+            <div class="icon-badge">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <h3>Fil photos d'ambiance validé par la Direction</h3>
+            <p>
+              Vos éducateurs captent un moment de concentration avec le matériel (perles dorées, tour rose) ; la Direction valide en 1 geste avant envoi aux parents concernés.
+            </p>
+          </div>
+
+          <div class="icon-card">
+            <div class="icon-badge sage">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3>Trésorerie blindée &amp; zéro oubli d'écolage</h3>
+            <p>
+              Suivi des mensualités, fratries, garde/périscolaire, cantine et billetage physique 18h scellé. Votre comptabilité est toujours prête.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 AIRES MONTESSORI -->
+        <div class="aires-strip">
+          <div class="aire-box">
+            <strong>1. Vie Pratique</strong>
+            <span>Transvasements, cadres d'habillage, soin de l'ambiance et autonomie gestuelle.</span>
+            <span class="aire-tag">Présenté / Acquis</span>
+          </div>
+          <div class="aire-box">
+            <strong>2. Matériel Sensoriel</strong>
+            <span>Tour rose, escalier marron, boîtes des couleurs, solides géométriques.</span>
+            <span class="aire-tag">Observation guidée</span>
+          </div>
+          <div class="aire-box">
+            <strong>3. Langage &amp; Graphisme</strong>
+            <span>Lettres rugueuses, alphabet mobile, symboles grammaticaux, lecture.</span>
+            <span class="aire-tag">Multi-niveaux</span>
+          </div>
+          <div class="aire-box">
+            <strong>4. Mathématiques</strong>
+            <span>Barres numériques, perles dorées, tables de Seguin, timbre &amp; boulier.</span>
+            <span class="aire-tag">Progression libre</span>
+          </div>
+          <div class="aire-box">
+            <strong>5. Culture &amp; Sciences</strong>
+            <span>Puzzles géographiques, botanique, zoologie, frises du temps.</span>
+            <span class="aire-tag">Album PDF parents</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 : ÉCRANS RÉELS DU SOCLE EN PRODUCTION -->
+    <section id="produit" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-num">02 — Un socle robuste déjà éprouvé en production</div>
+          <h2>Des écrans pensés pour l'efficacité quotidienne de l'équipe et de la Direction.</h2>
+          <p>Cliquez sur les onglets pour inspecter nos interfaces réelles (cliquez sur une image pour l'agrandir et la parcourir en haute définition).</p>
+        </div>
+
+        <div class="sub-label-row">
+          <div class="gallery-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="finance">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+              Caisse, Billetage &amp; Impayés
+            </button>
+            <button type="button" class="tab-btn" data-tab="rh">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/></svg>
+              Paie RH &amp; Bilans Comptables
+            </button>
+            <button type="button" class="tab-btn" data-tab="scolarite">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+              Élèves, Matières &amp; Suivi
+            </button>
+          </div>
+          <span class="pill pill-sage">Captures réelles • Socle en production</span>
+        </div>
+
+        <div class="tab-panel active" id="tab-finance">
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/05_pointage_caisse_billetage.webp" alt="Billetage physique 18h et journal de caisse" class="zoomable" width="1440" height="900">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Clôture de caisse &amp; Billetage physique 18h</h3>
+              <p>Comptage exact des billets de 20 000 à 100 Ar avec écart calculé automatiquement et Ticket Z inaltérable.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/06_alertes_recouvrement_impayes.webp" alt="Alertes recouvrement et impayés" class="zoomable" width="1440" height="900">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Moteur d'alertes &amp; suivi des écolages</h3>
+              <p>Identifiez immédiatement les retards de scolarité, périscolaire ou cantine et éditez les relances courtoises.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-rh">
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/07_gestion_personnel_salaires.webp" alt="Gestion du personnel et paie CNaPS IRSA" class="zoomable" width="1440" height="1060">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Paie légale Malagasy des Éducateurs &amp; Assistants</h3>
+              <p>Calculs automatiques CNaPS, OSTIE, IRSA, avances sur salaire et bulletins de paie PDF en 1 clic.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/11_rapports_comptables_exports.webp" alt="Exports comptables PDF et Excel" class="zoomable" width="1440" height="506">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Grand Livre &amp; Rapports Direction</h3>
+              <p>Exportez votre bilan de recettes/dépenses en Excel, CSV ou PDF A4 pour le conseil d'administration.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-scolarite">
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/09_gestion_matieres_programmes.webp" alt="Paramétrage des aires et programmes" class="zoomable" width="1440" height="900">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Référentiel sur-mesure par Aire Montessori</h3>
+              <p>Définissez vos listes de matériel présentable (Vie Pratique, Sensoriel, Langage, Maths, Culture) par ambiance.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <div class="shot-img-wrap">
+              <img src="../assets/img/12_dossier_eleve_suivi_paiements.webp" alt="Dossier élève complet et fratrie" class="zoomable" width="1440" height="900">
+              <span class="zoom-hint">Cliquer pour zoomer</span>
+            </div>
+            <div class="shot-body">
+              <h3>Dossier Enfant &amp; Historique Famille</h3>
+              <p>Coordonnées d'urgence, fratries, justificatifs et état individuel de scolarité réunis sur une fiche claire.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECTION CARNET D'OBSERVATION & PORTAIL PARENT -->
+        <div class="future-wrap mac-window" id="futur-mobile">
+          <div class="mac-titlebar">
+            <div class="mac-dots"><i></i><i></i><i></i></div>
+            <span>Aperçu Adapté Montessori • Carnet Éducateur &amp; Portail Familles</span>
+            <span class="mac-status-pill mac-status-future">Déclinaison dédiée</span>
+          </div>
+          <div class="future-body">
+            <div class="future-intro">
+              <h3>Le pont numérique serein entre l'ambiance et les parents</h3>
+              <p>Conçu pour ne pas déranger l'observation en classe : l'éducateur coche en fin de journée le matériel présenté, acquis ou en exploration, et partage l'album photo validé.</p>
+            </div>
+            <div class="mobile-duo">
+              <div class="phone-showcase">
+                <div class="phone-top">
+                  <span>📱 Mobile Direction • Hors-Ligne</span>
+                  <span class="pill pill-sage">Synchro Auto</span>
+                </div>
+                <div class="phone-kpis">
+                  <div class="phone-kpi"><span>Encaissements jour</span><strong>1 850 000 Ar</strong></div>
+                  <div class="phone-kpi"><span>Présences Ambiances</span><strong>94 % (3 groupes)</strong></div>
+                </div>
+                <div class="phone-items">
+                  <div class="phone-item">
+                    <div><strong>3 photos d'atelier à valider</strong><small>Maison des Enfants 3-6 ans • Tour rose &amp; perles</small></div>
+                    <span class="pill pill-amber">À valider</span>
+                  </div>
+                  <div class="phone-item">
+                    <div><strong>Clôture 18h scellée</strong><small>Caisse Secrétariat • 0 Ar d'écart</small></div>
+                    <span class="pill pill-sage">Vérifiée</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-showcase">
+                <div class="phone-top">
+                  <span>👨‍👩‍👧 Carnet d'Observation • Ambiance 3-6 ans</span>
+                  <span class="pill pill-rust">Cloisonné par enfant</span>
+                </div>
+                <div class="progress-list">
+                  <div class="progress-row">
+                    <div class="progress-head"><span>Vie Pratique — Verser l'eau &amp; cadres</span><span style="color:var(--sage);">Acquis ✓</span></div>
+                    <div class="track"><div class="fill" style="width:90%;"></div></div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head"><span>Sensoriel — Cylindres &amp; Tour Rose</span><span style="color:var(--sage);">En exploration ◐</span></div>
+                    <div class="track"><div class="fill" style="width:65%;"></div></div>
+                  </div>
+                  <div class="progress-row">
+                    <div class="progress-head"><span>Mathématiques — Système Décimal (Perles)</span><span style="color:var(--rust);">Présenté ●</span></div>
+                    <div class="track"><div class="fill" style="width:40%; background:var(--rust);"></div></div>
+                  </div>
+                </div>
+                <div class="phone-item" style="margin-top:10px;">
+                  <div><strong>Observation qualitative de l'éducatrice</strong><small>« Grande concentration de 35 min sur les boîtes de couleurs n°2. »</small></div>
+                  <span class="pill pill-sage">Export PDF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 : FORMULES & TARIFS -->
+    <section id="formules">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-num">03 — Deux formules complètes adaptées aux écoles Montessori</div>
+          <h2>Toutes les fonctionnalités réunies, en abonnement mensuel ou en licence définitive.</h2>
+          <p>Basculez entre <strong>Abonnement</strong> et <strong>Licence Définitive</strong> pour comparer votre investissement, ou ajustez chaque option dans notre configurateur.</p>
+        </div>
+
+        <div class="partner-banner">
+          <p>
+            <strong>Programme Établissement Pilote Montessori :</strong> bénéficiez des tarifs privilégiés de lancement sur votre déploiement complet, incluant la reprise de vos listes élèves et la configuration des aires d'observation.
+          </p>
+          <span class="pill pill-rust">Tarifs Partenaire • Devis personnalisable</span>
+        </div>
+
+        <div class="billing-toggle-wrap">
+          <div class="billing-toggle" role="tablist" aria-label="Mode de tarification">
+            <button type="button" class="billing-btn active" data-billing="abo">
+              Abonnement Sérénité
+              <span class="mini-tag">-25% 1er trim.</span>
+            </button>
+            <button type="button" class="billing-btn" data-billing="licence">
+              Licence Définitive (Achat Unique)
+              <span class="mini-tag">Tarif Pilote</span>
+            </button>
+          </div>
+          <a href="../configurateur?secteur=montessori" class="btn btn-ghost">⚙️ Ouvrir dans le Configurateur</a>
+        </div>
+
+        <div class="offers-stack">
+          <!-- FORMULE 1 -->
+          <div class="offer-card">
+            <div class="offer-header">
+              <div class="offer-title-area">
+                <div class="tier-tags">
+                  <span class="tier-label">Formule 1 • Maison des Enfants Essentielle</span>
+                </div>
+                <h3 class="serif">Direction, Caisse &amp; Suivi Ambiances</h3>
+                <div class="sub">
+                  Secrétariat hors-ligne, caisse écolages/garderie, carnet d'observation par aires Montessori et application mobile Direction.
+                </div>
+              </div>
+
+              <div class="price-area">
+                <div class="price-view view-abo active">
+                  <div class="price-top-line">
+                    <span class="strike">249 000 Ar/mois</span>
+                    <span class="discount-pill">-24%</span>
+                    <span class="promo-chip">Pilote • 1<sup>er</sup> trim.</span>
+                  </div>
+                  <div class="big-price"><span class="num">189 000 Ar</span><span class="unit">/ mois</span></div>
+                  <div class="mini-terms">Puis <strong>249 000 Ar/mois</strong> ou <strong>210 000 Ar/mois</strong> en annuel</div>
+                </div>
+                <div class="price-view view-licence">
+                  <div class="price-top-line">
+                    <span class="strike">5 900 000 Ar</span>
+                    <span class="discount-pill">-17%</span>
+                    <span class="promo-chip">Tarif Pilote</span>
+                  </div>
+                  <div class="big-price"><span class="num">4 900 000 Ar</span><span class="unit">unique</span></div>
+                  <div class="mini-terms">Licence perpétuelle • Zéro loyer mensuel logiciel</div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="features-2col">
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Carnet d'observation Montessori</strong> (Présenté / En cours / Acquis) sur les 5 aires</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Journal de caisse complet</strong>, reçus groupés &amp; écritures comptables inaltérables</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>100 % hors-ligne (1 à 2 postes)</strong> + consultation mobile Direction</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Gestion des fratries, périscolaire, cantine &amp; <strong>alertes impayés</strong></span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Livrets d'étape PDF A4 qualitatifs</strong> personnalisés aux couleurs de votre école</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Reprise gratuite de vos listes Excel &amp; support WhatsApp 6j/7</span></li>
+            </ul>
+
+            <div class="offer-footer-bar">
+              <div class="alt-price-note">Adaptable aux petites structures (dès 89 000 Ar/mois via le simulateur).</div>
+              <a href="#contact" class="btn btn-ghost">Retenir la Formule 1</a>
+            </div>
+          </div>
+
+          <!-- FORMULE 2 VIP -->
+          <div class="offer-card vip">
+            <div class="offer-header">
+              <div class="offer-title-area">
+                <div class="tier-tags">
+                  <span class="tier-label">Formule 2 • Établissement Intégral</span>
+                  <span class="vip-badge">Recommandée • Ambiances &amp; Portail Familles</span>
+                </div>
+                <h3 class="serif">Montessori &amp; Lien Familles — Édition Intégrale</h3>
+                <div class="sub">
+                  Multi-postes jusqu'à 5 postes, billetage scellé 18h, paie RH CNaPS/IRSA + <strong>Portail Parents Photos &amp; Albums d'Observation</strong>.
+                </div>
+              </div>
+
+              <div class="price-area">
+                <div class="price-view view-abo active">
+                  <div class="price-top-line">
+                    <span class="strike">369 000 Ar/mois</span>
+                    <span class="discount-pill">-25%</span>
+                    <span class="promo-chip">Pilote • 1<sup>er</sup> trim.</span>
+                  </div>
+                  <div class="big-price"><span class="num">275 000 Ar</span><span class="unit">/ mois</span></div>
+                  <div class="mini-terms">Puis <strong>369 000 Ar/mois</strong> ou <strong>315 000 Ar/mois</strong> en annuel</div>
+                </div>
+                <div class="price-view view-licence">
+                  <div class="price-top-line">
+                    <span class="strike">8 500 000 Ar</span>
+                    <span class="discount-pill">-19%</span>
+                    <span class="promo-chip">Tarif Pilote</span>
+                  </div>
+                  <div class="big-price"><span class="num">6 900 000 Ar</span><span class="unit">unique</span></div>
+                  <div class="mini-terms">Licence perpétuelle • 6 mois d'hébergement photos offerts</div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="features-2col">
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Portail Parent Sécurisé &amp; Fil Photos d'Ambiance</strong> (cloisonné par enfant)</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Multi-Postes Réseau Local (jusqu'à 5 postes)</strong> sans conflit d'écriture</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Circuit de validation Direction</strong> avant publication &amp; gestion droit à l'image</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Billetage physique 18h scellé</strong>, guichets isolés &amp; tampon DUPLICATA anti-fraude</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Double suivi pédagogique :</strong> carnet Montessori 0-12 ans + passerelle bulletins collège-lycée</span></li>
+              <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Paie RH complète Malagasy</strong> (éducateurs, assistants, CNaPS, IRSA) + assistance 7j/7</span></li>
+            </ul>
+
+            <div class="offer-footer-bar">
+              <div class="alt-price-note">Tarif exact ajusté selon votre nombre de postes et d'élèves dans le configurateur.</div>
+              <a href="#contact" class="btn btn-primary">Choisir l'Édition Montessori Intégrale</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="extras-row">
+          <div class="extra-box">
+            <div class="icon-badge sage" style="margin-bottom:0; flex-shrink:0;">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+            </div>
+            <div>
+              <h4>Mise en service, reprise de listes &amp; formation sur site : 350 000 Ar</h4>
+              <p>Forfait unique d'installation et formation des éducateurs. <strong style="color:var(--sage);">Offert sur engagement annuel ou Licence Définitive.</strong></p>
+            </div>
+          </div>
+          <div class="extra-box">
+            <img src="../assets/img/pack_imprimante_cutout.webp" alt="Imprimante thermique 80mm POS" width="1081" height="760">
+            <div>
+              <h4>Option confort : Pack Imprimante Thermique 80 mm POS (450 000 Ar)</h4>
+              <p>Zéro cartouche d'encre, massicot automatique, 5 bobines offertes et reçus personnalisés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 : MODES D'ACQUISITION -->
+    <section id="acquisition" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-num">04 — Trois façons d'acquérir votre solution</div>
+          <h2>De l'abonnement souple jusqu'à la pleine propriété de votre patrimoine numérique.</h2>
+          <p>Vous choisissez votre modèle librement — et pouvez évoluer d'un palier à l'autre sans ressaisir vos données.</p>
+        </div>
+
+        <div class="models-grid">
+          <div class="model-card">
+            <span class="model-analogy">Option 1 • Location Sérénité</span>
+            <h3>Abonnement Mensuel ou Annuel</h3>
+            <p>Démarrez immédiatement avec un budget prévisible, hébergement et support inclus.</p>
+            <ul class="model-bullets">
+              <li><strong>Zéro gros investissement</strong> au démarrage</li>
+              <li><strong>Mises à jour et sauvegardes Cloud</strong> incluses</li>
+              <li><strong>Évolution libre</strong> des options à la carte</li>
+            </ul>
+            <div class="model-footer">Idéal pour démarrer sereinement dès cette rentrée.</div>
+          </div>
+
+          <div class="model-card">
+            <span class="model-analogy">Option 2 • Achat Définitif</span>
+            <h3>Licence Définitive Clés en Main</h3>
+            <p>Votre école acquiert définitivement le droit d'usage du logiciel — plus aucun loyer logiciel.</p>
+            <ul class="model-bullets">
+              <li><strong>Achat unique rentabilisé</strong> en moins de 24 mois</li>
+              <li><strong>Aucun abonnement mensuel logiciel</strong> à vie</li>
+              <li><strong>Formation &amp; mise en service offertes</strong></li>
+            </ul>
+            <div class="model-footer">Idéal pour maîtriser durablement vos charges fixes.</div>
+          </div>
+
+          <div class="model-card sovereign">
+            <span class="model-analogy">Option 3 • Souveraineté Totale</span>
+            <h3>Licence Définitive + Code Source</h3>
+            <p>Nous cédons le code source documenté pour une autonomie technique et patrimoniale totale.</p>
+            <ul class="model-bullets">
+              <li><strong>Indépendance technologique à vie</strong> vis-à-vis de tout éditeur</li>
+              <li><strong>Patrimoine cessible et extensible</strong> pour multi-campus</li>
+              <li><strong>Propriété exclusive</strong> de vos évolutions pédagogiques</li>
+            </ul>
+            <div class="model-footer">Modalités définies ensemble lors d'un entretien dédié.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 : OPTIONS & PERSPECTIVES D'AVENIR -->
+    <section id="perspectives">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-num">05 — Options &amp; perspectives d'évolution</div>
+          <h2>Des extensions activables uniquement quand votre école grandit.</h2>
+          <p>Votre socle reste léger et épuré aujourd'hui tout en étant prêt pour demain.</p>
+        </div>
+
+        <div class="ief-spotlight">
+          <div>
+            <span class="pill pill-sage">Option phare • Pôle Familles &amp; IEF</span>
+            <h3>Pôle Study Home Montessori (Instruction en Famille) à vos couleurs</h3>
+            <p>
+              Accompagnez des familles expatriées ou éloignées dans l'esprit Montessori avec votre école comme référent : carnet d'activités à la maison, suivi de progression sans pression et export du livret A4.
+            </p>
+            <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="homeschooling-pwa" class="btn btn-primary">Découvrir le dossier Study Home PWA →</a>
+              <a href="../configurateur?secteur=montessori" class="btn btn-ghost">Simuler mon tarif Montessori</a>
+            </div>
+          </div>
+          <div class="ief-mini">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>Study Home • Marque École</span>
+              <span style="color:var(--sage);">100 % Hors-ligne</span>
+            </div>
+            <div class="ief-row"><span>Aires Montessori à la maison</span><strong style="color:var(--sage);">Suivi parents</strong></div>
+            <div class="ief-row"><span>Dossier d'étape A4 officiel</span><strong>Export 1 clic</strong></div>
+          </div>
+        </div>
+
+        <div class="opt-grid-8">
+          <div class="opt-card">
+            <div class="opt-ico sage"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16"/></svg></div>
+            <h4>Albums &amp; Carnets d'Ambiance</h4>
+            <span>Compilation semestrielle automatique des photos et observations en un beau livret A4.</span>
+          </div>
+          <div class="opt-card">
+            <div class="opt-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72"/></svg></div>
+            <h4>Passerelle WhatsApp &amp; SMS</h4>
+            <span>Reçus instantanés, notifications d'accueil et rappels courtois d'écolage.</span>
+          </div>
+          <div class="opt-card">
+            <div class="opt-ico sage"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/></svg></div>
+            <h4>Paiement Mobile Money</h4>
+            <span>Rapprochement MVola, Orange &amp; Airtel Money sans déplacement des parents.</span>
+          </div>
+          <div class="opt-card">
+            <div class="opt-ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-5"/></svg></div>
+            <h4>Badges RFID, Garderie &amp; Cantine</h4>
+            <span>Pointage garderie horaire et alertes allergies alimentaires strictes à la cantine.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="alt-bg" style="border-bottom:none;">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Découvrons votre future gestion Montessori en 30 minutes.</h2>
+            <p>
+              Démonstration en direct sur ordinateur à Antananarivo ou en visioconférence : nous adaptons ensemble les aires Montessori, les ambiances et le budget exact à votre structure.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://wa.me/261347151789?text=Bonjour%2C%20je%20souhaite%20planifier%20une%20d%C3%A9monstration%20de%20Study%20Agent%20%C3%89dition%20Montessori." class="cta-btn-wa" target="_blank" rel="noopener">
+              Échanger sur WhatsApp (+261 34 71 517 89)
+            </a>
+            <a href="../configurateur?secteur=montessori" class="cta-btn-tel">
+              ⚙️ Composer mon devis Montessori en ligne →
+            </a>
+            <span class="cta-meta">Démonstration gratuite • Mise en service sous 48h</span>
+          </div>
+        </div>
+
+        <footer>
+          <span>© 2026 Missi Innovation — Solutions Logicielles Métiers • Madagascar</span>
+          <span style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="/mg" style="text-decoration:underline;">Catalogue Missi Innovation</a>
+            <a href="presentation-visuelle" style="text-decoration:underline;">Study Agent Pro</a>
+            <a href="study-agent-freinet" style="text-decoration:underline;">Édition Freinet</a>
+            <a href="homeschooling-pwa" style="text-decoration:underline;">Study Home PWA</a>
+          </span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi">
+    <div class="lb-bar" onclick="event.stopPropagation()">
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" onclick="lbZoomOut()">−</button>
+        <button type="button" class="lb-btn" id="lb-pct" onclick="lbReset()">100%</button>
+        <button type="button" class="lb-btn" onclick="lbZoomIn()">+</button>
+      </div>
+      <span style="font-size:12px; color:#D6D3D1;">Cliquez ou utilisez la molette pour zoomer / glisser</span>
+      <button type="button" class="lb-close" id="lb-close" title="Fermer (Échap)">✕</button>
+    </div>
+    <div id="lb-vp">
+      <img id="lightbox-img" src="" alt="Capture agrandie" draggable="false">
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById('tab-' + btn.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.billing-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.billing;
+        document.querySelectorAll('.billing-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.price-view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.view-' + mode).forEach(v => v.classList.add('active'));
+      });
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbVp = document.getElementById('lb-vp');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbPct = document.getElementById('lb-pct');
+    let lbZoom = 1, lbBaseW = 0, lbDragged = false, lbDown = false, lbStartX = 0, lbStartY = 0, lbScrollL = 0, lbScrollT = 0;
+
+    function lbApply(ax, ay, oldZ) {
+      if (lbPct) lbPct.textContent = Math.round(lbZoom * 100) + '%';
+      if (lbZoom <= 1.02) {
+        lbZoom = 1; lbBaseW = 0;
+        lbImg.style.width = 'auto'; lbImg.style.maxWidth = '92vw'; lbImg.style.maxHeight = '78vh';
+        lbImg.classList.remove('is-zoomed'); lbVp.scrollLeft = 0; lbVp.scrollTop = 0;
+        return;
+      }
+      if (!lbBaseW) {
+        const natW = lbImg.naturalWidth || 900, natH = lbImg.naturalHeight || 600;
+        const maxW = Math.max(240, lbVp.clientWidth - 32), maxH = Math.max(180, lbVp.clientHeight - 32);
+        lbBaseW = Math.max(lbImg.getBoundingClientRect().width || 0, Math.round(natW * Math.min(maxW / natW, maxH / natH, 1.6)));
+      }
+      const r = lbVp.getBoundingClientRect();
+      const rx = typeof ax === 'number' ? ax - r.left : lbVp.clientWidth / 2;
+      const ry = typeof ay === 'number' ? ay - r.top : lbVp.clientHeight / 2;
+      const kx = (lbVp.scrollLeft + rx) / Math.max(1, lbVp.scrollWidth);
+      const ky = (lbVp.scrollTop + ry) / Math.max(1, lbVp.scrollHeight);
+      lbImg.style.maxWidth = 'none'; lbImg.style.maxHeight = 'none';
+      lbImg.style.width = Math.round(lbBaseW * lbZoom) + 'px';
+      lbImg.classList.add('is-zoomed');
+      if (oldZ === 1 && typeof ax !== 'number') {
+        lbVp.scrollLeft = Math.max(0, (lbVp.scrollWidth - lbVp.clientWidth) / 2);
+        lbVp.scrollTop = Math.max(0, (lbVp.scrollHeight - lbVp.clientHeight) / 2);
+      } else {
+        lbVp.scrollLeft = Math.max(0, kx * lbVp.scrollWidth - rx);
+        lbVp.scrollTop = Math.max(0, ky * lbVp.scrollHeight - ry);
+      }
+    }
+    function lbSet(z, x, y) { const o = lbZoom; lbZoom = Math.min(3.5, Math.max(1, Math.round(z * 100) / 100)); lbApply(x, y, o); }
+    window.lbZoomIn = (x, y) => lbSet(lbZoom + 0.4, x, y);
+    window.lbZoomOut = (x, y) => lbSet(lbZoom <= 1.4 ? 1 : lbZoom - 0.4, x, y);
+    window.lbReset = () => lbSet(1);
+
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+        lbSet(1);
+      });
+    });
+    lbImg.addEventListener('click', e => {
+      e.stopPropagation();
+      if (lbDragged) { lbDragged = false; return; }
+      lbSet(lbZoom <= 1.05 ? 1.8 : 1, e.clientX, e.clientY);
+    });
+    lbVp.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (e.deltaY < 0) lbZoomIn(e.clientX, e.clientY); else lbZoomOut(e.clientX, e.clientY);
+    }, { passive: false });
+    lbVp.addEventListener('mousedown', e => {
+      if (e.button !== 0 || lbZoom <= 1) return;
+      lbDown = true; lbDragged = false; lbStartX = e.clientX; lbStartY = e.clientY;
+      lbScrollL = lbVp.scrollLeft; lbScrollT = lbVp.scrollTop; lbVp.classList.add('is-panning');
+    });
+    window.addEventListener('mouseup', () => {
+      if (!lbDown) return;
+      lbDown = false; lbVp.classList.remove('is-panning');
+      setTimeout(() => { lbDragged = false; }, 40);
+    });
+    lbVp.addEventListener('mousemove', e => {
+      if (!lbDown || lbZoom <= 1) return;
+      const dx = e.clientX - lbStartX, dy = e.clientY - lbStartY;
+      if (Math.hypot(dx, dy) > 4) lbDragged = true;
+      if (lbDragged) { e.preventDefault(); lbVp.scrollLeft = lbScrollL - dx; lbVp.scrollTop = lbScrollT - dy; }
+    });
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    lbVp.addEventListener('click', e => { if (e.target === lbVp && !lbDragged) lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      else if (e.key === '+' || e.key === '=') lbZoomIn();
+      else if (e.key === '-') lbZoomOut();
+      else if (e.key === '0') lbReset();
+    });
+  </script>
+</body>
+</html>

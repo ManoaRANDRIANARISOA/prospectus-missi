@@ -8,53 +8,67 @@ Ce projet regroupe l'ensemble des catalogues officiels, propositions commerciale
 
 Le projet adopte les standards de l'industrie :
 - **Séparation Stricte Public / Privé** : Tout le contenu exposé en ligne réside dans `public/`. Les scripts, variables d'environnement (`.env`) et configurations système restent protégés à la racine.
-- **Organisation par Domaine Métier** : Les pages sont regroupées par secteur d'activité (`education/`, `entreprises/`, `hotellerie/`, `web/`, `docs/`).
-- **URLs Propres (Kebab-case)** : Noms de fichiers explicites, modernes et optimisés SEO.
+- **Organisation par Domaine Métier** : Les pages sont regroupées par secteur d'activité (`education/`, `hotellerie/`, `tourisme/`, `entreprises/`, `services/`, `web/`, `docs/`).
+- **URLs Propres (Kebab-case)** : Noms de fichiers explicites, modernes et optimisés SEO (`cleanUrls: true`).
+- **Répertoire Complet des URLs** : Voir [**`docs-interne/ARBORESCENCE_URLS.md`**](docs-interne/ARBORESCENCE_URLS.md) pour la liste exhaustive de toutes les pages publiques, liens directs clients (manuels, éditions segmentées) et redirections 301.
 - **Rétrocompatibilité Totale** : Règles de redirection 301 configurées dans `firebase.json` pour garantir que tout ancien lien partagé par email ou WhatsApp continue de fonctionner immédiatement.
 
 ```
 prospectus-missi/
 ├── public/                                           # Racine publique servie aux utilisateurs
-│   ├── index.html                                    # Portail central & Catalogue officiel interactif
+│   ├── index.html                                    # Portail International (FR)
+│   ├── en/index.html                                 # Portail International (EN)
+│   ├── mg/index.html                                 # Portail Catalogue Madagascar (FR-MG)
+│   ├── configurateur.html                            # Configurateur de devis A4 (?secteur=...)
+│   ├── mentions-legales.html                         # Mentions légales & CGV
+│   ├── admin/index.html                              # Console admin privée (noindex)
 │   │
-│   ├── education/                                    # Pôle Éducation (Study Agent Pro)
-│   │   ├── presentation-visuelle.html                # Dossier A4 HD avec 12 captures réelles (zoom interactif)
-│   │   ├── offre-petite-structure.html               # Formule Essentielle (< 300 élèves)
-│   │   ├── offre-moyenne-structure.html              # Formule Performance (300 à 1000 élèves)
-│   │   ├── offre-grande-structure.html               # Formule Prestige & Multi-Campus (> 1000 élèves)
+│   ├── education/                                    # Pôle Éducation (Study Agent Pro & IEF)
+│   │   ├── presentation-visuelle.html                # Dossier A4 HD (12 captures + zoom/pan)
+│   │   ├── study-agent-freinet.html                  # Édition Pédagogie Freinet
+│   │   ├── study-agent-montessori.html               # Édition Pédagogie Montessori
+│   │   ├── homeschooling-pwa.html                    # Study Home PWA (Instruction en famille)
+│   │   ├── offre-petite-structure.html               # Lien direct (< 300 élèves)
+│   │   ├── offre-moyenne-structure.html              # Lien direct (300 à 1000 élèves)
+│   │   ├── offre-grande-structure.html               # Lien direct (> 1000 élèves)
 │   │   ├── proposition-papier-art.html               # Variante A/B : Style Atelier Papier d'Art
 │   │   ├── proposition-bento-glass.html              # Variante A/B : Style Bento Glassmorphism
 │   │   ├── perspectives-atelier-3d.html              # Perspectives & évolutions futures (Atelier 3D)
 │   │   └── perspectives-bento-ui.html                # Perspectives & évolutions futures (Bento UI)
 │   │
-│   ├── entreprises/                                  # Pôle Entreprises & PME (Missi Innovation Enterprise)
+│   ├── hotellerie/                                   # Pôle Hôtellerie & Restauration (ResiPro)
+│   │   ├── presentation-visuelle.html                # Dossier visuel 10 écrans + zoom/pan
+│   │   └── resipro.html                              # Proposition A4 Hôtels, Lodges & Restaurants (4 pages)
+│   │
+│   ├── tourisme/                                     # Pôle Tour-Opérateurs & Réceptifs
+│   │   └── tour-operator.html                        # Proposition TourAgent Pro (4 pages A4)
+│   │
+│   ├── entreprises/                                  # Pôle Entreprises & PME
 │   │   └── erp-societe.html                          # Proposition ERP : Facturation NIF/STAT, Stocks & RH
 │   │
-│   ├── hotellerie/                                   # Pôle Hôtellerie & Restauration (ResiPro)
-│   │   └── resipro.html                              # Proposition Progiciel Hôtels, Lodges & Restaurants
+│   ├── services/                                     # Pôle Services IT & Transformation Digitale
+│   │   └── prestations-sur-mesure-et-securite.html   # Infogérance, Box Fibre & Dév Sur-Mesure
 │   │
 │   ├── web/                                          # Pôle Présence Numérique & Vitrine
-│   │   └── site-vitrine.html                         # Proposition One-Page Haute Conversion & Google Maps
+│   │   └── site-vitrine.html                         # Offre Sites Vitrines Connectés (Thème Vert)
 │   │
-│   ├── docs/                                         # Pôle Manuels d'Exploitation & Guides d'Ingénierie
-│   │   ├── guide-utilisateur.html                    # Manuel utilisateur intégral terrain (2 349 lignes)
+│   ├── docs/                                         # Manuels & Guides (Lien direct client/interne)
+│   │   ├── guide-utilisateur.html                    # Manuel utilisateur intégral terrain
 │   │   ├── guide-sauvegardes-multipostes.html        # Guide sauvegardes SQLite, réseau LAN & reprises
-│   │   └── guide-architecture-multi-tenant.html      # Guide SaaS Multi-Tenant & synchronisation Cloud
+│   │   ├── guide-architecture-multi-tenant.html      # Guide SaaS Multi-Tenant & synchronisation Cloud
+│   │   └── guide-opencode-llm-gratuits.html          # Guide outillage IA interne
 │   │
-│   └── assets/                                       # Ressources statiques optimisées
-│       └── img/                                      # Logo vectoriel officiel & 13 captures d'écran actives
+│   └── assets/                                       # Ressources statiques optimisées (CSS, JS, WebP, SVG)
 │
+├── docs-interne/                                     # Documentation interne du dépôt
+│   ├── ARBORESCENCE_URLS.md                          # Arborescence & liste complète des URLs visitables
+│   └── checklist-actions-manuelles.md
+├── commercial/                                       # Modèles et supports commerciaux
 ├── archive/                                          # Archives hors-production (non déployées)
-│   └── raw-screenshots/                              # 15 captures brutes d'origine sauvegardées
-│
 ├── scripts/                                          # Scripts d'automatisation & CI/CD
 │   └── deploy-supabase.mjs                           # Déploiement automatisé vers Supabase Storage
-│
-├── firebase.json                                     # Configuration Firebase Hosting (public: "public" + 301 redirects)
-├── .firebaserc                                       # Projet Firebase actif ("missi-innovation")
-├── package.json                                      # Dépendances npm et scripts de lancement
-├── .env.example                                      # Gabarit des variables d'environnement
-└── README.md                                         # Ce document
+├── firebase.json                                     # Configuration Firebase Hosting (cleanUrls + 301)
+└── package.json                                      # Dépendances npm et scripts de lancement
 ```
 
 ---

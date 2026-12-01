@@ -47,22 +47,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Charte TourAgent Pro & Missi Innovation */
-            --rust: #A45A3D;
-            --rust-light: #F8EFEA;
-            --rust-dark: #824229;
-            --text-dark: #2A2A2A;
-            --text-gray: #555555;
-            --text-light: #888888;
-            --border: #E5DCD5;
-            --border-warm: #E2D9CF;
-            --green: #15803D;
+            /* Charte Lin & Bruns Nobles — TourAgent Pro */
+            --rust: #7B533E;
+            --rust-light: #EFE6DB;
+            --rust-dark: #5C3C2B;
+            --text-dark: #3B2820;
+            --text-gray: #624D42;
+            --text-light: #8E796B;
+            --border: #D8CBB8;
+            --border-warm: #D8CBB8;
+            --green: #4A5D4E;
             --green-light: #EAEFE9;
-            --safari: #1E3A2F;
-            --safari-light: #EBF3EE;
-            --amber: #B45309;
-            --amber-light: #FEF3C7;
-            --bg-app: #2A2826;
+            --safari: #4A5D4E;
+            --safari-light: #EAEFE9;
+            --amber: #7B533E;
+            --amber-light: #EFE6DB;
+            --bg-app: #2B1C15;
         }
 
         * {
@@ -127,17 +127,16 @@
         .page {
             width: 210mm;
             min-height: 297mm;
-            max-height: 297mm;
-            padding: 13mm 16mm 12mm 16mm;
-            margin: 15mm auto;
-            background: white;
+            padding: 13mm 16mm 11mm 16mm;
+            margin: 14mm auto;
+            background: #FDFBF8;
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
             position: relative;
             box-sizing: border-box;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .page-content-area {
@@ -615,86 +614,87 @@
         .workflow-section {
             background: #F6F1E9;
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
-            padding: 7px 11px;
-            margin-top: 6px;
-            margin-bottom: 6px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            margin-bottom: 14px;
         }
 
         .wf-header {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 5px;
+            margin-bottom: 9px;
         }
 
         .wf-header h3 {
-            font-size: 11px;
+            font-size: 13px;
             color: var(--rust-dark);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .wf-steps-grid {
             display: grid;
             grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
-            align-items: center;
-            gap: 4px;
+            align-items: stretch;
+            gap: 5px;
         }
 
         .wf-step {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 5px 6px;
+            border-radius: 7px;
+            padding: 8px 8px;
             text-align: center;
-            min-height: 48px;
+            min-height: 76px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
         }
 
         .wf-step-num {
-            font-size: 8px;
+            font-size: 8.5px;
             font-weight: 800;
             color: var(--rust);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 1px;
+            margin-bottom: 3px;
         }
 
         .wf-step-title {
-            font-size: 8.8px;
+            font-size: 10px;
             font-weight: 700;
             color: var(--text-dark);
-            line-height: 1.15;
-            margin-bottom: 2px;
+            line-height: 1.25;
+            margin-bottom: 4px;
         }
 
         .wf-step-desc {
-            font-size: 7.2px;
+            font-size: 9px;
             color: var(--text-gray);
-            line-height: 1.25;
+            line-height: 1.35;
         }
 
         .wf-step-arrow {
             color: var(--rust);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: bold;
-            opacity: 0.6;
+            opacity: 0.65;
+            align-self: center;
         }
 
         /* TABLEAU COMPARATIF ROI EXCEL VS TOURAGENT */
         .comparison-section {
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
+            border-radius: 10px;
             overflow: hidden;
             background: white;
-            margin-bottom: 6px;
+            margin-bottom: 14px;
         }
 
         .comp-header {
             background: #F6F1E9;
-            padding: 5px 11px;
+            padding: 9px 14px;
             border-bottom: 1px solid var(--border-warm);
             display: flex;
             align-items: center;
@@ -702,24 +702,24 @@
         }
 
         .comp-header h3 {
-            font-size: 11px;
+            font-size: 13px;
             color: var(--rust-dark);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .comp-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 8.4px;
+            font-size: 10px;
         }
 
         .comp-table th {
             text-align: left;
-            padding: 4px 8px;
-            background: #F5EFE8;
+            padding: 7px 11px;
+            background: #EBE3D5;
             font-weight: 700;
             color: var(--text-dark);
-            font-size: 8px;
+            font-size: 9.5px;
             border-bottom: 1px solid var(--border-warm);
             text-transform: uppercase;
             letter-spacing: 0.3px;
@@ -732,14 +732,14 @@
 
         .comp-table th.th-new {
             color: var(--rust-dark);
-            background: #FDF4ED;
+            background: #EFE6DB;
         }
 
         .comp-table td {
-            padding: 4px 8px;
-            border-bottom: 1px solid #F5EFE8;
+            padding: 7.5px 11px;
+            border-bottom: 1px solid #EFE6DB;
             vertical-align: middle;
-            line-height: 1.28;
+            line-height: 1.4;
         }
 
         .comp-table tr:last-child td {
@@ -749,13 +749,13 @@
         .comp-table td.td-old {
             background: #FFFBFB;
             color: #7F1D1D;
-            font-size: 8px;
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new {
-            background: #FFFDF9;
-            color: #27272A;
-            font-size: 8.2px;
+            background: #FDFBF8;
+            color: var(--text-dark);
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new strong {
@@ -766,17 +766,18 @@
         .roi-stats-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-            background: linear-gradient(135deg, #F6F1E9 0%, #F5EFE8 100%);
+            gap: 10px;
+            background: linear-gradient(135deg, #F6F1E9 0%, #EFE6DB 100%);
             border: 1px solid var(--border-warm);
-            border-radius: 6px;
-            padding: 6px 10px;
+            border-radius: 8px;
+            padding: 12px 12px;
+            margin-top: 6px;
         }
 
         .roi-stat-col {
             text-align: center;
             border-right: 1px dashed var(--border-warm);
-            padding: 0 4px;
+            padding: 0 6px;
         }
 
         .roi-stat-col:last-child {
@@ -784,18 +785,18 @@
         }
 
         .roi-stat-val {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 800;
             color: var(--rust-dark);
             font-family: 'Bricolage Grotesque', sans-serif;
-            line-height: 1.1;
+            line-height: 1.15;
+            margin-bottom: 3px;
         }
 
         .roi-stat-lbl {
-            font-size: 7.2px;
+            font-size: 9.2px;
             color: var(--text-gray);
-            line-height: 1.25;
-            margin-top: 1px;
+            line-height: 1.35;
         }
 
         /* MATRICE COMPARATIVE FORMULE 1 VS FORMULE 2 (PAGE 2) */
@@ -1152,10 +1153,11 @@
             </div>
 
             <div class="nav-actions">
+                <a href="/configurateur?secteur=tourisme" class="nav-link-btn">⚙️ Configurateur</a>
                 <a href="/mg" class="nav-link-btn">← Catalogue Showroom</a>
-                <button onclick="window.print()" class="btn-print-copper" title="Imprimer le dossier officiel en 3 pages A4">
+                <button onclick="window.print()" class="btn-print-copper" title="Imprimer le dossier officiel en 4 pages A4">
                     <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    <span>Imprimer A4 (3 Pages)</span>
+                    <span>Imprimer A4 (4 Pages)</span>
                 </button>
             </div>
         </div>
@@ -1169,9 +1171,7 @@
             <!-- Header Top -->
             <div class="header-top">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 38px; height: 38px; border-radius: 9px; background: #3B2820; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(28, 25, 23, 0.15); border: 1px solid #443E3A; flex-shrink: 0;">
-                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="border-radius: 9px; display: block;">
-                    </div>
+                    <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="display: block; flex-shrink: 0;">
                     <div class="header-left">
                         PROPOSITION COMMERCIALE — TOUR OPÉRATEURS &amp; AGENCES RÉCEPTIVES
                         <div class="sub">TourAgent Pro &bull; Pilotage de Circuits, Devises EUR/USD, Vouchers &amp; Flotte 4x4 Madagascar</div>
@@ -1270,6 +1270,53 @@
                 </div>
             </div>
 
+            <!-- BANDEAU DE RÉASSURANCE & CHIFFRES D'IMPACT -->
+            <div class="roi-stats-strip" style="margin-top: 14px;">
+                <div class="roi-stat-col">
+                    <div class="roi-stat-val">+300%</div>
+                    <div class="roi-stat-lbl">Rapidité de réponse aux agences B2B</div>
+                </div>
+                <div class="roi-stat-col">
+                    <div class="roi-stat-val">0 Litige</div>
+                    <div class="roi-stat-lbl">Grâce aux vouchers horodatés avec les lodges</div>
+                </div>
+                <div class="roi-stat-col">
+                    <div class="roi-stat-val">100%</div>
+                    <div class="roi-stat-lbl">Opérationnel en brousse sans Internet</div>
+                </div>
+                <div class="roi-stat-col">
+                    <div class="roi-stat-val">&lt; 48h</div>
+                    <div class="roi-stat-lbl">Déploiement complet &amp; formation en agence</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Page 1 -->
+        <div class="page-footer">
+            <span><strong>Missi Innovation</strong> &bull; TourAgent Pro &bull; Dossier Officiel Tour Opérateur</span>
+            <span>Page 01 / 04 &bull; Vision Métier &amp; Piliers Réceptifs</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 2 : CHAÎNE LOGISTIQUE & COMPARATIF ROI
+         ========================================================================== -->
+    <div class="page" id="page-1b">
+        <div class="page-content-area">
+            <div class="header-top">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="display: block; flex-shrink: 0;">
+                    <div class="header-left">
+                        CHAÎNE LOGISTIQUE RÉCEPTIVE &amp; COMPARATIF ROI
+                        <div class="sub">Workflow 360° &bull; Gestion Traditionnelle Excel vs Plateforme TourAgent Pro</div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <strong>Maîtrise des Marges</strong><br>
+                    <span>Devises EUR / USD / MGA</span>
+                </div>
+            </div>
+
             <!-- WORKFLOW OPÉRATIONNEL DMC (5 ÉTAPES CLÉS) -->
             <div class="workflow-section">
                 <div class="wf-header">
@@ -1318,9 +1365,9 @@
                 <table class="comp-table">
                     <thead>
                         <tr>
-                            <th style="width: 25%;">Enjeux Réceptifs</th>
+                            <th style="width: 24%;">Enjeux Réceptifs</th>
                             <th style="width: 37%;" class="th-old">Gestion Classique (Excel / Fichiers Manuels)</th>
-                            <th style="width: 38%;" class="th-new">Avec Plateforme TourAgent Pro</th>
+                            <th style="width: 39%;" class="th-new">Avec Plateforme TourAgent Pro</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1353,31 +1400,18 @@
                 </table>
             </div>
 
-            <!-- BANDEAU DE RÉASSURANCE & CHIFFRES D'IMPACT -->
-            <div class="roi-stats-strip">
-                <div class="roi-stat-col">
-                    <div class="roi-stat-val">+300%</div>
-                    <div class="roi-stat-lbl">Rapidité de réponse aux agences B2B</div>
-                </div>
-                <div class="roi-stat-col">
-                    <div class="roi-stat-val">0 Litige</div>
-                    <div class="roi-stat-lbl">Grâce aux vouchers horodatés avec les lodges</div>
-                </div>
-                <div class="roi-stat-col">
-                    <div class="roi-stat-val">100%</div>
-                    <div class="roi-stat-lbl">Opérationnel en brousse sans Internet</div>
-                </div>
-                <div class="roi-stat-col">
-                    <div class="roi-stat-val">&lt; 48h</div>
-                    <div class="roi-stat-lbl">Déploiement complet &amp; formation en agence</div>
-                </div>
+            <div style="background: #EAEFE9; border: 1px solid #C5D2C7; border-left: 4px solid #4A5D4E; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 4px;">
+                <p style="font-size: 10px; color: #3B2820; line-height: 1.45; margin: 0;">
+                    <strong>🌐 Portail Vitrine Agence &amp; Circuits :</strong> Valorisez vos itinéraires phares sur un site web rapide connecté à WhatsApp avec hébergement Google Cloud 0 Ar/mois.
+                </p>
+                <a href="/web/site-vitrine" class="no-print" style="white-space: nowrap; background: #4A5D4E; color: #FDFBF8; font-size: 9.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; text-decoration: none;">Offre Site Vitrine →</a>
             </div>
         </div>
 
-        <!-- Footer Page 1 -->
+        <!-- Footer Page 2 -->
         <div class="page-footer">
             <span><strong>Missi Innovation</strong> &bull; TourAgent Pro &bull; Dossier Officiel Tour Opérateur</span>
-            <span>Page 01 / 03 &bull; Vision Métier &amp; Piliers Réceptifs</span>
+            <span>Page 02 / 04 &bull; Chaîne Logistique &amp; Comparatif ROI</span>
         </div>
     </div>
 
@@ -1593,10 +1627,10 @@
             </div>
         </div>
 
-        <!-- Footer Page 2 -->
+        <!-- Footer Page 3 -->
         <div class="page-footer">
             <span><strong>Missi Innovation</strong> &bull; TourAgent Pro &bull; Dossier Officiel Tour Opérateur</span>
-            <span>Page 02 / 03 &bull; Offres d'Adoption &amp; Validation</span>
+            <span>Page 03 / 04 &bull; Offres d'Adoption &amp; Validation</span>
         </div>
     </div>
 
@@ -1731,18 +1765,18 @@
             </div>
         </div>
 
-        <!-- Footer Page 3 -->
+        <!-- Footer Page 4 -->
         <div class="page-footer">
             <span><strong>Missi Innovation</strong> &bull; TourAgent Pro &bull; Dossier Officiel Tour Opérateur</span>
-            <span>Page 03 / 03 &bull; Spécifications Fonctionnelles &amp; Engagements</span>
+            <span>Page 04 / 04 &bull; Spécifications Fonctionnelles &amp; Engagements</span>
         </div>
     </div>
 
     <!-- PIED DE PAGE WEB UNIFIÉ HAUTE VISIBILITÉ (MASQUÉ À L'IMPRESSION) -->
     <footer class="web-footer-unified no-print">
-        <div class="web-footer-brand-row">
-            <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="26" height="26" style="border-radius: 6px;">
-            <span>MISSI INNOVATION &bull; Solutions Logicielles Métiers &bull; Madagascar</span>
+        <div class="web-footer-brand-row" style="flex-direction: column; gap: 8px;">
+            <img src="/assets/img/brand/missi-logo-horizontal-light.svg" alt="Missi Innovation" height="34" style="width: auto; display: block;">
+            <span>Solutions Logicielles Métiers &bull; Tourisme &amp; Réceptifs Madagascar</span>
         </div>
         <p class="web-footer-subtext">
             Éditeur de progiciels métiers de haute précision pour le Tourisme, l'Hôtellerie et les Entreprises. Document officiel calibré pour affichage web et impression A4.

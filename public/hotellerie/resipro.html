@@ -47,18 +47,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Couleurs de la charte ResiPro */
-            --rust: #A45A3D;
-            --rust-light: #F8EFEA;
-            --rust-dark: #824229;
-            --text-dark: #2A2A2A;
-            --text-gray: #555555;
-            --text-light: #888888;
-            --border: #E5DCD5;
-            --green: #2E7D32;
-            --green-light: #E8F5E9;
-            --amber: #B45309;
-            --amber-light: #FEF3C7;
+            /* Charte Lin & Bruns Nobles — ResiPro Suite */
+            --rust: #7B533E;
+            --rust-light: #EFE6DB;
+            --rust-dark: #5C3C2B;
+            --text-dark: #3B2820;
+            --text-gray: #624D42;
+            --text-light: #8E796B;
+            --border: #D8CBB8;
+            --border-warm: #D8CBB8;
+            --green: #4A5D4E;
+            --green-light: #EAEFE9;
+            --amber: #7B533E;
+            --amber-light: #EFE6DB;
         }
 
         * {
@@ -70,8 +71,8 @@
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-dark);
-            background-color: #2A2826;
-            font-size: 11.5px;
+            background-color: #2B1C15;
+            font-size: 11px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
@@ -86,32 +87,33 @@
 
         /* FOOTER WEB UNIFIÉ HAUTE VISIBILITÉ (WEB ONLY) */
         .web-footer-unified {
-            margin: 40px auto 25px auto;
+            margin: 36px auto 28px auto;
             max-width: 960px;
             text-align: center;
-            padding: 24px 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            color: #D6D3D1;
-            font-size: 11px;
+            padding: 26px 20px;
+            border: 1px solid rgba(200, 162, 130, 0.25);
+            color: #EDE5DA;
+            font-size: 11.5px;
             background: #3B2820;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
         }
 
         .web-footer-brand-row {
             display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: #F6F1E9;
             margin-bottom: 8px;
         }
 
         .web-footer-subtext {
-            color: #A8A29E;
-            font-size: 10.5px;
-            line-height: 1.5;
-            max-width: 700px;
+            color: #C8A282;
+            font-size: 11px;
+            line-height: 1.55;
+            max-width: 680px;
             margin: 0 auto;
         }
 
@@ -123,14 +125,22 @@
         .page {
             width: 210mm;
             min-height: 297mm;
-            max-height: 297mm;
-            padding: 13mm 16mm 14mm 16mm;
-            margin: 15mm auto;
-            background: white;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            padding: 13mm 16mm 11mm 16mm;
+            margin: 14mm auto;
+            background: #FDFBF8;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.32);
             position: relative;
             box-sizing: border-box;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .page-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         @media print {
@@ -143,7 +153,8 @@
             .page {
                 margin: 0 !important;
                 box-shadow: none !important;
-                padding: 12mm 15mm 12mm 15mm !important;
+                background: white !important;
+                padding: 12mm 15mm 10mm 15mm !important;
                 width: 210mm !important;
                 height: 297mm !important;
                 max-height: 297mm !important;
@@ -152,12 +163,6 @@
                 page-break-inside: avoid !important;
                 overflow: hidden !important;
                 box-sizing: border-box !important;
-            }
-
-            .page-footer {
-                bottom: 6mm !important;
-                left: 15mm !important;
-                right: 15mm !important;
             }
 
             .no-print {
@@ -754,16 +759,14 @@
             line-height: 1.45;
         }
 
-        /* FOOTER */
+        /* FOOTER EN FLUX FLEX (ZÉRO CHEVAUCHEMENT) */
         .page-footer {
-            position: absolute;
-            bottom: 8mm;
-            left: 16mm;
-            right: 16mm;
+            margin-top: auto;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             border-top: 1px solid var(--border);
-            padding-top: 5px;
+            padding-top: 7px;
             font-size: 9.5px;
             color: var(--text-light);
         }
@@ -900,89 +903,90 @@
             }
         }
 
-        /* WORKFLOW & COMPARISON HÔTELIER */
+        /* WORKFLOW & COMPARISON HÔTELIER (TYPOGRAPHIE UNIFORME & AÉRÉE) */
         .workflow-section {
             background: #F6F1E9;
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
-            padding: 7px 11px;
-            margin-top: 6px;
-            margin-bottom: 6px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            margin-bottom: 14px;
         }
 
         .wf-header {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 5px;
+            margin-bottom: 9px;
         }
 
         .wf-header h3 {
-            font-size: 11px;
-            color: var(--rust);
-            font-weight: 600;
+            font-size: 13px;
+            color: var(--rust-dark);
+            font-weight: 700;
         }
 
         .wf-steps-grid {
             display: grid;
             grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
-            align-items: center;
-            gap: 4px;
+            align-items: stretch;
+            gap: 5px;
         }
 
         .wf-step {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 5px 6px;
+            border-radius: 7px;
+            padding: 8px 8px;
             text-align: center;
-            min-height: 48px;
+            min-height: 76px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
         }
 
         .wf-step-num {
-            font-size: 8px;
+            font-size: 8.5px;
             font-weight: 800;
             color: var(--rust);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 1px;
+            margin-bottom: 3px;
         }
 
         .wf-step-title {
-            font-size: 8.8px;
+            font-size: 10px;
             font-weight: 700;
             color: var(--text-dark);
-            line-height: 1.15;
-            margin-bottom: 2px;
+            line-height: 1.25;
+            margin-bottom: 4px;
         }
 
         .wf-step-desc {
-            font-size: 7.2px;
+            font-size: 9px;
             color: var(--text-gray);
-            line-height: 1.25;
+            line-height: 1.35;
         }
 
         .wf-step-arrow {
             color: var(--rust);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: bold;
-            opacity: 0.6;
+            opacity: 0.65;
+            align-self: center;
         }
 
         .comparison-section {
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
+            border-radius: 10px;
             overflow: hidden;
             background: white;
-            margin-bottom: 6px;
+            margin-bottom: 14px;
         }
 
         .comp-header {
             background: #F6F1E9;
-            padding: 5px 11px;
+            padding: 9px 14px;
             border-bottom: 1px solid var(--border-warm);
             display: flex;
             align-items: center;
@@ -990,24 +994,24 @@
         }
 
         .comp-header h3 {
-            font-size: 11px;
-            color: var(--rust);
-            font-weight: 600;
+            font-size: 13px;
+            color: var(--rust-dark);
+            font-weight: 700;
         }
 
         .comp-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 8.4px;
+            font-size: 10px;
         }
 
         .comp-table th {
             text-align: left;
-            padding: 4px 8px;
-            background: #F5EFE8;
+            padding: 7px 11px;
+            background: #EBE3D5;
             font-weight: 700;
             color: var(--text-dark);
-            font-size: 8px;
+            font-size: 9.5px;
             border-bottom: 1px solid var(--border-warm);
             text-transform: uppercase;
             letter-spacing: 0.3px;
@@ -1019,15 +1023,15 @@
         }
 
         .comp-table th.th-new {
-            color: var(--rust);
-            background: #FDF4ED;
+            color: var(--rust-dark);
+            background: #EFE6DB;
         }
 
         .comp-table td {
-            padding: 4px 8px;
-            border-bottom: 1px solid #F5EFE8;
+            padding: 7.5px 11px;
+            border-bottom: 1px solid #EFE6DB;
             vertical-align: middle;
-            line-height: 1.28;
+            line-height: 1.4;
         }
 
         .comp-table tr:last-child td {
@@ -1037,33 +1041,34 @@
         .comp-table td.td-old {
             background: #FFFBFB;
             color: #7F1D1D;
-            font-size: 8px;
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new {
-            background: #FFFDF9;
-            color: #27272A;
-            font-size: 8.2px;
+            background: #FDFBF8;
+            color: var(--text-dark);
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new strong {
-            color: var(--rust);
+            color: var(--rust-dark);
         }
 
         .roi-stats-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-            background: linear-gradient(135deg, #F6F1E9 0%, #F5EFE8 100%);
+            gap: 10px;
+            background: linear-gradient(135deg, #F6F1E9 0%, #EFE6DB 100%);
             border: 1px solid var(--border-warm);
-            border-radius: 6px;
-            padding: 6px 10px;
+            border-radius: 8px;
+            padding: 12px 12px;
+            margin-top: 6px;
         }
 
         .roi-stat-col {
             text-align: center;
             border-right: 1px dashed var(--border-warm);
-            padding: 0 4px;
+            padding: 0 6px;
         }
 
         .roi-stat-col:last-child {
@@ -1071,18 +1076,56 @@
         }
 
         .roi-stat-val {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 800;
             color: var(--rust);
             font-family: 'Bricolage Grotesque', sans-serif;
-            line-height: 1.1;
+            line-height: 1.15;
+            margin-bottom: 3px;
         }
 
         .roi-stat-lbl {
-            font-size: 7.2px;
+            font-size: 9.2px;
             color: var(--text-gray);
-            line-height: 1.25;
-            margin-top: 1px;
+            line-height: 1.35;
+        }
+
+        .synergy-banner {
+            background: #EAEFE9;
+            border: 1px solid #C5D2C7;
+            border-left: 4px solid #4A5D4E;
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        .synergy-banner p {
+            font-size: 10px;
+            color: #3B2820;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .synergy-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            background: #4A5D4E;
+            color: #FDFBF8;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .synergy-link:hover {
+            background: #3B4B3E;
         }
 
     </style>
@@ -1101,9 +1144,10 @@
                 <span>ResiPro Suite</span> &bull; Hôtellerie, Restauration &amp; Caisse
             </div>
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
-                <a href="presentation-visuelle" class="nav-link-btn" style="height: 32px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none; background: #EFE6DB; color: #5E3D2C; border-color: #C2AD96; font-weight: 700;">
+                <a href="presentation-visuelle" class="nav-link-btn" style="height: 32px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none; background: #EFE6DB; color: #5C3C2B; border-color: #C2AD96; font-weight: 700;">
                     ✨ Démo Visuelle (10 Écrans HD)
                 </a>
+                <a href="/configurateur?secteur=hotellerie" class="nav-link-btn" style="height: 32px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none;">⚙️ Configurateur</a>
                 <a href="/mg" class="nav-link-btn" style="height: 32px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none;">← Catalogue</a>
                 <button onclick="window.print()" class="btn-print-copper" style="height: 32px; padding: 0 14px; display: inline-flex; align-items: center;">
                     <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -1114,16 +1158,15 @@
     </header>
 
 
-    <!-- PAGE 1 -->
+    <!-- PAGE 1 : COUVERTURE, VALEUR & LES PILIERS -->
     <div class="page">
+      <div class="page-content-area">
         <div class="header-top">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="width: 38px; height: 38px; border-radius: 9px; background: #3B2820; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(28, 25, 23, 0.15); border: 1px solid #443E3A; flex-shrink: 0;">
-                    <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="border-radius: 9px; display: block;">
-                </div>
+                <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="display: block; flex-shrink: 0;">
                 <div class="header-left">
                     PROPOSITION COMMERCIALE — ÉTABLISSEMENTS HÔTELIERS
-                    <div class="sub">ResiPro &bull; Solution Interne Intégrée Madagascar &bull; Hébergement & Restauration</div>
+                    <div class="sub">ResiPro &bull; Solution Interne Intégrée Madagascar &bull; Hébergement &amp; Restauration</div>
                 </div>
             </div>
             <div class="header-right">
@@ -1143,10 +1186,10 @@
         </p>
 
         <div class="badges-container">
-            <span class="badge outline-rust">Hébergement & Multi-Séjours</span>
-            <span class="badge outline-rust">Restaurant & Tables</span>
-            <span class="badge outline-amber">Devis Proforma & Factures NIF/STAT</span>
-            <span class="badge outline-green">Stocks, Linge & Événements</span>
+            <span class="badge outline-rust">Hébergement &amp; Multi-Séjours</span>
+            <span class="badge outline-rust">Restaurant &amp; Tables</span>
+            <span class="badge outline-amber">Devis Proforma &amp; Factures NIF/STAT</span>
+            <span class="badge outline-green">Stocks, Linge &amp; Événements</span>
         </div>
 
         <div class="guarantee-section">
@@ -1158,7 +1201,7 @@
                 <div class="g-item">
                     <div class="g-card-top">
                         <div class="g-icon">📱</div>
-                        <div class="g-title">Zéro Papier & Mobilité</div>
+                        <div class="g-title">Zéro Papier &amp; Mobilité</div>
                     </div>
                     <div class="g-desc">
                         Réception, intendance et cuisine connectées en direct sur PC, tablette ou smartphone. Fini les carnets égarés.
@@ -1185,7 +1228,7 @@
                 <div class="g-item">
                     <div class="g-card-top">
                         <div class="g-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                        <div class="g-title">Sécurité & Anti-Coulage</div>
+                        <div class="g-title">Sécurité &amp; Anti-Coulage</div>
                     </div>
                     <div class="g-desc">
                         Permissions ciblées par employé (réception, chef, économe), traçabilité de caisse et protection de vos recettes.
@@ -1200,22 +1243,66 @@
             <div class="subtitle">Organisation, productivité et suivi stratégique en temps réel</div>
         </div>
 
-        <div class="features-grid">
+        <div class="features-grid" style="margin-bottom: 18px;">
             <div class="text-block">
-                <h4>Hébergement & Multi-Séjours Intelligents</h4>
+                <h4>Hébergement &amp; Multi-Séjours Intelligents</h4>
                 <p>Calendrier dynamique des chambres. Un client peut réserver plusieurs séjours non contigus sous le même dossier, avec libération automatique des jours intermédiaires.</p>
             </div>
             <div class="text-block">
-                <h4>Restauration & Événements Sur-Mesure</h4>
+                <h4>Restauration &amp; Événements Sur-Mesure</h4>
                 <p>Plan de salle interactif (couverts, état des tables). Gestion des événements multi-dates avec montant forfaitaire négocié et devis proforma dédiés.</p>
             </div>
             <div class="text-block">
-                <h4>Maîtrise des Stocks, Linge & Intendance</h4>
+                <h4>Maîtrise des Stocks, Linge &amp; Intendance</h4>
                 <p>Suivi en direct du linge hôtelier (envois/retours pressing), stock petit-déjeuner et économat cuisine/bar avec alertes préventives anti-rupture.</p>
             </div>
             <div class="text-block">
-                <h4>Facturation Fiscale & Tableaux de Bord</h4>
+                <h4>Facturation Fiscale &amp; Tableaux de Bord</h4>
                 <p>Facturation certifiée A4 (NIF/STAT, cachet/signature), devis proformas séparés du CA, caisse en direct et pilotage du taux d'occupation.</p>
+            </div>
+        </div>
+
+        <!-- BANDEAU DE RÉASSURANCE HÔTELIÈRE -->
+        <div class="roi-stats-strip">
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">0 Surbooking</div>
+                <div class="roi-stat-lbl">Planning intelligent libérant les jours intermédiaires</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">1 Nuitée</div>
+                <div class="roi-stat-lbl">Suffit à amortir l'abonnement du mois entier</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">100%</div>
+                <div class="roi-stat-lbl">Conforme Madagascar NIF/STAT &amp; MVola</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">7j / 7</div>
+                <div class="roi-stat-lbl">Assistance réactive et formation sur place offerte</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ResiPro &mdash; Proposition Commerciale 2026</span>
+          <span>Page 01 / 04</span>
+      </div>
+    </div>
+
+    <!-- PAGE 2 : FLUX INTÉGRÉ HÔTELIER, COMPARATIF & SYNERGIE WEB -->
+    <div class="page">
+      <div class="page-content-area">
+        <div class="header-top">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="display: block; flex-shrink: 0;">
+                <div class="header-left">
+                    CHAÎNE OPÉRATIONNELLE &amp; GAIN DE RENTABILITÉ
+                    <div class="sub">Du Check-in à la Clôture Caisse &bull; Comparatif Gestion Manuelle vs ResiPro</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <strong>Workflow 360°</strong><br>
+                <span>Réception, Cuisine, Économat &amp; Direction</span>
             </div>
         </div>
 
@@ -1267,9 +1354,9 @@
             <table class="comp-table">
                 <thead>
                     <tr>
-                        <th style="width: 25%;">Points Critiques</th>
+                        <th style="width: 24%;">Points Critiques</th>
                         <th style="width: 37%;" class="th-old">Gestion Manuelle (Cahier / Excel)</th>
-                        <th style="width: 38%;" class="th-new">Avec Plateforme ResiPro</th>
+                        <th style="width: 39%;" class="th-new">Avec Plateforme ResiPro</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1302,41 +1389,50 @@
             </table>
         </div>
 
-        <!-- BANDEAU DE RÉASSURANCE HÔTELIÈRE -->
-        <div class="roi-stats-strip">
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">0 Surbooking</div>
-                <div class="roi-stat-lbl">Planning intelligent libérant les jours intermédiaires</div>
+        <!-- RECAP MARKETING & ROI -->
+        <div class="recap-box" style="margin-bottom: 12px; padding: 12px 14px;">
+            <h4>💡 L'Investissement le Plus Rentable pour Votre Établissement</h4>
+            <div class="recap-grid">
+                <div class="recap-col">
+                    <strong>⚡ Le Seuil d'Amortissement Immédiat</strong>
+                    L'abonnement mensuel représente l'équivalent d'<strong>une seule nuitée occupée dans le mois</strong> (60 000 à 180 000 Ar). Dès votre deuxième réservation, la plateforme est intégralement rentabilisée et génère un gain net.
+                </div>
+                <div class="recap-col">
+                    <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Sécurisation des Marges &amp; Zéro Coulage</strong>
+                    En automatisant la traçabilité des stocks (cuisine, bar, linge) et la facturation directe, vous éliminez les pertes invisibles de marchandises et les oublis d'encaissement qui pèsent sur votre résultat net.
+                </div>
             </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">1 Nuitée</div>
-                <div class="roi-stat-lbl">Suffit à amortir l'abonnement du mois entier</div>
-            </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">100%</div>
-                <div class="roi-stat-lbl">Conforme Madagascar NIF/STAT &amp; MVola</div>
-            </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">7j / 7</div>
-                <div class="roi-stat-lbl">Assistance réactive et formation sur place offerte</div>
+            <div class="recap-comparison">
+                <strong>Pourquoi ResiPro plutôt qu'une solution étrangère ?</strong>
+                Contrairement aux outils internationaux facturés en devises (400 000 à 1 000 000 Ar / mois) et inadaptés au contexte local, ResiPro est le seul outil pensé pour Madagascar : conformité fiscale NIF &amp; STAT, paiements Mobile Money (MVola), support réactif et accompagnement direct sur place.
             </div>
         </div>
 
-        <div class="page-footer">
-            <span>01</span>
-            <span>ResiPro — Proposition Commerciale 2026</span>
+        <!-- SYNERGIE SITE VITRINE CONNECTÉ -->
+        <div class="synergy-banner">
+            <p>
+                <strong>🌐 Synergie Site Vitrine Connecté :</strong> Reliez votre propre site internet hôtelier à vos disponibilités ResiPro, avec réservations directes WhatsApp sans commission OTA et hébergement Cloud à 0 Ar/mois.
+            </p>
+            <a href="/web/site-vitrine" class="synergy-link no-print">Découvrir l'offre Site Vitrine →</a>
         </div>
+      </div>
+
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ResiPro &mdash; Proposition Commerciale 2026</span>
+          <span>Page 02 / 04</span>
+      </div>
     </div>
 
-    <!-- PAGE 2 -->
+    <!-- PAGE 3 : ABONNEMENTS, OPTIONS MODULAIRES & MATÉRIEL -->
     <div class="page">
+      <div class="page-content-area">
         <!-- SECTION 02 -->
-        <div class="section-header">
-            <span class="num">02</span><span class="title serif">Abonnements Logiciel & Rentabilité</span>
+        <div class="section-header" style="margin-top: 0;">
+            <span class="num">02</span><span class="title serif">Abonnements Logiciel &amp; Rentabilité</span>
             <div class="subtitle">Deux formules ciblées pour s'adapter à la taille de votre structure.</div>
         </div>
 
-        <p class="intro-text" style="margin-bottom: 10px;">
+        <p class="intro-text" style="margin-bottom: 12px;">
             Les <strong>frais de mise en service et paramétrage initial sont réduits à 250 000 Ar</strong> <span style="text-decoration: line-through; color: var(--text-light); font-size: 11px;">(au lieu de 350 000 Ar)</span>, incluant la configuration de votre serveur sécurisé, la création de vos espaces (chambres, tables, tarifs) et <strong>la formation complète sur place de vos équipes offerte</strong>.
         </p>
 
@@ -1357,7 +1453,7 @@
             <ul class="pricing-list two-col">
                 <li>Au choix : <strong>Hébergement</strong> (Planning, Clients, Multi-Séjours, Linge)</li>
                 <li>Au choix : <strong>Restaurant</strong> (Tables, Menus, Stocks plats, Événements)</li>
-                <li>Facturation officielle & Devis Proforma dédiée au module</li>
+                <li>Facturation officielle &amp; Devis Proforma dédiée au module</li>
                 <li>Comptes Utilisateurs sécurisés avec permissions par fonction</li>
             </ul>
         </div>
@@ -1383,9 +1479,9 @@
                 </div>
             </div>
             <ul class="pricing-list two-col">
-                <li><strong>Hébergement & Multi-Séjours</strong> (dates non contiguës)</li>
-                <li><strong>Restauration & Événements Multi-Dates</strong> (salles et banquets)</li>
-                <li><strong>Facturation Fiscale (NIF & STAT)</strong> & Devis Proforma séparés</li>
+                <li><strong>Hébergement &amp; Multi-Séjours</strong> (dates non contiguës)</li>
+                <li><strong>Restauration &amp; Événements Multi-Dates</strong> (salles et banquets)</li>
+                <li><strong>Facturation Fiscale (NIF &amp; STAT)</strong> &amp; Devis Proforma séparés</li>
                 <li>Facturation croisée automatique (Chambre + Repas + Extras au client)</li>
                 <li>Gestion globale des stocks (Linge hôtel, Pressing, Cuisine, Bar)</li>
                 <li>Tableau de bord financier en temps réel (Taux d'occupation, CA, Caisse)</li>
@@ -1395,15 +1491,15 @@
         </div>
 
         <!-- PERSPECTIVES D'ÉVOLUTION & MODULES OPTIONNELS (2x2 GRID) -->
-        <div class="options-card">
+        <div class="options-card" style="margin-bottom: 10px;">
             <div class="options-header">
-                <h4>🚀 Perspectives d'Évolution & Modules Optionnels (À la carte)</h4>
+                <h4>🚀 Perspectives d'Évolution &amp; Modules Optionnels (À la carte)</h4>
                 <span class="options-subtitle">Activables à tout moment selon vos besoins</span>
             </div>
             <div class="options-grid">
                 <div class="option-item">
                     <div class="option-header-row">
-                        <strong>1. Fiches Techniques & Coût de Revient</strong>
+                        <strong>1. Fiches Techniques &amp; Coût de Revient</strong>
                         <span class="option-price">+ 19 000 Ar <span>/ mois</span></span>
                     </div>
                     <div class="option-desc">
@@ -1413,17 +1509,17 @@
                 </div>
                 <div class="option-item">
                     <div class="option-header-row">
-                        <strong>2. Contrôle Qualité & Traçabilité des Écarts</strong>
+                        <strong>2. Contrôle Qualité &amp; Traçabilité des Écarts</strong>
                         <span class="option-price">+ 29 000 Ar <span>/ mois</span></span>
                     </div>
                     <div class="option-desc">
                         Inventaire rapide à l'aveugle sur tablette, historique des casses et alertes.
-                        <span class="benefit-tag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Identifiez les écarts avant qu'ils ne pèsent sur votre résultat.</span>
+                        <span class="benefit-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Identifiez les écarts avant qu'ils ne pèsent sur votre résultat.</span>
                     </div>
                 </div>
                 <div class="option-item">
                     <div class="option-header-row">
-                        <strong>3. Gestion Sociale & Paie Conforme</strong>
+                        <strong>3. Gestion Sociale &amp; Paie Conforme</strong>
                         <span class="option-price">+ 39 000 Ar <span>/ mois</span></span>
                     </div>
                     <div class="option-desc">
@@ -1447,36 +1543,19 @@
                 <span style="color: var(--rust); font-weight: 700;">+ 89 000 Ar / mois <span style="text-decoration: line-through; color: var(--text-light); font-weight: 400; font-size: 9.5px;">(au lieu de 126 000 Ar)</span> · Économie de 30%</span>
             </div>
         </div>
+      </div>
 
-        <!-- RECAP MARKETING & ROI -->
-        <div class="recap-box">
-            <h4>💡 L'Investissement le Plus Rentable pour Votre Établissement</h4>
-            <div class="recap-grid">
-                <div class="recap-col">
-                    <strong>⚡ Le Seuil d'Amortissement Immédiat</strong>
-                    L'abonnement mensuel représente l'équivalent d'<strong>une seule nuitée occupée dans le mois</strong> (60 000 à 180 000 Ar). Dès votre deuxième réservation, la plateforme est intégralement rentabilisée et génère un gain net.
-                </div>
-                <div class="recap-col">
-                    <strong><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Sécurisation des Marges & Zéro Coulage</strong>
-                    En automatisant la traçabilité des stocks (cuisine, bar, linge) et la facturation directe, vous éliminez les pertes invisibles de marchandises et les oublis d'encaissement qui pèsent sur votre résultat net.
-                </div>
-            </div>
-            <div class="recap-comparison">
-                <strong>Pourquoi ResiPro plutôt qu'une solution étrangère ?</strong>
-                Contrairement aux outils internationaux facturés en devises (400 000 à 1 000 000 Ar / mois) et inadaptés au contexte local, ResiPro est le seul outil pensé pour Madagascar : conformité fiscale NIF & STAT, paiements Mobile Money (MVola), support réactif et accompagnement direct sur place.
-            </div>
-        </div>
-
-        <div class="page-footer">
-            <span>02</span>
-            <span>ResiPro — Proposition Commerciale 2026</span>
-        </div>
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ResiPro &mdash; Proposition Commerciale 2026</span>
+          <span>Page 03 / 04</span>
+      </div>
     </div>
 
-    <!-- PAGE 3 -->
+    <!-- PAGE 4 : PÉRIMÈTRE FONCTIONNEL & BON POUR ACCORD -->
     <div class="page">
+      <div class="page-content-area">
         <!-- SECTION 03 -->
-        <div class="section-header">
+        <div class="section-header" style="margin-top: 0;">
             <span class="num">03</span><span class="title serif">Périmètre Fonctionnel Exhaustif</span>
             <div class="subtitle">Détail technique des fonctionnalités couvertes par la plateforme ResiPro.</div>
         </div>
@@ -1484,24 +1563,24 @@
         <table class="specs-table">
             <thead>
                 <tr>
-                    <th colspan="2" class="serif">1. Gestion de l'Hébergement & Intendance</th>
+                    <th colspan="2" class="serif">1. Gestion de l'Hébergement &amp; Intendance</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="feature-name">Calendrier Visuel & Multi-Séjours</td>
+                    <td class="feature-name">Calendrier Visuel &amp; Multi-Séjours</td>
                     <td class="feature-desc">Disponibilités en direct par catégorie. Prise en charge des <strong>multi-séjours</strong> (dates discontinues sous un même dossier) avec libération automatique des jours intermédiaires. Code couleur d'état (devis/ambre, réservé, occupé, maintenance).</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Fichier Clients & Agences</td>
+                    <td class="feature-name">Fichier Clients &amp; Agences</td>
                     <td class="feature-desc">Historique complet des séjours, préférences alimentaires, canal de réservation et rattachement aux agences de voyage partenaires (Booking, réceptifs).</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Tarification & Formules Modulaires</td>
-                    <td class="feature-desc">Configuration des tarifs par saison et gestion des formules de séjour : <em>Chambre seule, B&B (Petit-déjeuner), Demi-Pension, Pension Complète ou Forfaits sur-mesure</em> calculés par personne ou par nuitée.</td>
+                    <td class="feature-name">Tarification &amp; Formules Modulaires</td>
+                    <td class="feature-desc">Configuration des tarifs par saison et gestion des formules de séjour : <em>Chambre seule, B&amp;B (Petit-déjeuner), Demi-Pension, Pension Complète ou Forfaits sur-mesure</em> calculés par personne ou par nuitée.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Stocks Hébergement & Maintenance</td>
+                    <td class="feature-name">Stocks Hébergement &amp; Maintenance</td>
                     <td class="feature-desc">Gestion des linges de lit, serviettes, suivi des départs/retours pressing, consommables et planification des chambres hors service pour réparations.</td>
                 </tr>
             </tbody>
@@ -1510,24 +1589,24 @@
         <table class="specs-table">
             <thead>
                 <tr>
-                    <th colspan="2" class="serif">2. Restauration, Événements & Options Cuisine</th>
+                    <th colspan="2" class="serif">2. Restauration, Événements &amp; Options Cuisine</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="feature-name">Plan de Salle & Couverts</td>
+                    <td class="feature-name">Plan de Salle &amp; Couverts</td>
                     <td class="feature-desc">Organisation visuelle des tables, suivi des couverts par service, réservations clients avec horaires et affectation des serveurs.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Événements Multi-Séances & Banquets</td>
+                    <td class="feature-name">Événements Multi-Séances &amp; Banquets</td>
                     <td class="feature-desc">Planification de mariages, séminaires ou anniversaires sur plusieurs dates avec saisie d'un <strong>montant forfaitaire convenu</strong> et ventilation des prestations.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Stocks Cuisine & Économat</td>
+                    <td class="feature-name">Stocks Cuisine &amp; Économat</td>
                     <td class="feature-desc">Suivi en direct des denrées, viandes, légumes et boissons avec seuil d'alerte critique anti-rupture.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Fiches Techniques & Contrôle (Option)</td>
+                    <td class="feature-name">Fiches Techniques &amp; Contrôle (Option)</td>
                     <td class="feature-desc">Recettes complètes avec coût matière par portion, <strong>inventaire à l'aveugle sur tablette</strong> et détection instantanée du Top 5 des pertes en Ariary.</td>
                 </tr>
             </tbody>
@@ -1536,12 +1615,12 @@
         <table class="specs-table">
             <thead>
                 <tr>
-                    <th colspan="2" class="serif">3. Finances, Fiscalité Locale & Gestion Sociale</th>
+                    <th colspan="2" class="serif">3. Finances, Fiscalité Locale &amp; Gestion Sociale</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="feature-name">Facturation Conforme NIF & STAT</td>
+                    <td class="feature-name">Facturation Conforme NIF &amp; STAT</td>
                     <td class="feature-desc">Édition de factures officielles avec mentions fiscales obligatoires (NIF, STAT), taux de remise encadré à 10% maximum et impression A4 prête pour signature et tampon.</td>
                 </tr>
                 <tr>
@@ -1549,25 +1628,25 @@
                     <td class="feature-desc">Émission de devis / proformas pour les clients et entreprises sans fausser la comptabilité ni la caisse, validables en Facture Définitive en un clic.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Tableau de Bord & Caisse en Direct</td>
+                    <td class="feature-name">Tableau de Bord &amp; Caisse en Direct</td>
                     <td class="feature-desc">Suivi en temps réel du taux d'occupation, des encaissements (espèces, Mobile Money MVola, virement, carte) et du chiffre d'affaires réel de l'établissement.</td>
                 </tr>
                 <tr>
-                    <td class="feature-name">Gestion Sociale & Paie Conforme (Option)</td>
+                    <td class="feature-name">Gestion Sociale &amp; Paie Conforme (Option)</td>
                     <td class="feature-desc">Planning visuel par département, pointage des présences, et en option : <strong>fiches de paie conformes aux normes légales et fiscales (CNAPS, OSTIE / AMIT, IRSA et suivi des avances)</strong>.</td>
                 </tr>
             </tbody>
         </table>
 
-        <div style="margin-top: 10px; margin-bottom: 8px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 5px; background: #F6F1E9; display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--text-gray); flex-wrap: wrap; gap: 6px;">
+        <div style="margin-top: 8px; margin-bottom: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: #F6F1E9; display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--text-gray); flex-wrap: wrap; gap: 6px;">
             <div><strong>⚡ Déploiement &amp; Assistance :</strong> Équipe locale à Madagascar &bull; Mise en service sous 48h</div>
-            <div><strong><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Fiabilité Locale :</strong> Conçu pour les réseaux instables &bull; Sauvegardes Cloud automatisées</div>
+            <div><strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Fiabilité Locale :</strong> Conçu pour les réseaux instables &bull; Sauvegardes Cloud automatisées</div>
             <div><strong>💳 Règlement :</strong> Virement bancaire ou Mobile Money (MVola)</div>
         </div>
 
         <!-- BON POUR ACCORD & ENGAGEMENT CONTRACTUEL HÔTELLERIE -->
-        <div style="border: 1.5px solid var(--rust); border-radius: 6px; padding: 10px 14px; background: var(--rust-light); margin-top: 8px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; border-bottom: 1px solid rgba(164, 90, 61, 0.25); padding-bottom: 4px;">
+        <div style="border: 1.5px solid var(--rust); border-radius: 8px; padding: 10px 14px; background: var(--rust-light); margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; border-bottom: 1px solid rgba(123, 83, 62, 0.25); padding-bottom: 4px;">
                 <h4 class="serif" style="font-size: 12.5px; color: var(--rust); font-weight: 700; margin: 0;">
                     ✦ Bon pour Accord &amp; Validation Officielle de Déploiement Hôtelier
                 </h4>
@@ -1592,28 +1671,29 @@
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px;">
-                <div style="background: white; border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; min-height: 48px; font-size: 9px;">
+                <div style="background: white; border: 1px solid var(--border); border-radius: 5px; padding: 7px 10px; min-height: 48px; font-size: 9.2px;">
                     <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">Pour l'Établissement Hôtelier (Direction Générale) :</strong>
-                    <span style="color: var(--text-light); font-size: 8px;">Date, Nom du signataire &amp; Mention manuscrite « Bon pour accord » :</span>
+                    <span style="color: var(--text-light); font-size: 8.2px;">Date, Nom du signataire &amp; Mention manuscrite « Bon pour accord » :</span>
                 </div>
-                <div style="background: white; border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; min-height: 48px; font-size: 9px;">
+                <div style="background: white; border: 1px solid var(--border); border-radius: 5px; padding: 7px 10px; min-height: 48px; font-size: 9.2px;">
                     <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">Pour l'Éditeur &amp; Intégrateur (Missi Innovation) :</strong>
-                    <span style="color: var(--text-light); font-size: 8px;">Date, Signature &amp; Engagement d'installation et formation sous 48h :</span>
+                    <span style="color: var(--text-light); font-size: 8.2px;">Date, Signature &amp; Engagement d'installation et formation sous 48h :</span>
                 </div>
             </div>
         </div>
+      </div>
 
-        <div class="page-footer">
-            <span>03</span>
-            <span>ResiPro — Proposition Commerciale 2026</span>
-        </div>
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ResiPro &mdash; Proposition Commerciale 2026</span>
+          <span>Page 04 / 04</span>
+      </div>
     </div>
 
     <!-- PIED DE PAGE WEB UNIFIÉ HAUTE VISIBILITÉ (MASQUÉ À L'IMPRESSION) -->
     <footer class="web-footer-unified no-print">
         <div class="web-footer-brand-row">
-            <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="26" height="26" style="border-radius: 6px;">
-            <span>MISSI INNOVATION &bull; Solutions Logicielles Métiers &bull; Madagascar</span>
+            <img src="/assets/img/brand/missi-logo-horizontal-light.svg" alt="Missi Innovation" height="34" style="width: auto; display: block;">
+            <span>Solutions Logicielles Métiers &bull; Hôtellerie &amp; Restauration Madagascar</span>
         </div>
         <p class="web-footer-subtext">
             Éditeur de progiciels métiers de haute précision pour l'Hôtellerie, la Restauration et le Tourisme. Document officiel calibré pour affichage web et impression A4.

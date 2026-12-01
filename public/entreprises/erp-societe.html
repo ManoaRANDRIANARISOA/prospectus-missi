@@ -47,17 +47,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --rust: #A45A3D;
-            --rust-dark: #8C472D;
-            --rust-light: #F8EFEA;
-            --text-dark: #2C2C2C;
-            --text-gray: #666666;
-            --text-light: #8E8E8E;
-            --border: #E5DCD5;
-            --border-light: #F0EAE4;
-            --green: #2E7D32;
-            --green-light: #E8F5E9;
-            --green-border: #A5D6A7;
+            --rust: #7B533E;
+            --rust-dark: #5C3C2B;
+            --rust-light: #EFE6DB;
+            --text-dark: #3B2820;
+            --text-gray: #624D42;
+            --text-light: #8E796B;
+            --border: #D8CBB8;
+            --border-light: #E6DDD0;
+            --border-warm: #D8CBB8;
+            --green: #4A5D4E;
+            --green-light: #EAEFE9;
+            --green-border: #C5D2C7;
         }
 
         * {
@@ -69,29 +70,68 @@
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-dark);
-            background-color: #262626;
-            font-size: 13px;
+            background-color: #2B1C15;
+            font-size: 11.5px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
 
         .serif {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* FOOTER WEB UNIFIÉ HAUTE VISIBILITÉ (WEB ONLY) */
+        .web-footer-unified {
+            margin: 36px auto 28px auto;
+            max-width: 960px;
+            text-align: center;
+            padding: 26px 20px;
+            border: 1px solid rgba(200, 162, 130, 0.25);
+            color: #EDE5DA;
+            font-size: 11.5px;
+            background: #3B2820;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .web-footer-brand-row {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #F6F1E9;
+            margin-bottom: 8px;
+        }
+
+        .web-footer-subtext {
+            color: #C8A282;
+            font-size: 11px;
+            line-height: 1.55;
+            max-width: 680px;
+            margin: 0 auto;
         }
 
         /* PAGE SHEETS (SCREEN VIEW) */
         .page {
             width: 210mm;
-            height: 297mm;
             min-height: 297mm;
-            max-height: 297mm;
-            padding: 16mm 18mm 15mm 18mm;
-            margin: 15mm auto;
-            background: #FFFFFF;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            padding: 14mm 17mm 11mm 17mm;
+            margin: 14mm auto;
+            background: #FDFBF8;
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
             position: relative;
-            overflow: hidden;
             box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .page-content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         @media print {
@@ -102,21 +142,17 @@
             }
 
             .page {
-                margin: 0;
-                box-shadow: none;
-                padding: 10mm 15mm;
-                width: 210mm;
-                height: 296mm;
-                min-height: 296mm;
-                page-break-after: always;
-                page-break-inside: avoid;
-                overflow: hidden;
-            }
-
-            .page-footer {
-                bottom: 6mm !important;
-                left: 15mm !important;
-                right: 15mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                background: white !important;
+                padding: 10mm 15mm !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                page-break-after: always !important;
+                page-break-inside: avoid !important;
+                overflow: hidden !important;
             }
 
             .no-print {
@@ -604,17 +640,15 @@
             font-size: 8px;
         }
 
-        /* FOOTER */
+        /* FOOTER EN FLUX FLEX (ZÉRO CHEVAUCHEMENT) */
         .page-footer {
-            position: absolute;
-            bottom: 8mm;
-            left: 18mm;
-            right: 18mm;
+            margin-top: auto;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             border-top: 1px solid var(--border-light);
-            padding-top: 6px;
-            font-size: 9px;
+            padding-top: 7px;
+            font-size: 9.5px;
             color: var(--text-light);
         }
 
@@ -754,89 +788,90 @@
             }
         }
 
-        /* WORKFLOW & COMPARISON PME */
+        /* WORKFLOW & COMPARISON PME (TYPOGRAPHIE UNIFORME & AÉRÉE) */
         .workflow-section {
             background: #F6F1E9;
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
-            padding: 7px 11px;
-            margin-top: 6px;
-            margin-bottom: 6px;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            margin-bottom: 14px;
         }
 
         .wf-header {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 5px;
+            margin-bottom: 9px;
         }
 
         .wf-header h3 {
-            font-size: 11px;
-            color: var(--rust);
-            font-weight: 600;
+            font-size: 13px;
+            color: var(--rust-dark);
+            font-weight: 700;
         }
 
         .wf-steps-grid {
             display: grid;
             grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
-            align-items: center;
-            gap: 4px;
+            align-items: stretch;
+            gap: 5px;
         }
 
         .wf-step {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 5px 6px;
+            border-radius: 7px;
+            padding: 8px 8px;
             text-align: center;
-            min-height: 48px;
+            min-height: 76px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
         }
 
         .wf-step-num {
-            font-size: 8px;
+            font-size: 8.5px;
             font-weight: 800;
             color: var(--rust);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 1px;
+            margin-bottom: 3px;
         }
 
         .wf-step-title {
-            font-size: 8.8px;
+            font-size: 10px;
             font-weight: 700;
             color: var(--text-dark);
-            line-height: 1.15;
-            margin-bottom: 2px;
+            line-height: 1.25;
+            margin-bottom: 4px;
         }
 
         .wf-step-desc {
-            font-size: 7.2px;
+            font-size: 9px;
             color: var(--text-gray);
-            line-height: 1.25;
+            line-height: 1.35;
         }
 
         .wf-step-arrow {
             color: var(--rust);
-            font-size: 11px;
+            font-size: 12px;
             font-weight: bold;
-            opacity: 0.6;
+            opacity: 0.65;
+            align-self: center;
         }
 
         .comparison-section {
             border: 1px solid var(--border-warm);
-            border-radius: 7px;
+            border-radius: 10px;
             overflow: hidden;
             background: white;
-            margin-bottom: 6px;
+            margin-bottom: 14px;
         }
 
         .comp-header {
             background: #F6F1E9;
-            padding: 5px 11px;
+            padding: 9px 14px;
             border-bottom: 1px solid var(--border-warm);
             display: flex;
             align-items: center;
@@ -844,24 +879,24 @@
         }
 
         .comp-header h3 {
-            font-size: 11px;
-            color: var(--rust);
-            font-weight: 600;
+            font-size: 13px;
+            color: var(--rust-dark);
+            font-weight: 700;
         }
 
         .comp-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 8.4px;
+            font-size: 10px;
         }
 
         .comp-table th {
             text-align: left;
-            padding: 4px 8px;
-            background: #F5EFE8;
+            padding: 7px 11px;
+            background: #EBE3D5;
             font-weight: 700;
             color: var(--text-dark);
-            font-size: 8px;
+            font-size: 9.5px;
             border-bottom: 1px solid var(--border-warm);
             text-transform: uppercase;
             letter-spacing: 0.3px;
@@ -873,15 +908,15 @@
         }
 
         .comp-table th.th-new {
-            color: var(--rust);
-            background: #FDF4ED;
+            color: var(--rust-dark);
+            background: #EFE6DB;
         }
 
         .comp-table td {
-            padding: 4px 8px;
-            border-bottom: 1px solid #F5EFE8;
+            padding: 7.5px 11px;
+            border-bottom: 1px solid #EFE6DB;
             vertical-align: middle;
-            line-height: 1.28;
+            line-height: 1.4;
         }
 
         .comp-table tr:last-child td {
@@ -891,33 +926,34 @@
         .comp-table td.td-old {
             background: #FFFBFB;
             color: #7F1D1D;
-            font-size: 8px;
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new {
-            background: #FFFDF9;
-            color: #27272A;
-            font-size: 8.2px;
+            background: #FDFBF8;
+            color: var(--text-dark);
+            font-size: 9.8px;
         }
 
         .comp-table td.td-new strong {
-            color: var(--rust);
+            color: var(--rust-dark);
         }
 
         .roi-stats-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 7px;
-            background: linear-gradient(135deg, #F6F1E9 0%, #F5EFE8 100%);
+            gap: 10px;
+            background: linear-gradient(135deg, #F6F1E9 0%, #EFE6DB 100%);
             border: 1px solid var(--border-warm);
-            border-radius: 6px;
-            padding: 6px 10px;
+            border-radius: 8px;
+            padding: 12px 12px;
+            margin-top: 6px;
         }
 
         .roi-stat-col {
             text-align: center;
             border-right: 1px dashed var(--border-warm);
-            padding: 0 4px;
+            padding: 0 6px;
         }
 
         .roi-stat-col:last-child {
@@ -925,18 +961,29 @@
         }
 
         .roi-stat-val {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 800;
             color: var(--rust);
             font-family: 'Bricolage Grotesque', sans-serif;
-            line-height: 1.1;
+            line-height: 1.15;
+            margin-bottom: 3px;
         }
 
         .roi-stat-lbl {
-            font-size: 7.2px;
+            font-size: 9.2px;
             color: var(--text-gray);
-            line-height: 1.25;
-            margin-top: 1px;
+            line-height: 1.35;
+        }
+
+        .badge-gold {
+            background: var(--rust);
+            color: #FDFBF8;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-weight: 700;
         }
     </style>
 </head>
@@ -951,8 +998,9 @@
       </a>
             <div class="nav-badges">
                 <div class="nav-doc-badge">
-                    <span>ERP Entreprise</span> &bull; 2 Formules Commerciales, Stocks & RH (A4)
+                    <span>ERP Entreprise</span> &bull; 2 Formules Commerciales, Stocks &amp; RH (A4)
                 </div>
+                <a href="/configurateur?secteur=entreprise" class="nav-link-btn">⚙️ Configurateur</a>
                 <a href="/mg" class="nav-link-btn">← Catalogue Showroom</a>
                 <button onclick="window.print()" class="btn-print-copper">
                     <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -966,15 +1014,14 @@
     <!-- PAGE 1 : PRÉSENTATION DE VALEUR & PILIERS -->
     <!-- ========================================== -->
     <div class="page">
-        <!-- HEADER TOP UNIFIÉ AVEC LOGO LETTERHEAD -->
+      <div class="page-content-area">
+        <!-- HEADER TOP UNIFIÉ -->
         <div class="header-top">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="width: 38px; height: 38px; border-radius: 9px; background: #3B2820; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(28, 25, 23, 0.15); border: 1px solid #443E3A; flex-shrink: 0;">
-                    <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="border-radius: 9px; display: block;">
-                </div>
+                <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="38" height="38" style="display: block; flex-shrink: 0;">
                 <div class="header-left">
-                    PROPOSITION COMMERCIALE — GESTION D'ENTREPRISE & ERP
-                    <div class="sub">Missi Innovation &bull; Solution Digitale Globale &bull; Caisse, Facturation, Stocks & RH</div>
+                    PROPOSITION COMMERCIALE — GESTION D'ENTREPRISE &amp; ERP
+                    <div class="sub">Missi Innovation &bull; Solution Digitale Globale &bull; Caisse, Facturation, Stocks &amp; RH</div>
                 </div>
             </div>
             <div class="header-right">
@@ -984,17 +1031,17 @@
         </div>
 
         <h1 class="main-title serif">Solution de Gestion d'Entreprise</h1>
-        <h2 class="main-subtitle serif">Système intégré : Vente, Caisse, Stocks, Facturation, RH & Paie</h2>
+        <h2 class="main-subtitle serif">Système intégré : Vente, Caisse, Stocks, Facturation, RH &amp; Paie</h2>
 
         <p class="intro-text">
             Ce document détaille notre progiciel de gestion d'entreprise (ERP), spécialement calibré pour les <strong>commerces, distributeurs, prestataires et PME exigeantes à Madagascar</strong>. Conçu pour éliminer définitivement les fuites de trésorerie et la lourdeur des classeurs papier, il s'articule autour de 3 impératifs vitaux : <strong>sécuriser chaque Ariary encaissé</strong>, <strong>optimiser les stocks en temps réel sans rupture</strong>, et <strong>garantir un fonctionnement 100% hors-ligne insensible aux coupures JIRAMA</strong>.
         </p>
 
         <div class="badges-container">
-            <span class="badge outline-rust">Sécurité Caisse & Billetage Inviolable</span>
-            <span class="badge outline-rust">Facturation & Devis Normalisés</span>
-            <span class="badge outline-rust">Stocks & Inventaire Temps Réel</span>
-            <span class="badge outline-rust">Paie & Salaires RH CNaPS/IRSA</span>
+            <span class="badge outline-rust">Sécurité Caisse &amp; Billetage Inviolable</span>
+            <span class="badge outline-rust">Facturation &amp; Devis Normalisés</span>
+            <span class="badge outline-rust">Stocks &amp; Inventaire Temps Réel</span>
+            <span class="badge outline-rust">Paie &amp; Salaires RH CNaPS/IRSA</span>
             <span class="badge outline-green">100% Hors-Ligne (Tolérance JIRAMA) &bull; Backup Cloud</span>
         </div>
 
@@ -1032,22 +1079,67 @@
             <div class="subtitle">Sécurisation financière, productivité des équipes et pérennité opérationnelle</div>
         </div>
 
-        <div class="features-grid">
+        <div class="features-grid" style="margin-bottom: 18px;">
             <div class="text-block">
-                <h4>1. Caisse Inviolable & Billetage Physique</h4>
+                <h4>1. Caisse Inviolable &amp; Billetage Physique</h4>
                 <p>Traçabilité intégrale de chaque Ariary encaissé ou décaissé. Clôture de caisse quotidienne avec comptage des billets de 20 000 à 100 Ar, calcul automatique des écarts et ticket Z certifié.</p>
             </div>
             <div class="text-block">
-                <h4>2. Stocks & Approvisionnements Sans Faille</h4>
+                <h4>2. Stocks &amp; Approvisionnements Sans Faille</h4>
                 <p>Suivi rigoureux des articles, matières premières et marchandises. Gestion des seuils d'alerte de rupture, calcul automatique de la valorisation de stock et traçabilité entrées/sorties.</p>
             </div>
             <div class="text-block">
-                <h4>3. Productivité RH & Salaires Conformes</h4>
+                <h4>3. Productivité RH &amp; Salaires Conformes</h4>
                 <p>Dossiers numériques des employés, liaison directe avec pointeuse biométrique et automatisation des fiches de paie PDF avec déductions légales (Absences, CNaPS, IRSA, OSTIE/AMIT).</p>
             </div>
             <div class="text-block">
-                <h4>4. Zéro Dépendance Internet & Auto-Guérison</h4>
+                <h4>4. Zéro Dépendance Internet &amp; Auto-Guérison</h4>
                 <p>Moteur local ultra-rapide SQLite : aucune lenteur réseau, réactivité en 0,2 seconde. Dès qu'Internet est disponible, vos données se sauvegardent sur Cloud Supabase chiffré.</p>
+            </div>
+        </div>
+
+        <!-- BANDEAU DE RÉASSURANCE PME -->
+        <div class="roi-stats-strip">
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">0 Trou</div>
+                <div class="roi-stat-lbl">De caisse grâce au billetage physique scellé à 18h</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">0,2s</div>
+                <div class="roi-stat-lbl">Temps de réponse instantané du moteur local SQLite</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">100%</div>
+                <div class="roi-stat-lbl">Conforme aux lois fiscales et sociales de Madagascar</div>
+            </div>
+            <div class="roi-stat-col">
+                <div class="roi-stat-val">&lt; 48h</div>
+                <div class="roi-stat-lbl">Mise en service clé en main avec formation sur site</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 4 Pages A4</span><span>Page 01 / 04</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2 : FLUX INTÉGRÉ PME & COMPARATIF ROI -->
+    <!-- ========================================== -->
+    <div class="page">
+      <div class="page-content-area">
+        <div class="header-top" style="margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="display: block; flex-shrink: 0;">
+                <div class="header-left">
+                    CHAÎNE DE VALEUR &amp; SÉCURISATION FINANCIÈRE
+                    <div class="sub">Workflow d'Encaissement PME &bull; Comparatif Gestion Classique vs ERP Missi</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <strong>Pilotage 360°</strong><br>
+                <span>Direction, Caisse, Magasin &amp; RH</span>
             </div>
         </div>
 
@@ -1099,9 +1191,9 @@
             <table class="comp-table">
                 <thead>
                     <tr>
-                        <th style="width: 25%;">Enjeux Entreprise</th>
+                        <th style="width: 24%;">Enjeux Entreprise</th>
                         <th style="width: 37%;" class="th-old">Gestion Classique (Cahier / Excel / Logiciel Dépassé)</th>
-                        <th style="width: 38%;" class="th-new">Avec Progiciel ERP Missi Innovation</th>
+                        <th style="width: 39%;" class="th-new">Avec Progiciel ERP Missi Innovation</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1134,35 +1226,26 @@
             </table>
         </div>
 
-        <!-- BANDEAU DE RÉASSURANCE PME -->
-        <div class="roi-stats-strip">
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">0 Trou</div>
-                <div class="roi-stat-lbl">De caisse grâce au billetage physique scellé à 18h</div>
+        <!-- ENCART OPTION ACQUISITION DÉFINITIVE -->
+        <div class="asset-box-p2" style="padding: 11px 14px; margin-top: 8px;">
+            <div>
+                <h4 style="font-size: 11px; margin-bottom: 4px;">🏛️ Option Acquisition Définitive &amp; Propriété Patrimoniale</h4>
+                <p style="font-size: 9.8px; line-height: 1.4;"><strong>Licence Perpétuelle sur site ou Cession Code Source :</strong> Pour les entreprises désireuses de capitaliser sur un actif logiciel propre sans abonnement mensuel, une étude patrimoniale et un chiffrage personnalisé sont présentés sur simple demande.</p>
             </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">0,2s</div>
-                <div class="roi-stat-lbl">Temps de réponse instantané du moteur local SQLite</div>
-            </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">100%</div>
-                <div class="roi-stat-lbl">Conforme aux lois fiscales et sociales de Madagascar</div>
-            </div>
-            <div class="roi-stat-col">
-                <div class="roi-stat-val">&lt; 48h</div>
-                <div class="roi-stat-lbl">Mise en service clé en main avec formation sur site</div>
-            </div>
+            <a href="/configurateur?secteur=entreprise" class="no-print" style="font-size: 9.5px; font-weight: 700; color: var(--rust); background: white; border: 1px solid rgba(123, 83, 62, 0.35); padding: 6px 11px; border-radius: 5px; white-space: nowrap; text-decoration: none;">Simuler mes postes →</a>
         </div>
+      </div>
 
-        <div class="page-footer">
-            <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 3 Pages A4</span><span>Page 01 / 03</span>
-        </div>
+      <div class="page-footer">
+          <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 4 Pages A4</span><span>Page 02 / 04</span>
+      </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 2 : TARIFICATION COMMERCIALE & 2 OFFRES -->
+    <!-- PAGE 3 : TARIFICATION COMMERCIALE & 2 OFFRES -->
     <!-- ========================================== -->
     <div class="page">
+      <div class="page-content-area">
         <!-- SECTION 02 -->
         <div class="section-header" style="margin-top: 0;">
             <span class="num">02</span><span class="title serif">Nos Deux Formules d'Accompagnement Entreprise</span>
@@ -1275,15 +1358,17 @@
             <span style="font-size: 8px; font-weight: 700; color: var(--rust); background: white; border: 1px solid rgba(164, 90, 61, 0.3); padding: 4px 8px; border-radius: 4px; white-space: nowrap;">Sur Devis Personnalisé</span>
         </div>
 
+      </div>
         <div class="page-footer">
-            <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 3 Pages A4</span><span>Page 02 / 03</span>
+            <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 4 Pages A4</span><span>Page 03 / 04</span>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 3 : PERSPECTIVES, SPECS & BON POUR ACCORD -->
+    <!-- PAGE 4 : PERSPECTIVES, SPECS & BON POUR ACCORD -->
     <!-- ========================================== -->
     <div class="page">
+      <div class="page-content-area">
         <!-- SECTION 03 : PERSPECTIVES D'AVENIR -->
         <div class="section-header" style="margin-top: 0;">
             <span class="num">03</span><span class="title serif">Perspectives d'Avenir &amp; Évolutions Futures</span>
@@ -1420,18 +1505,21 @@
             </div>
         </div>
 
+      </div>
         <div class="page-footer">
-            <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 3 Pages A4</span><span>Page 03 / 03</span>
+            <span><strong>Missi Innovation</strong> &bull; ERP Entreprise &bull; Format 4 Pages A4</span><span>Page 04 / 04</span>
         </div>
     </div>
 
-    <!-- PIED DE PAGE WEB UNIFIÉ (MASQUÉ À L'IMPRESSION) -->
-    <footer class="no-print" style="margin: 35px auto 20px auto; max-width: 900px; text-align: center; color: var(--text-gray); font-size: 11px; padding: 20px 10px; border-top: 1px solid rgba(0,0,0,0.08);">
-        <div style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">
-            <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="22" height="22" style="border-radius: 5px;">
-            <span>MISSI INNOVATION &bull; Solutions Logicielles &bull; Madagascar</span>
+    <!-- PIED DE PAGE WEB UNIFIÉ HAUTE VISIBILITÉ (MASQUÉ À L'IMPRESSION) -->
+    <footer class="web-footer-unified no-print">
+        <div class="web-footer-brand-row">
+            <img src="/assets/img/brand/missi-logo-horizontal-light.svg" alt="Missi Innovation" height="34" style="width: auto; display: block;">
+            <span>Solutions Logicielles Métiers &bull; ERP Entreprise &amp; PME Madagascar</span>
         </div>
-        <div>Éditeur de progiciels métiers de haute précision &bull; Document officiel calibré pour affichage web et impression A4</div>
+        <p class="web-footer-subtext">
+            Éditeur de progiciels métiers de haute précision pour les Entreprises, Commerces et PME. Document officiel calibré pour affichage web et impression A4.
+        </p>
     </footer>
 
 </body>

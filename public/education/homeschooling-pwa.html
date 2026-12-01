@@ -510,17 +510,17 @@
         }
 
         .pricing-card {
-            background: white;
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 11px 14px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            border-radius: 10px;
+            padding: 12px 15px;
+            box-shadow: 0 3px 12px rgba(43, 28, 21, 0.04);
         }
 
         .pricing-card.featured {
             border: 1.5px solid var(--brand-copper);
-            background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFB 100%);
-            box-shadow: 0 3px 12px rgba(194, 103, 43, 0.08);
+            background: linear-gradient(160deg, #FFFFFF 0%, #FBF5EE 100%);
+            box-shadow: 0 8px 22px rgba(123, 83, 62, 0.12);
         }
 
         .pricing-header {
@@ -567,10 +567,11 @@
         }
 
         .pricing-amount {
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 900;
             color: var(--brand-copper-dark);
             font-family: 'Bricolage Grotesque', sans-serif;
+            font-variant-numeric: tabular-nums;
             line-height: 1.1;
         }
 
@@ -745,6 +746,12 @@
             max-width: 700px;
             margin: 0 auto;
         }
+
+        @media screen and (prefers-reduced-motion: no-preference) {
+            .page {
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            }
+        }
     </style>
 </head>
 
@@ -760,9 +767,10 @@
       </a>
             <div class="nav-badges">
                 <div class="nav-doc-badge">
-                    <span>Study Home</span> &bull; Dossier Officiel Familles &amp; Homeschooling
+                    <span>Study Home</span> &bull; Dossier Officiel Familles &amp; IEF
                 </div>
-                <a href="/mg" class="nav-link-btn">← Catalogue Showroom</a>
+                <a href="/mg" class="nav-link-btn">← Catalogue</a>
+                <a href="../configurateur?secteur=studyhome" class="nav-link-btn" style="background: #EFE6DB; color: #5C3C2B; border-color: #DFCBB9;">⚙️ Simuler Tarif</a>
                 <button onclick="window.print()" class="btn-print-action">
                     <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     Imprimer Dossier A4 (3 Pages)
@@ -1152,8 +1160,8 @@
     <!-- PIED DE PAGE WEB UNIFIÉ HAUT-CONTRASTE (MASQUÉ À L'IMPRESSION) -->
     <footer class="web-footer-unified no-print">
         <div class="web-footer-brand-row">
-            <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="22" height="22" style="border-radius: 4px; display: inline-block;">
-            <span>MISSI INNOVATION &bull; ÉCOSYSTÈME ÉDUCATIF STUDY HOME</span>
+            <img src="/assets/img/brand/missi-logo-horizontal-light.svg" alt="Missi Innovation" height="26" style="width: auto; display: inline-block;">
+            <span>&bull; ÉCOSYSTÈME ÉDUCATIF STUDY HOME</span>
         </div>
         <p class="web-footer-subtext">
             Progiciels souverains, éthiques et 100% hors-ligne pour établissements scolaires, familles et tuteurs privés &bull; Antananarivo, Madagascar &bull; Contact : missiinnovation@gmail.com &bull; Support : +261 34 71 517 89
