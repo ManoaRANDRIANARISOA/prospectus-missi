@@ -8,9 +8,9 @@
 > Email : missiinnovation@gmail.com
 
 ## Pôle International (Europe & Global — / et /en)
-1. Ingénierie Logicielle, Web/Mobile & Architectures Offline-First (TypeScript, React, Next.js, Node.js, Python, PostgreSQL, SQLite, TMA, dès 35 EUR/h ou forfait).
-2. Automatisation de Processus & Intégration IA (workflows, outils internes, back-offices, agents IA).
-3. Service Client Externalisé & Opérations E-commerce (SAV multicanal email/chat/réseaux sociaux, suivi commandes/retours, Shopify, WooCommerce, Zendesk, Freshdesk, modération & animation communautaire, SLA défini sur-mesure).
+1. Création Logicielle, Web, Mobile & Systèmes Hors-Ligne de A à Z (applications sur-mesure, outils résistants aux coupures réseau, reprise et maintenance continue, dès 25 EUR/h ou forfait jalonné).
+2. Automatisation de Processus & Outils Internes Connectés (synchronisation facturation/CRM/stocks, extraction documentaire, tableaux de bord pilotage).
+3. Service Client Externalisé & Opérations E-commerce de A à Z (SAV multicanal email/chat, community management & modération réseaux sociaux, suivi Trustpilot, gestion litiges & rétrofacturations / chargebacks, dès 8 EUR/h en forfait calibré sur vos tickets).
 
 ## Pôle Local Madagascar & Océan Indien (/mg)
 - Study Agent Pro (Écoles & Lycées) : https://missi-innovation.web.app/education/presentation-visuelle

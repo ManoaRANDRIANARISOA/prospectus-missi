@@ -277,14 +277,15 @@ summary:focus-visible {
 }
 
 .btn-whatsapp {
-  background: var(--brand-primary);
-  color: #FDFBF8;
-  border-color: var(--brand-primary);
+  background: #0F7D42;
+  color: #FFFFFF;
+  border-color: #0F7D42;
 }
 
 .btn-whatsapp:hover {
-  background: var(--surface-dark);
-  border-color: var(--surface-dark);
+  background: #0B6334;
+  border-color: #0B6334;
+  color: #FFFFFF;
 }
 
 .btn-on-dark {
@@ -711,6 +712,8 @@ summary:focus-visible {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .faq-item[open] {
@@ -731,6 +734,27 @@ summary:focus-visible {
   list-style: none;
 }
 
+.faq-summary span[aria-hidden="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--brand-accent-light);
+  color: var(--accent-dark);
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item[open] .faq-summary span[aria-hidden="true"] {
+  transform: rotate(45deg);
+  background: var(--accent);
+  color: #FDFBF8;
+}
+
 .faq-summary::-webkit-details-marker {
   display: none;
 }
@@ -740,6 +764,28 @@ summary:focus-visible {
   font-size: 0.89rem;
   color: var(--text-muted);
   border-top: 1px dashed var(--border);
+  line-height: 1.62;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    contain: layout;
+    transition: block-size 0.28s ease, opacity 0.24s ease, content-visibility 0.28s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+  }
 }
 
 .contact-sticky-card {

@@ -82,7 +82,7 @@
     .brand-logo { width: 34px; height: 34px; flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; }
     .brand-name { font-size: 15px; font-weight: 700; line-height: 1.15; }
-    .brand-sub { font-size: 11.5px; color: var(--sage); font-weight: 700; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
 
     .nav-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
     .nav-links a:hover { color: var(--rust); }
@@ -96,10 +96,10 @@
     }
     .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
     .btn-ghost:hover { border-color: var(--rust); color: var(--rust-dark); }
-    .btn-primary { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
-    .btn-primary:hover { background: #2D3E30; }
-    .btn-copper { background: var(--rust); color: #FFFFFF; border-color: var(--rust); }
-    .btn-copper:hover { background: var(--rust-dark); }
+    .btn-primary { background: var(--rust); color: #FFFFFF; border-color: var(--rust); }
+    .btn-primary:hover { background: var(--rust-dark); border-color: var(--rust-dark); }
+    .btn-copper { background: #2B1C15; color: #F6F1E9; border-color: #2B1C15; }
+    .btn-copper:hover { background: #3B2820; }
 
     /* HERO */
     .hero { padding: 44px 0 54px; border-bottom: 1px solid var(--border); }
@@ -107,8 +107,8 @@
     .eyebrow {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 4px 12px; border-radius: 99px;
-      background: var(--sage-soft); color: var(--sage);
-      border: 1px solid #C5D2C7;
+      background: var(--rust-soft); color: var(--rust-dark);
+      border: 1px solid var(--border-strong);
       font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -140,7 +140,7 @@
     .mac-status-live { background: var(--sage-soft); color: var(--sage); }
     .mac-status-future { background: var(--amber-soft); color: var(--amber); }
 
-    .hero-screen-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; }
+    .hero-screen-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; display: block; }
     .hero-screen-foot {
       padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -201,7 +201,7 @@
 
     .shot-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
     .shot-img-wrap { position: relative; background: #EFEAE3; border-bottom: 1px solid var(--border); overflow: hidden; }
-    .shot-img-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; transition: transform 0.25s ease; }
+    .shot-img-wrap img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; transition: transform 0.25s ease; display: block; }
     .shot-img-wrap:hover img { transform: scale(1.02); }
     .zoom-hint { position: absolute; bottom: 9px; right: 9px; background: rgba(43, 28, 21, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; pointer-events: none; }
     .shot-body { padding: 16px 18px; }
@@ -270,9 +270,9 @@
       box-shadow: 0 8px 24px rgba(43, 28, 21, 0.04);
     }
     .offer-card.vip {
-      border: 1.8px solid var(--sage);
-      background: linear-gradient(160deg, #FFFFFF 0%, #F4F7F4 100%);
-      box-shadow: 0 14px 36px rgba(61, 82, 65, 0.10);
+      border: 1.8px solid var(--rust);
+      background: linear-gradient(160deg, #FFFFFF 0%, #FAF3EC 100%);
+      box-shadow: 0 14px 36px rgba(123, 83, 62, 0.12);
     }
     .offer-header {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 28px;
@@ -281,7 +281,7 @@
     .offer-title-area { flex: 1; min-width: 0; }
     .tier-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .tier-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
-    .vip-badge { background: var(--sage); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+    .vip-badge { background: var(--rust); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
     .offer-title-area h3 { font-size: 23px; line-height: 1.22; margin-bottom: 5px; }
     .offer-title-area .sub { font-size: 14px; color: var(--ink-2); max-width: 540px; }
 
@@ -295,7 +295,7 @@
 
     .big-price { display: flex; align-items: baseline; justify-content: flex-end; gap: 5px; white-space: nowrap; margin: 2px 0 5px; }
     .big-price .num { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .offer-card.vip .big-price .num { color: var(--sage); }
+    .offer-card.vip .big-price .num { color: var(--rust); }
     .big-price .unit { font-size: 14px; color: var(--ink-muted); font-weight: 600; }
     .mini-terms { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
     .mini-terms strong { color: var(--ink); }
@@ -369,7 +369,7 @@
 
     .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 34px; }
     .step-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; display: flex; gap: 13px; align-items: flex-start; }
-    .step-num { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--sage); line-height: 1; }
+    .step-num { font-family: 'Lora', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--rust); line-height: 1; }
     .step-box strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
     .step-box span { font-size: 12.5px; color: var(--ink-2); }
 
@@ -381,10 +381,11 @@
     .cta-box p { color: #CFC7BE; font-size: 14.5px; }
     .cta-actions { display: flex; flex-direction: column; gap: 10px; }
     .cta-btn-wa {
-      background: var(--sage); color: #FFFFFF; padding: 13px 20px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #0F7D42; color: #FFFFFF; padding: 13px 20px; border-radius: 8px;
       font-weight: 700; font-size: 14.5px; text-align: center; transition: background 0.15s ease;
     }
-    .cta-btn-wa:hover { background: #2D3E30; }
+    .cta-btn-wa:hover { background: #0B6334; }
     .cta-btn-tel { border: 1px solid rgba(255,255,255,0.22); color: #F6F1E9; padding: 11px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-align: center; }
     .cta-btn-tel:hover { background: rgba(255,255,255,0.08); }
     .cta-meta { font-size: 12px; color: #C2B8AE; text-align: center; }
@@ -536,7 +537,10 @@
 
             <div class="hero-cta-row">
               <a href="#formules" class="btn btn-primary">Découvrir les 2 formules</a>
-              <a href="../configurateur?secteur=montessori" class="btn btn-copper">⚙️ Configurer pour mon école</a>
+              <a href="../configurateur?secteur=montessori" class="btn btn-ghost">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/></svg>
+                <span>Configurer pour mon école</span>
+              </a>
             </div>
           </div>
 
@@ -837,7 +841,10 @@
               <span class="mini-tag">Tarif Pilote</span>
             </button>
           </div>
-          <a href="../configurateur?secteur=montessori" class="btn btn-ghost">⚙️ Ouvrir dans le Configurateur</a>
+          <a href="../configurateur?secteur=montessori" class="btn btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/></svg>
+            <span>Ouvrir dans le Configurateur</span>
+          </a>
         </div>
 
         <div class="offers-stack">
@@ -1081,10 +1088,11 @@
           </div>
           <div class="cta-actions">
             <a href="https://wa.me/261347151789?text=Bonjour%2C%20je%20souhaite%20planifier%20une%20d%C3%A9monstration%20de%20Study%20Agent%20%C3%89dition%20Montessori." class="cta-btn-wa" target="_blank" rel="noopener">
-              Échanger sur WhatsApp (+261 34 71 517 89)
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.46 2.04 11.98c0 1.77.46 3.5 1.34 5.02L2 22l5.13-1.34a9.95 9.95 0 0 0 4.9 1.28h.01c5.52 0 9.99-4.46 9.99-9.98C22.03 6.46 17.56 2 12.03 2zm5.82 14.17c-.24.69-1.43 1.32-1.99 1.41-.51.08-1.17.12-1.88-.11-.43-.14-.99-.32-1.71-.63-3.01-1.3-4.98-4.34-5.13-4.54-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.21 1.05-2.51.27-.3.6-.38.8-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.42z"/></svg>
+              <span>Échanger sur WhatsApp (+261 34 71 517 89)</span>
             </a>
             <a href="../configurateur?secteur=montessori" class="cta-btn-tel">
-              ⚙️ Composer mon devis Montessori en ligne →
+              Composer mon devis Montessori en ligne →
             </a>
             <span class="cta-meta">Démonstration gratuite • Mise en service sous 48h</span>
           </div>

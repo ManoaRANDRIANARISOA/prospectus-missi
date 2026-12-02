@@ -188,6 +188,7 @@
             height: 32px;
             display: inline-flex;
             align-items: center;
+            gap: 6px;
             border-radius: 6px;
             transition: all 0.15s ease;
             white-space: nowrap;
@@ -208,6 +209,7 @@
             border: 1px solid var(--rust);
             font-size: 0.8rem;
             font-weight: 600;
+            text-decoration: none;
             padding: 0 14px;
             height: 32px;
             border-radius: 6px;
@@ -457,13 +459,14 @@
         .screen-img-wrap {
             position: relative;
             overflow: hidden;
-            background: #F6F1E9;
+            background: #FAF7F2;
         }
 
         .screen-img-wrap img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            background: #FAF7F2;
             display: block;
         }
 
@@ -509,7 +512,7 @@
         }
 
         .callout-badge.blue {
-            background: #1D4ED8;
+            background: #355470;
         }
 
         .callout-badge.copper {
@@ -777,29 +780,34 @@
 
         /* ROI BANNER */
         .roi-banner {
-            background: linear-gradient(135deg, #064E3B 0%, #4A5D4E 100%);
-            color: white;
+            background: linear-gradient(135deg, #2B1C15 0%, #5C3C2B 100%);
+            color: #FDFBF8;
             border-radius: 7px;
             padding: 10px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+            box-shadow: 0 4px 12px rgba(43, 28, 21, 0.22);
+            border: 1px solid rgba(200, 162, 130, 0.35);
             margin-top: 9px;
         }
 
         .roi-title {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            color: #FDFBF8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .roi-desc {
             font-size: 8.5px;
-            color: #D1FAE5;
-            line-height: 1.35;
+            color: #E8DDD0;
+            line-height: 1.38;
             margin-top: 2px;
         }
 
@@ -1121,17 +1129,19 @@
 
             <div class="nav-actions">
                 <a href="../configurateur?secteur=hotellerie" class="nav-link-btn" title="Simuler votre devis ResiPro en ligne">
-                    ⚙️ Configurateur Devis
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Configurateur Devis
                 </a>
                 <a href="resipro" class="nav-link-btn" title="Consulter le dossier tarifaire A4 officiel">
-                    📄 Dossier Commercial A4
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Dossier Commercial A4
                 </a>
                 <button type="button" onclick="window.print()" class="btn-print-copper" title="Imprimer ou exporter en PDF officiel">
                     <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     Imprimer / PDF
                 </button>
-                <a href="https://wa.me/261386121473?text=Bonjour%20Missi%20Innovation,%20je%20souhaite%20une%20d%C3%A9monstration%20de%20ResiPro%20Suite%20pour%20mon%20h%C3%B4tel/restaurant." target="_blank" rel="noopener noreferrer" class="btn-print-copper" style="background: #4A5D4E; border-color: #4A5D4E;" title="Contacter un conseiller WhatsApp">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp
+                <a href="https://wa.me/261347151789?text=Bonjour%20Missi%20Innovation,%20je%20souhaite%20une%20d%C3%A9monstration%20de%20ResiPro%20Suite%20pour%20mon%20h%C3%B4tel/restaurant." target="_blank" rel="noopener noreferrer" class="btn-print-copper" style="background: #0F7D42; border-color: #0F7D42; color: #FFFFFF;" title="Contacter un conseiller WhatsApp (+261 34 71 517 89)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;flex-shrink:0;" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.46 2.04 11.98c0 1.77.46 3.5 1.34 5.02L2 22l5.13-1.34a9.95 9.95 0 0 0 4.9 1.28h.01c5.52 0 9.99-4.46 9.99-9.98C22.03 6.46 17.56 2 12.03 2zm5.82 14.17c-.24.69-1.43 1.32-1.99 1.41-.51.08-1.17.12-1.88-.11-.43-.14-.99-.32-1.71-.63-3.01-1.3-4.98-4.34-5.13-4.54-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.21 1.05-2.51.27-.3.6-.38.8-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.42z"/></svg> WhatsApp
                 </a>
             </div>
         </div>
@@ -1144,9 +1154,14 @@
         <div class="page-content-area">
             <!-- Header page -->
             <div class="header-top">
-                <div class="header-left">
-                    ResiPro Suite &bull; Pôle Hôtellerie &amp; Restauration
-                    <div class="sub">Dossier de Présentation Visuelle &amp; Spécifications Opérationnelles</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 36px; height: 36px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="36" height="36" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        ResiPro Suite &bull; Pôle Hôtellerie &amp; Restauration
+                        <div class="sub">Dossier de Présentation Visuelle &amp; Spécifications Opérationnelles</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>Missi Innovation Madagascar</strong><br>
@@ -1190,7 +1205,7 @@
                     </div>
                     <div style="font-size: 7.5px; color: var(--text-light); font-weight: 600;">Aperçu HD cliquable</div>
                 </div>
-                <div class="screen-img-wrap" style="height: 142mm;">
+                <div class="screen-img-wrap" style="height: 115mm;">
                     <img src="../assets/img/resipro_01_dashboard.webp" alt="Tableau de bord directionnel ResiPro" width="1440" height="907" loading="lazy">
                     <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir l'écran en haute résolution</div>
                     
@@ -1241,9 +1256,14 @@
         <div class="page-content-area">
             <!-- Header page -->
             <div class="header-top">
-                <div class="header-left">
-                    Module Hébergement &bull; Réception &amp; Housekeeping
-                    <div class="sub">Gestion Visuelle des Chambres, Bungalows &amp; Suivi d'Entretien</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Module Hébergement &bull; Réception &amp; Housekeeping
+                        <div class="sub">Gestion Visuelle des Chambres, Bungalows &amp; Suivi d'Entretien</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Front-Desk</strong><br>
@@ -1273,7 +1293,7 @@
                     </div>
                     <div style="font-size: 7.5px; color: var(--text-light); font-weight: 600;">Aperçu HD cliquable</div>
                 </div>
-                <div class="screen-img-wrap" style="height: 146mm;">
+                <div class="screen-img-wrap" style="height: 115mm;">
                     <img src="../assets/img/resipro_02_planning_chambres.webp" alt="Planning des chambres ResiPro" width="1440" height="901" loading="lazy">
                     <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir l'écran en haute résolution</div>
 
@@ -1318,9 +1338,14 @@
     <div class="page" id="page-3">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Module Restauration &bull; Point de Vente Tactile POS
-                    <div class="sub">Commandes de Salle, Terrasse, Bar &amp; Transfert Chambre</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Module Restauration &bull; Point de Vente Tactile POS
+                        <div class="sub">Commandes de Salle, Terrasse, Bar &amp; Transfert Chambre</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Restaurant POS</strong><br>
@@ -1350,7 +1375,7 @@
                     </div>
                     <div style="font-size: 7.5px; color: var(--text-light); font-weight: 600;">Aperçu HD cliquable</div>
                 </div>
-                <div class="screen-img-wrap" style="height: 146mm;">
+                <div class="screen-img-wrap" style="height: 115mm;">
                     <img src="../assets/img/resipro_03_restaurant_pos.webp" alt="Caisse tactile restaurant ResiPro" width="1440" height="901" loading="lazy">
                     <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir l'écran en haute résolution</div>
 
@@ -1395,9 +1420,14 @@
     <div class="page" id="page-4">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Module Finances &bull; Folio Client &amp; Facturation Légale
-                    <div class="sub">Multi-Devises (EUR, USD, MGA) &amp; Conformité Fiscale NIF/STAT</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Module Finances &bull; Folio Client &amp; Facturation Légale
+                        <div class="sub">Multi-Devises (EUR, USD, MGA) &amp; Conformité Fiscale NIF/STAT</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Billing</strong><br>
@@ -1427,7 +1457,7 @@
                     </div>
                     <div style="font-size: 7.5px; color: var(--text-light); font-weight: 600;">Aperçu HD cliquable</div>
                 </div>
-                <div class="screen-img-wrap" style="height: 146mm;">
+                <div class="screen-img-wrap" style="height: 115mm;">
                     <img src="../assets/img/resipro_04_facturation_finances.webp" alt="Facturation et finances ResiPro" width="1440" height="901" loading="lazy">
                     <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir l'écran en haute résolution</div>
 
@@ -1472,9 +1502,14 @@
     <div class="page" id="page-5">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Module Économat &bull; Stocks, Cave &amp; Fiches Techniques
-                    <div class="sub">Maîtrise du Food Cost, Anti-Gaspillage &amp; Alertes Péremption</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Module Économat &bull; Stocks, Cave &amp; Fiches Techniques
+                        <div class="sub">Maîtrise du Food Cost, Anti-Gaspillage &amp; Alertes Péremption</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Inventory</strong><br>
@@ -1564,9 +1599,14 @@
     <div class="page" id="page-6">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Module Hébergement &bull; CRM Client &amp; Sécurité Financière
-                    <div class="sub">Fichier Clients VIP &bull; Historique des Séjours &bull; Clôture Z Inviolable</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Module Hébergement &bull; CRM Client &amp; Sécurité Financière
+                        <div class="sub">Fichier Clients VIP &bull; Historique des Séjours &bull; Clôture Z Inviolable</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Suite v2.4</strong><br>
@@ -1600,10 +1640,10 @@
                     <div class="screen-img-wrap" style="height: 60mm;">
                         <img src="../assets/img/resipro_07_fichier_clients_crm.webp" alt="Fichier Clients et CRM ResiPro Suite" width="1440" height="901" loading="lazy">
                         <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir l'écran Fichier Clients VIP</div>
-                        <div class="callout-badge" style="top: 8px; left: 12px; background: #B45309;">
+                        <div class="callout-badge" style="top: 8px; left: 12px; background: #9A5518;">
                             <span>Préférences Chambre &amp; Régime Alimentaire</span>
                         </div>
-                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #4338CA;">
+                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #7B533E;">
                             <span>Historique Dépenses &amp; Nuitées Réglées</span>
                         </div>
                     </div>
@@ -1621,9 +1661,9 @@
                         </div>
                         <div class="window-title">
                             <span>Écran 08 : Clôture Journalière (Ticket Z) &amp; Billetage Physique</span>
-                            <span class="window-badge" style="background: #EAEFE9; color: #065F46;">Zéro Coulage</span>
+                            <span class="window-badge" style="background: #EAEFE9; color: #3D5241;">Zéro Coulage</span>
                         </div>
-                        <div style="font-size: 8px; color: #4A5D4E; font-weight: 700;">✓ Écart de caisse constaté : 0 Ar</div>
+                        <div style="font-size: 8px; color: #3D5241; font-weight: 700;">✓ Écart de caisse constaté : 0 Ar</div>
                     </div>
                     <div class="screen-img-wrap" style="height: 60mm;">
                         <img src="../assets/img/resipro_08_cloture_caisse_billetage.webp" alt="Clôture de caisse Ticket Z ResiPro Suite" width="1440" height="901" loading="lazy">
@@ -1631,7 +1671,7 @@
                         <div class="callout-badge green" style="top: 8px; left: 12px;">
                             <span>Comptage Physique : 20 000, 10 000, 5 000...</span>
                         </div>
-                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #065F46;">
+                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #2B1C15;">
                             <span>Scellement Cryptographique Horodaté</span>
                         </div>
                     </div>
@@ -1667,9 +1707,14 @@
     <div class="page" id="page-7">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Restaurant &amp; Hébergement &bull; Maîtrise des Espaces &amp; Devises
-                    <div class="sub">Plan de Salle Visuel &bull; Affectation des Tables &bull; Grille Multi-Devises EUR/MGA</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Restaurant &amp; Hébergement &bull; Maîtrise des Espaces &amp; Devises
+                        <div class="sub">Plan de Salle Visuel &bull; Affectation des Tables &bull; Grille Multi-Devises EUR/MGA</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>ResiPro Suite v2.4</strong><br>
@@ -1696,17 +1741,17 @@
                         </div>
                         <div class="window-title">
                             <span>Écran 09 : Plan de Salle Interactif &amp; Suivi des Tables</span>
-                            <span class="window-badge" style="background: #FEE2E2; color: #991B1B;">Terrasse &amp; Salle</span>
+                            <span class="window-badge" style="background: #EFE6DB; color: #5C3C2B;">Terrasse &amp; Salle</span>
                         </div>
                         <div style="font-size: 8px; color: var(--rust-dark); font-weight: 700;">18 / 26 Tables Occupées (69%)</div>
                     </div>
                     <div class="screen-img-wrap" style="height: 60mm;">
                         <img src="../assets/img/resipro_09_plan_salle_tables.webp" alt="Plan de Salle Restaurant ResiPro Suite" width="1440" height="901" loading="lazy">
                         <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir le Plan de Salle &amp; Tables</div>
-                        <div class="callout-badge" style="top: 8px; left: 12px; background: #4A5D4E;">
+                        <div class="callout-badge" style="top: 8px; left: 12px; background: #3D5241;">
                             <span>Vert : Libre  •  Orange : Occupée  •  Bleu : Réservée</span>
                         </div>
-                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #4338CA;">
+                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #7B533E;">
                             <span>Transfert direct addition vers Note de Chambre</span>
                         </div>
                     </div>
@@ -1724,17 +1769,17 @@
                         </div>
                         <div class="window-title">
                             <span>Écran 10 : Tarification Saisonnière &amp; Multi-Devises (EUR/USD/MGA)</span>
-                            <span class="window-badge" style="background: #EEF2FF; color: #3730A3;">Saisons &amp; Devises</span>
+                            <span class="window-badge" style="background: #EFE6DB; color: #5C3C2B;">Saisons &amp; Devises</span>
                         </div>
-                        <div style="font-size: 8px; color: #2563EB; font-weight: 700;">Taux BCM : 1 € = 4 900 Ar</div>
+                        <div style="font-size: 8px; color: #355470; font-weight: 700;">Taux BCM : 1 € = 4 900 Ar</div>
                     </div>
                     <div class="screen-img-wrap" style="height: 60mm;">
                         <img src="../assets/img/resipro_10_tarifs_saisons_devises.webp" alt="Tarification Saisonnière et Multi-Devises ResiPro Suite" width="1440" height="901" loading="lazy">
                         <div class="zoom-overlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Cliquez pour agrandir la Grille Tarifaire</div>
-                        <div class="callout-badge" style="top: 8px; left: 12px; background: #D97706;">
+                        <div class="callout-badge" style="top: 8px; left: 12px; background: #9A5518;">
                             <span>Basse Saison, Haute Saison &amp; Fêtes</span>
                         </div>
-                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #1D4ED8;">
+                        <div class="callout-badge" style="bottom: 8px; right: 12px; background: #355470;">
                             <span>Conversion temps réel EUR, USD, Ariary</span>
                         </div>
                     </div>
@@ -1767,9 +1812,14 @@
     <div class="page" id="page-8">
         <div class="page-content-area">
             <div class="header-top">
-                <div class="header-left">
-                    Tarification &bull; Packs Clés en Main &amp; Déploiement
-                    <div class="sub">Investissement Mesuré &bull; Amorti dès la 1ère Nuitée Louée</div>
+                <div style="display: flex; align-items: center; gap: 11px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #3B2820; display: flex; align-items: center; justify-content: center; border: 1px solid #5C3C2B; flex-shrink: 0;">
+                        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" width="34" height="34" style="border-radius: 8px; display: block;">
+                    </div>
+                    <div class="header-left">
+                        Tarification &bull; Packs Clés en Main &amp; Déploiement
+                        <div class="sub">Investissement Mesuré &bull; Amorti dès la 1ère Nuitée Louée</div>
+                    </div>
                 </div>
                 <div class="header-right">
                     <strong>Missi Innovation Madagascar</strong><br>
@@ -1892,7 +1942,10 @@
             <!-- Bannière ROI Éclair -->
             <div class="roi-banner">
                 <div>
-                    <div class="roi-title">💡 Démonstration Mathématique de Rentabilité Immédiate</div>
+                    <div class="roi-title">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C8A282" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                        Démonstration Mathématique de Rentabilité Immédiate
+                    </div>
                     <div class="roi-desc">
                         Dans un hôtel à Madagascar où le tarif moyen de la chambre est de <strong>120 000 Ar à 200 000 Ar la nuitée</strong>, <strong>une seule nuitée louée par mois</strong> suffit à rentabiliser l'intégralité de votre logiciel ResiPro !
                     </div>
@@ -1904,24 +1957,27 @@
             </div>
 
             <!-- Zone de contact et déploiement -->
-            <div style="background: #F6F1E9; border: 1px solid var(--border-warm); border-radius: 7px; padding: 10px 14px; margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 14px;">
-                <div>
-                    <div style="font-size: 10px; font-weight: 800; color: var(--text-dark);">
-                        🚀 Déploiement en 48h &bull; Formation de vos équipes sur site ou à distance
+            <div style="background: #F6F1E9; border: 1px solid var(--border-warm); border-radius: 7px; padding: 9px 13px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <div style="font-size: 9.8px; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 6px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Déploiement en 48h &bull; Formation de vos équipes sur site ou à distance
                     </div>
-                    <div style="font-size: 8.5px; color: var(--text-gray); margin-top: 2px;">
-                        Configuration de votre plan de chambres, saisie de votre carte restaurant et accompagnement au premier service.
-                    </div>
+                    <span style="font-size: 8px; color: var(--rust-dark); font-weight: 700;">Plan de chambres + Carte restaurant configurés clés en main</span>
                 </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; justify-content: flex-end;" class="no-print">
-                    <a href="../web/site-vitrine" class="nav-link-btn" style="height: 32px; background: #EAEFE9; border-color: #C5D2C7; color: #3D5241; font-weight: 700;">
-                        🌿 Site Vitrine Hôtel
-                    </a>
-                    <a href="../configurateur?secteur=hotellerie" class="nav-link-btn" style="height: 32px; background: white; border-color: var(--rust); color: var(--rust); font-weight: 700;">
-                        ⚙️ Personnaliser mon Devis
-                    </a>
-                    <a href="https://wa.me/261386121473?text=Bonjour%20Missi%20Innovation,%20je%20souhaite%20r%C3%A9server%20une%20d%C3%A9monstration%20de%20ResiPro%20pour%20mon%20h%C3%B4tel." target="_blank" rel="noopener noreferrer" class="btn-print-copper" style="height: 32px; background: #4A5D4E; border-color: #4A5D4E;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Prendre Rendez-Vous WhatsApp
+                <div style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px dashed var(--border-warm);" class="no-print">
+                    <div style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center;">
+                        <a href="../web/site-vitrine" class="nav-link-btn" style="height: 31px; background: #FDFBF8; border-color: var(--border-warm); color: var(--rust-dark); font-weight: 700;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            Site Vitrine Hôtel
+                        </a>
+                        <a href="../configurateur?secteur=hotellerie" class="nav-link-btn" style="height: 31px; background: #FDFBF8; border-color: var(--rust); color: var(--rust); font-weight: 700;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/></svg>
+                            Personnaliser mon Devis
+                        </a>
+                    </div>
+                    <a href="https://wa.me/261347151789?text=Bonjour%20Missi%20Innovation,%20je%20souhaite%20r%C3%A9server%20une%20d%C3%A9monstration%20de%20ResiPro%20pour%20mon%20h%C3%B4tel." target="_blank" rel="noopener noreferrer" class="btn-print-copper" style="height: 31px; background: #0F7D42; border-color: #0F7D42; color: #FFFFFF;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;flex-shrink:0;" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.46 2.04 11.98c0 1.77.46 3.5 1.34 5.02L2 22l5.13-1.34a9.95 9.95 0 0 0 4.9 1.28h.01c5.52 0 9.99-4.46 9.99-9.98C22.03 6.46 17.56 2 12.03 2zm5.82 14.17c-.24.69-1.43 1.32-1.99 1.41-.51.08-1.17.12-1.88-.11-.43-.14-.99-.32-1.71-.63-3.01-1.3-4.98-4.34-5.13-4.54-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.21 1.05-2.51.27-.3.6-.38.8-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.42z"/></svg> Prendre Rendez-Vous WhatsApp
                     </a>
                 </div>
             </div>

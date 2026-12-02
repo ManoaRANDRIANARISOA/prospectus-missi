@@ -360,8 +360,22 @@
     });
   }
 
+  function initExclusiveAccordions() {
+    if (Object.hasOwn(HTMLDetailsElement.prototype, 'name')) return;
+    document.addEventListener('toggle', (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open || !details.hasAttribute('name')) return;
+      const nameAttr = details.getAttribute('name');
+      if (!nameAttr) return;
+      for (const other of document.querySelectorAll(`details[name="${CSS.escape(nameAttr)}"]`)) {
+        if (other !== details && other.open) other.open = false;
+      }
+    }, { capture: true });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initBookingModal();
+    initExclusiveAccordions();
     initScrollReveals();
   });
 })();

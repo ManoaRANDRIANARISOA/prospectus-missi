@@ -261,7 +261,7 @@
 
     .shot-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
     .shot-img-wrap { position: relative; background: #EFEAE3; border-bottom: 1px solid var(--border); overflow: hidden; }
-    .shot-img-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; transition: transform 0.25s ease; }
+    .shot-img-wrap img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; cursor: zoom-in; transition: transform 0.25s ease; display: block; }
     .shot-img-wrap:hover img { transform: scale(1.02); }
     .zoom-hint { position: absolute; bottom: 9px; right: 9px; background: rgba(29, 27, 24, 0.8); color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; pointer-events: none; }
     .shot-body { padding: 16px 18px; }
@@ -571,8 +571,8 @@
     .cta-box p { color: #D6CFC7; font-size: 14px; line-height: 1.6; }
 
     .cta-actions { display: flex; flex-direction: column; gap: 10px; }
-    .cta-btn-wa { background: var(--rust); color: #FFFFFF; padding: 13px 18px; border-radius: 7px; font-size: 14px; font-weight: 700; text-align: center; }
-    .cta-btn-wa:hover { background: var(--rust-dark); }
+    .cta-btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0F7D42; color: #FFFFFF; padding: 13px 18px; border-radius: 7px; font-size: 14px; font-weight: 700; text-align: center; transition: background 0.15s ease; }
+    .cta-btn-wa:hover { background: #0B6334; }
     .cta-btn-tel { border: 1px solid #4A443E; color: #F6F1E9; padding: 11px 18px; border-radius: 7px; font-size: 13.5px; font-weight: 600; text-align: center; }
     .cta-btn-tel:hover { background: rgba(255,255,255,0.06); }
     .cta-meta { font-size: 12px; color: #ADA49B; text-align: center; }
@@ -676,23 +676,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="/mg" class="brand">
-        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-          <defs>
-            <linearGradient id="missiGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F59E0B"/>
-              <stop offset="100%" stop-color="#7B533E"/>
-            </linearGradient>
-            <linearGradient id="missiBase" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#262220"/>
-              <stop offset="100%" stop-color="#141211"/>
-            </linearGradient>
-          </defs>
-          <rect width="48" height="48" rx="12" fill="url(#missiBase)"/>
-          <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" stroke="#443E3A" stroke-width="1.5"/>
-          <path d="M12 34V17.5C12 16.1 13.6 15.3 14.7 16.2L24 23.5L33.3 16.2C34.4 15.3 36 16.1 36 17.5V34" stroke="#F6F1E9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="12.5" r="2.5" fill="url(#missiGlow)"/>
-          <path d="M24 25.5V34" stroke="url(#missiGlow)" stroke-width="3.2" stroke-linecap="round"/>
-        </svg>
+        <img src="/assets/img/brand/missi-medaillon.svg" alt="Missi Innovation" class="brand-logo" width="34" height="34" style="border-radius: 8px;">
         <div class="brand-text">
           <span class="brand-name">Missi Innovation</span>
           <span class="brand-sub">Study Agent • Édition Freinet</span>
@@ -1415,10 +1399,11 @@
           </div>
           <div class="cta-actions">
             <a href="https://wa.me/261347151789?text=Bonjour%2C%20je%20souhaite%20planifier%20une%20d%C3%A9monstration%20de%20Study%20Agent%20%C3%89dition%20Freinet." class="cta-btn-wa" target="_blank" rel="noopener">
-              Échanger sur WhatsApp (+261 34 71 517 89)
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.46 2.04 11.98c0 1.77.46 3.5 1.34 5.02L2 22l5.13-1.34a9.95 9.95 0 0 0 4.9 1.28h.01c5.52 0 9.99-4.46 9.99-9.98C22.03 6.46 17.56 2 12.03 2zm5.82 14.17c-.24.69-1.43 1.32-1.99 1.41-.51.08-1.17.12-1.88-.11-.43-.14-.99-.32-1.71-.63-3.01-1.3-4.98-4.34-5.13-4.54-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.21 1.05-2.51.27-.3.6-.38.8-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.42z"/></svg>
+              <span>Échanger sur WhatsApp (+261 34 71 517 89)</span>
             </a>
             <a href="../configurateur?secteur=freinet" class="cta-btn-tel">
-              ⚙️ Simuler votre configuration Freinet sur mesure →
+              Simuler votre configuration Freinet sur mesure →
             </a>
             <span class="cta-meta">Démonstration gratuite • Sur site à Antananarivo ou en visioconférence</span>
           </div>
