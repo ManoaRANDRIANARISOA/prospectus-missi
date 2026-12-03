@@ -356,23 +356,16 @@ dialog::backdrop {
   align-items: center;
   text-decoration: none;
   border-radius: 9999px;
-  padding: 3px;
+  padding: 2.5px;
   overflow: hidden;
   cursor: pointer;
-  background: linear-gradient(180deg, rgba(212, 228, 234, 0.78) 0%, rgba(164, 198, 212, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(255, 252, 248, 0.94) 0%, rgba(232, 212, 192, 0.96) 100%);
   box-shadow:
-    0 6px 22px rgba(31, 78, 98, 0.14),
+    0 6px 20px rgba(123, 83, 62, 0.13),
     0 2px 6px rgba(59, 40, 32, 0.08),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.discover-cascade-pill:hover {
-  transform: translateY(1px);
-  box-shadow:
-    0 8px 26px rgba(31, 78, 98, 0.2),
-    0 3px 10px rgba(59, 40, 32, 0.1),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+  transition: transform 0.35s ease-out, box-shadow 0.3s ease;
+  transition-timing-function: linear(0, 0.06 6%, 0.48 20%, 0.98 44%, 1.04 60%, 0.99 80%, 1);
 }
 
 .discover-cascade-pill::after {
@@ -380,19 +373,22 @@ dialog::backdrop {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 32px;
+  width: 30px;
   height: 3.5px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, 0.96) 0%, rgba(92, 176, 204, 0.85) 55%, transparent 100%);
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, 0.98) 0%, rgba(192, 144, 108, 0.82) 55%, transparent 100%);
   pointer-events: none;
+  opacity: 0.25;
   z-index: 1;
-  animation: water-confluence-pulse 3.6s ease-in-out infinite;
 }
 
 .discover-cascade-pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(123, 83, 62, 0.20), 0 2px 6px rgba(59, 40, 32, 0.10);
+  box-shadow:
+    0 10px 24px rgba(123, 83, 62, 0.20),
+    0 3px 8px rgba(59, 40, 32, 0.10),
+    inset 0 1px 2px rgba(255, 255, 255, 0.98);
 }
 
 .stream-half-left,
@@ -424,16 +420,16 @@ dialog::backdrop {
     from 0deg at 50% 50%,
     transparent 0deg,
     transparent 196deg,
-    rgba(95, 168, 192, 0.22) 216deg,
-    rgba(42, 118, 146, 0.88) 238deg,
-    #5CB0CC 254deg,
-    #DDF3FA 265deg,
+    rgba(200, 162, 130, 0.18) 216deg,
+    rgba(138, 92, 68, 0.82) 238deg,
+    #C89F7E 254deg,
+    #F7EFE6 264deg,
     #FFFFFF 269deg,
-    rgba(200, 162, 130, 0.45) 271deg,
+    rgba(255, 255, 255, 0.65) 271deg,
     transparent 274deg,
     transparent 360deg
   );
-  animation: stream-flow-left 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform: rotate(90deg);
 }
 
 .water-stream-right-crystal {
@@ -446,16 +442,22 @@ dialog::backdrop {
     from 0deg at 50% 50%,
     transparent 0deg,
     transparent 86deg,
-    rgba(200, 162, 130, 0.45) 89deg,
+    rgba(255, 255, 255, 0.65) 89deg,
     #FFFFFF 91deg,
-    #DDF3FA 95deg,
-    #5CB0CC 106deg,
-    rgba(42, 118, 146, 0.88) 122deg,
-    rgba(95, 168, 192, 0.22) 144deg,
+    #F7EFE6 96deg,
+    #C89F7E 106deg,
+    rgba(138, 92, 68, 0.82) 122deg,
+    rgba(200, 162, 130, 0.18) 144deg,
     transparent 164deg,
     transparent 360deg
   );
-  animation: stream-flow-right-crystal 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform: rotate(-92deg);
+}
+
+@keyframes stream-flow-left {
+  0% { transform: rotate(92deg); }
+  48% { transform: rotate(-90deg); }
+  100% { transform: rotate(-90deg); }
 }
 
 @keyframes stream-flow-right-crystal {
@@ -465,12 +467,12 @@ dialog::backdrop {
 }
 
 @keyframes water-confluence-pulse {
-  0%, 10% { opacity: 0.15; transform: translateX(-50%) scale(0.6); }
-  26%, 40% { opacity: 1; transform: translateX(-50%) scale(1.18); }
-  56%, 100% { opacity: 0.12; transform: translateX(-50%) scale(0.5); }
+  0%, 14% { opacity: 0.15; transform: translateX(-50%) scale(0.55); }
+  26%, 45% { opacity: 1; transform: translateX(-50%) scale(1.12); }
+  54%, 100% { opacity: 0.15; transform: translateX(-50%) scale(0.5); }
 }
 
-/* Stage réaliste de condensation, étranglement capillaire, chute & éclaboussure */
+/* Transition unifiée : une seule accumulation s'étire puis se détache en une unique goutte nacrée */
 .discover-drop-stage {
   position: relative;
   width: 88px;
@@ -482,51 +484,37 @@ dialog::backdrop {
   overflow: visible;
 }
 
-.water-meniscus-collar {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 30px;
-  height: 15px;
-  transform-origin: 50% 0%;
-  transform: translateX(-50%) scaleY(0.18);
-  animation: meniscus-swell 3.6s ease-in-out infinite;
-  filter: drop-shadow(0 2px 3px rgba(35, 92, 114, 0.22));
-}
-
-.water-capillary-neck {
+.water-rim-film {
   position: absolute;
   top: 0;
   left: 50%;
   width: 14px;
-  height: 22px;
+  height: 4px;
   transform-origin: 50% 0%;
-  transform: translateX(-50%) scaleY(0);
+  transform: translateX(-50%) scaleY(0.15);
   opacity: 0;
-  animation: capillary-neck 3.6s ease-in-out infinite;
 }
 
 .discover-droplet-crystal {
   position: absolute;
-  top: 1px;
+  top: -1px;
   left: 50%;
-  width: 17px;
-  height: 24px;
-  transform-origin: 50% 62%;
+  width: 16px;
+  height: 22px;
+  transform-origin: 50% 0%;
+  transform: translate(-50%, 0px) scale(0.32, 0.08);
   opacity: 0;
-  filter: drop-shadow(0 3px 5px rgba(28, 82, 104, 0.28));
-  animation: crystal-drop-fall 3.6s linear infinite;
+  filter: drop-shadow(0 3px 5px rgba(102, 68, 50, 0.24)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.75));
 }
 
 .discover-splash-crown {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 32px;
-  height: 22px;
+  width: 30px;
+  height: 20px;
   transform-origin: 50% 100%;
   opacity: 0;
-  animation: crystal-splash-crown 3.6s ease-out infinite;
 }
 
 .discover-ripple-inner,
@@ -542,96 +530,118 @@ dialog::backdrop {
 .discover-ripple-inner {
   width: 22px;
   height: 7px;
-  border: 1.5px solid rgba(52, 130, 158, 0.72);
-  box-shadow: 0 0 4px rgba(255, 255, 255, 0.85);
-  animation: crystal-ripple-1 3.6s ease-out infinite;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 4px rgba(123, 83, 62, 0.26), inset 0 0 2px rgba(200, 162, 130, 0.45);
 }
 
 .discover-ripple-outer {
   width: 32px;
   height: 10px;
-  border: 1px solid rgba(123, 83, 62, 0.35);
-  animation: crystal-ripple-2 3.6s ease-out infinite;
+  border: 1px solid rgba(154, 108, 78, 0.48);
+  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.72);
 }
 
-@keyframes meniscus-swell {
-  0%, 14% {
+@media (prefers-reduced-motion: no-preference) {
+  .water-stream-left {
+    animation: stream-flow-left 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  .water-stream-right-crystal {
+    animation: stream-flow-right-crystal 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  .discover-cascade-pill::after {
+    animation: water-confluence-pulse 3.8s ease-in-out infinite;
+  }
+
+  .water-rim-film {
+    animation: rim-film-swell 3.8s ease-in-out infinite;
+  }
+
+  .discover-droplet-crystal {
+    animation: single-drop-lifecycle 3.8s linear infinite;
+  }
+
+  .discover-splash-crown {
+    animation: crystal-splash-crown 3.8s ease-out infinite;
+  }
+
+  .discover-ripple-inner {
+    animation: crystal-ripple-1 3.8s ease-out infinite;
+  }
+
+  .discover-ripple-outer {
+    animation: crystal-ripple-2 3.8s ease-out infinite;
+  }
+
+  .discover-arrow-down {
+    animation: discover-bob 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes rim-film-swell {
+  0%, 16% {
     opacity: 0;
-    transform: translateX(-50%) scaleX(0.55) scaleY(0.15);
+    transform: translateX(-50%) scaleX(0.6) scaleY(0.15);
   }
   26% {
-    opacity: 0.92;
-    transform: translateX(-50%) scaleX(0.95) scaleY(0.75);
-  }
-  38% {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(1.08) scaleY(1.18);
-  }
-  52% {
-    opacity: 0.96;
-    transform: translateX(-50%) scaleX(0.84) scaleY(1.0);
-  }
-  56% {
-    opacity: 0.85;
-    transform: translateX(-50%) scaleX(1.06) scaleY(0.32);
-  }
-  65%, 100% {
-    opacity: 0;
-    transform: translateX(-50%) scaleX(0.7) scaleY(0.12);
-  }
-}
-
-@keyframes capillary-neck {
-  0%, 34% {
-    opacity: 0;
-    transform: translateX(-50%) scaleX(1) scaleY(0.2);
+    opacity: 0.9;
+    transform: translateX(-50%) scaleX(1.0) scaleY(0.72);
   }
   44% {
     opacity: 0.95;
-    transform: translateX(-50%) scaleX(0.92) scaleY(0.88);
+    transform: translateX(-50%) scaleX(0.95) scaleY(0.92);
   }
-  52% {
-    opacity: 1;
-    transform: translateX(-50%) scaleX(0.45) scaleY(1.18);
+  48% {
+    opacity: 0.82;
+    transform: translateX(-50%) scaleX(0.75) scaleY(0.42);
   }
-  55% {
-    opacity: 0.8;
-    transform: translateX(-50%) scaleX(0.28) scaleY(0.45);
-  }
-  61%, 100% {
+  52%, 100% {
     opacity: 0;
-    transform: translateX(-50%) scaleX(0.2) scaleY(0.08);
+    transform: translateX(-50%) scaleX(0.55) scaleY(0.08);
   }
 }
 
-@keyframes crystal-drop-fall {
-  0%, 36% {
+@keyframes single-drop-lifecycle {
+  0%, 17% {
     opacity: 0;
-    transform: translate(-50%, 0px) scale(0.42, 0.34);
+    transform: translate(-50%, 0px) scale(0.32, 0.08);
   }
-  46% {
+  22% {
+    opacity: 0.78;
+    transform: translate(-50%, 0px) scale(0.84, 0.24);
+  }
+  34% {
+    opacity: 0.96;
+    transform: translate(-50%, 0px) scale(1.04, 0.62);
+  }
+  45% {
     opacity: 1;
-    transform: translate(-50%, 6px) scale(0.84, 0.82);
+    transform: translate(-50%, 1px) scale(0.94, 0.98);
   }
-  53% {
+  48% {
     opacity: 1;
-    transform: translate(-50%, 13px) scale(0.92, 1.08);
+    transform: translate(-50%, 4px) scale(0.86, 1.14);
   }
-  63% {
+  55% {
     opacity: 1;
-    transform: translate(-50%, 24px) scale(0.9, 1.15);
+    transform: translate(-50%, 10px) scale(0.92, 1.04);
   }
-  75% {
+  66% {
     opacity: 1;
-    transform: translate(-50%, 42px) scale(0.94, 1.12);
+    transform: translate(-50%, 24px) scale(0.94, 1.08);
   }
-  78% {
-    opacity: 0.95;
-    transform: translate(-50%, 46px) scale(1.25, 0.55);
+  76% {
+    opacity: 1;
+    transform: translate(-50%, 41px) scale(0.95, 1.12);
   }
-  81%, 100% {
+  79% {
+    opacity: 0.85;
+    transform: translate(-50%, 45px) scale(1.32, 0.38);
+  }
+  82%, 100% {
     opacity: 0;
-    transform: translate(-50%, 48px) scale(1.3, 0.4);
+    transform: translate(-50%, 46px) scale(1.38, 0.28);
   }
 }
 
@@ -696,73 +706,6 @@ dialog::backdrop {
   }
 }
 
-.discover-arrow-down {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent, #7B533E);
-  animation: discover-bob 2.4s ease-in-out infinite;
-}
-
-@keyframes discover-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .water-stream-left,
-  .water-stream-right-crystal,
-  .discover-cascade-pill::after,
-  .water-meniscus-collar,
-  .water-capillary-neck,
-  .discover-droplet-crystal,
-  .discover-splash-crown,
-  .discover-ripple-inner,
-  .discover-ripple-outer,
-  .discover-arrow-down {
-    animation: none !important;
-  }
-}
-
-.water-stream-right {
-  position: absolute;
-  top: -300%;
-  right: -50%;
-  width: 300%;
-  height: 700%;
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg,
-    transparent 90deg,
-    #FFFFFF 90.5deg,
-    #C8A282 96deg,
-    #7B533E 112deg,
-    rgba(123, 83, 62, 0.14) 135deg,
-    transparent 160deg,
-    transparent 360deg
-  );
-  animation: stream-flow-right 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes stream-flow-left {
-  0% { transform: rotate(90deg); opacity: 0; }
-  10% { opacity: 1; }
-  58% { opacity: 1; }
-  72%, 100% { transform: rotate(-90deg); opacity: 0; }
-}
-
-@keyframes stream-flow-right {
-  0% { transform: rotate(-90deg); opacity: 0; }
-  10% { opacity: 1; }
-  58% { opacity: 1; }
-  72%, 100% { transform: rotate(90deg); opacity: 0; }
-}
-
-.discover-cascade-pill:hover .water-stream-left,
-.discover-cascade-pill:hover .water-stream-right {
-  animation-duration: 3.1s;
-}
-
 .discover-inner-clean {
   position: relative;
   z-index: 2;
@@ -788,202 +731,18 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #7B533E;
-  animation: arrow-cascade 2.2s ease-in-out infinite;
+  color: var(--accent, #7B533E);
 }
 
-@keyframes arrow-cascade {
-  0%, 100% { transform: translateY(0); opacity: 0.72; }
-  50% { transform: translateY(3px); opacity: 1; }
-}
-
-/* Fil cristallin + goutte optique transparente + colonne de rebond 3D + ondes concentriques */
-.discover-drop-track {
-  position: relative;
-  width: 84px;
-  height: 46px;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.discover-drop-thread {
-  width: 1px;
-  height: 28px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(200, 162, 130, 0.36) 55%,
-    rgba(200, 162, 130, 0) 100%
-  );
-}
-
-.discover-droplet {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 15px;
-  height: 21px;
-  margin-left: -7.5px;
-  opacity: 0;
-  transform-origin: top center;
-  filter: drop-shadow(0 3px 5px rgba(59, 40, 32, 0.16)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
-}
-
-.discover-drop-splash {
-  position: absolute;
-  top: 21px;
-  left: 50%;
-  width: 12px;
-  height: 15px;
-  margin-left: -6px;
-  opacity: 0;
-  transform-origin: bottom center;
-  filter: drop-shadow(0 1px 3px rgba(59, 40, 32, 0.14));
-}
-
-.discover-drop-ripple,
-.discover-drop-ripple-outer {
-  position: absolute;
-  top: 23px;
-  left: 50%;
-  width: 64px;
-  height: 24px;
-  margin-left: -32px;
-  border-radius: 9999px;
-  opacity: 0;
-  transform: perspective(180px) rotateX(66deg) scale(0.18);
-  pointer-events: none;
-}
-
-.discover-drop-ripple {
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 2px 4px rgba(59, 40, 32, 0.16),
-    inset 0 1px 2px rgba(200, 162, 130, 0.38),
-    0 0 0 1px rgba(123, 83, 62, 0.14);
-}
-
-.discover-drop-ripple-outer {
-  border: 1px solid rgba(200, 162, 130, 0.55);
-  box-shadow:
-    0 1px 3px rgba(59, 40, 32, 0.10),
-    inset 0 0 4px rgba(255, 255, 255, 0.72);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .discover-droplet {
-    animation: droplet-fall 4.4s cubic-bezier(0.45, 0, 0.85, 0.4) infinite;
-  }
-
-  .discover-drop-splash {
-    animation: droplet-splash 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-
-  .discover-drop-ripple {
-    animation: droplet-ripple-inner 4.4s ease-out infinite;
-  }
-
-  .discover-drop-ripple-outer {
-    animation: droplet-ripple-outer 4.4s ease-out infinite;
-  }
-}
-
-@keyframes droplet-fall {
-  0%, 40% {
-    opacity: 0;
-    transform: translateY(-3px) scale(0.42);
-  }
-  50% {
-    opacity: 0.98;
-    transform: translateY(1px) scale(0.95, 1.04);
-  }
-  67% {
-    opacity: 1;
-    transform: translateY(20px) scale(0.84, 1.16);
-  }
-  72%, 100% {
-    opacity: 0;
-    transform: translateY(25px) scale(1.15, 0.32);
-  }
-}
-
-@keyframes droplet-splash {
-  0%, 66% {
-    opacity: 0;
-    transform: translateY(4px) scale(0.4, 0.1);
-  }
-  73% {
-    opacity: 0.96;
-    transform: translateY(-2px) scale(0.95, 1.05);
-  }
-  81% {
-    opacity: 0.78;
-    transform: translateY(-5px) scale(0.75, 1.15);
-  }
-  89%, 100% {
-    opacity: 0;
-    transform: translateY(3px) scale(0.5, 0.15);
-  }
-}
-
-@keyframes droplet-ripple-inner {
-  0%, 67% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(0.14);
-  }
-  72% {
-    opacity: 0.95;
-    transform: perspective(180px) rotateX(66deg) scale(0.32);
-  }
-  92% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(1.15);
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(1.2);
-  }
-}
-
-@keyframes droplet-ripple-outer {
-  0%, 71% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(0.22);
-  }
-  76% {
-    opacity: 0.82;
-    transform: perspective(180px) rotateX(66deg) scale(0.45);
-  }
-  98% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(1.42);
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(180px) rotateX(66deg) scale(1.45);
-  }
+@keyframes discover-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
 }
 
 @media (max-width: 768px),
 (pointer: coarse),
 (prefers-reduced-motion: reduce) {
   #ambient-canvas {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .water-stream-left,
-  .water-stream-right,
-  .discover-arrow-down {
-    animation: none;
-  }
-
-  .discover-droplet,
-  .discover-drop-splash,
-  .discover-drop-ripple,
-  .discover-drop-ripple-outer {
     display: none;
   }
 }

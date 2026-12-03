@@ -191,7 +191,7 @@
     }
   `;
 
-  // Continuous smooth hydrodynamic displacement along cursor path (silky Kelvin V-wake without beading)
+  // Continuous smooth hydrodynamic displacement along cursor path (crisp agile water ripples)
   const WAKE_FS = `
     precision highp float;
     uniform sampler2D u_tex;
@@ -221,7 +221,7 @@
     }
   `;
 
-  // Isotropic 2D wave PDE with square cells and gentle sponge boundary absorption
+  // Isotropic 2D wave PDE with square cells, brisk fluid propagation & sponge boundary absorption
   const UPDATE_FS = `
     precision highp float;
     uniform sampler2D u_tex;
@@ -237,8 +237,8 @@
         texture2D(u_tex, v_uv - dy).r +
         texture2D(u_tex, v_uv + dy).r
       ) * 0.25;
-      info.g += (avg - info.r) * 1.92;
-      info.g *= 0.991;
+      info.g += (avg - info.r) * 1.94;
+      info.g *= 0.990;
       info.r += info.g;
 
       float edgeDist = min(min(v_uv.x, 1.0 - v_uv.x), min(v_uv.y, 1.0 - v_uv.y));
@@ -297,34 +297,39 @@
       vec2 nU = sampleWater(u_tex, v_uv + ddy, u_texSize, u_invTexSize).ba;
       vec2 nD = sampleWater(u_tex, v_uv - ddy, u_texSize, u_invTexSize).ba;
 
-      vec3 N = normalize(vec3(-info.b * 0.95, -info.a * 0.95, 1.0));
-      float slopeMag = length(vec2(info.b, info.a));
+      vec3 N = normalize(vec3(-info.b * 1.35, -info.a * 1.35, 1.0));
 
-      // Surface ray convergence -> delicate sharp sunlight caustics
+      // Surface ray convergence -> luminous white sunlight caustics across fluid ripples
       float divN = (nR.x - nL.x) + (nU.y - nD.y);
-      float caustic = clamp(divN * 0.65 + max(0.0, info.r) * 1.45, 0.0, 1.0);
-      caustic = pow(caustic, 2.05);
+      float caustic = clamp(divN * 0.95 + max(0.0, info.r) * 2.1, 0.0, 1.0);
+      caustic = pow(caustic, 1.45);
 
-      // Refracted sunlight & airy sky Fresnel reflections calibrated for light Lin substrate
-      vec3 lightDir = normalize(vec3(-0.44, 0.60, 0.66));
+      // Pure white milk-silk crests & delicate warm linen-taupe trough contrast over #F6F1E9 (zero blue)
+      vec3 lightDir = normalize(vec3(-0.46, 0.62, 0.64));
       vec3 viewDir = vec3(0.0, 0.0, 1.0);
       vec3 halfVec = normalize(lightDir + viewDir);
 
-      float specBroad = pow(max(dot(N, halfVec), 0.0), 18.0);
-      float specCrisp = pow(max(dot(N, halfVec), 0.0), 72.0);
-      float fresnel = pow(clamp(1.0 - max(N.z, 0.0), 0.0, 1.0), 2.1);
-      float shadowSide = clamp(dot(N.xy, vec2(0.45, -0.58)), 0.0, 1.0);
+      float specBroad = pow(max(dot(N, halfVec), 0.0), 12.0);
+      float specCrisp = pow(max(dot(N, halfVec), 0.0), 48.0);
+      float fresnel = pow(clamp(1.0 - max(N.z, 0.0), 0.0, 1.0), 1.65);
+      float litSide = clamp(dot(N.xy, vec2(-0.46, 0.62)) * 1.95, 0.0, 1.0);
+      float shadowSide = clamp(dot(N.xy, vec2(0.46, -0.62)) * 1.80, 0.0, 1.0);
 
-      float waveVis = clamp(slopeMag * 1.85 + abs(info.r) * 2.4, 0.0, 1.0);
+      vec3 crestWhite = vec3(1.00, 1.00, 1.00);   // Radiant pure white silk highlight & caustic
+      vec3 creamSheen = vec3(0.995, 0.985, 0.97); // Luminous ivory veil
+      vec3 latteShade = vec3(0.58, 0.47, 0.39);   // Delicate warm linen-latte trough shadow for crisp wave separation
 
-      vec3 waterTint   = vec3(0.58, 0.78, 0.86); // Clear bright aqua reflection
-      vec3 troughShade = vec3(0.38, 0.56, 0.64); // Delicate shadow side of wave slope
-      vec3 causticSun  = vec3(1.00, 0.99, 0.96); // Razor-crisp sunlit caustic & glint
+      float highlight = clamp(litSide * 0.78 + caustic * 0.95 + specBroad * 0.65 + specCrisp, 0.0, 1.0);
+      float shadeMask = clamp(shadowSide * 1.15, 0.0, 1.0) * (1.0 - highlight);
 
-      vec3 color = mix(waterTint, troughShade, smoothstep(0.08, 0.48, shadowSide + slopeMag * 0.35));
-      color = mix(color, causticSun, clamp(caustic * 0.85 + specBroad * 0.38 + specCrisp, 0.0, 1.0));
+      vec3 color = mix(creamSheen, latteShade, shadeMask);
+      color = mix(color, crestWhite, highlight);
 
-      float alpha = clamp(waveVis * 0.24 + fresnel * 0.34 + caustic * 0.28 + specCrisp * 0.55, 0.0, 0.50);
+      float alpha = clamp(
+        shadowSide * 0.34 + litSide * 0.56 + fresnel * 0.42 + caustic * 0.48 + specCrisp * 0.78,
+        0.0,
+        0.78
+      );
       float edgeVignette = smoothstep(0.0, 0.06, v_uv.x) * smoothstep(1.0, 0.94, v_uv.x)
                          * smoothstep(0.0, 0.08, v_uv.y) * smoothstep(1.0, 0.95, v_uv.y);
       alpha *= edgeVignette;
@@ -360,8 +365,8 @@
   }
 
   // Ping-pong render targets sized to viewport aspect ratio (square simulation cells)
-  let simW = 360;
-  let simH = 220;
+  let simW = 256;
+  let simH = 160;
   let rtA = null;
   let rtB = null;
   let lastGridAspect = 0;
@@ -392,13 +397,13 @@
 
   function rebuildRenderTargets(viewW, viewH) {
     const aspect = Math.max(0.4, viewW / Math.max(1, viewH));
-    const major = 360;
+    const major = 256;
     if (aspect >= 1) {
       simW = major;
-      simH = Math.max(140, Math.round(major / aspect));
+      simH = Math.max(110, Math.round(major / aspect));
     } else {
       simH = major;
-      simW = Math.max(140, Math.round(major * aspect));
+      simW = Math.max(110, Math.round(major * aspect));
     }
     destroyRenderTarget(rtA);
     destroyRenderTarget(rtB);
@@ -502,9 +507,14 @@
     drawToTarget(updateProg, (p) => {
       gl.uniform2f(gl.getUniformLocation(p, 'u_delta'), dx, dy);
     });
+  }
+
+  function updateNormals() {
+    const dx = 1.0 / simW;
+    const dy = 1.0 / simH;
     drawToTarget(normalProg, (p) => {
       gl.uniform2f(gl.getUniformLocation(p, 'u_delta'), dx, dy);
-      gl.uniform1f(gl.getUniformLocation(p, 'u_normalScale'), Math.max(simW, simH) * 0.062);
+      gl.uniform1f(gl.getUniformLocation(p, 'u_normalScale'), Math.max(simW, simH) * 0.095);
     });
   }
 
@@ -525,9 +535,9 @@
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
-  // Initial ambient droplets for inviting organic motion at landing
-  addDrop(0.28, 0.62, 0.045, 0.052);
-  addDrop(0.74, 0.42, 0.038, -0.044);
+  // Initial ambient droplets for lively water sensation at landing
+  addDrop(0.28, 0.62, 0.032, 0.078);
+  addDrop(0.74, 0.42, 0.028, -0.068);
 
   // Pointer interaction: smooth continuous trail queued cleanly per animation frame
   function clientToNorm(cx, cy) {
@@ -568,21 +578,21 @@
 
     lastClientX = pt.x;
     lastClientY = pt.y;
-    wakeUp(300);
+    wakeUp(280);
   }, { passive: true });
 
   window.addEventListener('pointerdown', (e) => {
     const pt = clientToNorm(e.clientX, e.clientY);
     if (!pt) return;
-    addDrop(pt.x, pt.y, 0.044, -0.075);
+    addDrop(pt.x, pt.y, 0.030, -0.095);
   }, { passive: true });
 
-  // Gentle idle rainwater drips so the surface stays subtly alive without noise
+  // Gentle idle water droplets so the surface breathes lightly without noise
   let ambientTimer = setInterval(() => {
     if (!pausedByVisibility && !document.hidden && activeFramesLeft < 60) {
-      addDrop(0.15 + Math.random() * 0.7, 0.22 + Math.random() * 0.56, 0.036, -0.032);
+      addDrop(0.15 + Math.random() * 0.7, 0.22 + Math.random() * 0.56, 0.026, -0.055);
     }
-  }, 5400);
+  }, 4800);
 
   function tick(ts) {
     if (pausedByVisibility || document.hidden) {
@@ -597,16 +607,17 @@
     if (queuedSegments.length > 0) {
       for (let i = 0; i < queuedSegments.length; i++) {
         const seg = queuedSegments[i];
-        const strength = 0.0085 + seg.speed * 0.014;
-        const radius = 0.032 + seg.speed * 0.012;
+        const strength = 0.022 + seg.speed * 0.028;
+        const radius = 0.017 + seg.speed * 0.007;
         addWake(seg.x0, seg.y0, seg.x1, seg.y1, radius, strength);
       }
       queuedSegments.length = 0;
     }
 
-    stepAccumulator += dt * 60.0;
+    // Two wave steps per 60fps tick -> light, lively water speed rather than viscous oil
+    stepAccumulator += dt * 120.0;
     let substeps = 0;
-    while (stepAccumulator >= 0.85 && substeps < 2) {
+    while (stepAccumulator >= 0.85 && substeps < 3) {
       stepSimulation();
       stepAccumulator -= 1.0;
       substeps++;
@@ -614,6 +625,7 @@
     if (substeps === 0 && activeFramesLeft > 0) {
       stepSimulation();
     }
+    updateNormals();
 
     renderWater();
 
@@ -685,9 +697,9 @@
         const nx = (sRect.left + sRect.width * 0.5 - cRect.left) / cRect.width;
         const ny = 1.0 - (sRect.bottom - cRect.top) / cRect.height;
         if (nx > 0.05 && nx < 0.95 && ny > 0.05 && ny < 0.95) {
-          addDrop(nx, ny, 0.038, -0.058);
+          addDrop(nx, ny, 0.028, -0.072);
         }
-      }, 2730);
+      }, 2888);
     };
     scheduleImpact();
     dropEl.addEventListener('animationiteration', scheduleImpact, { passive: true });
