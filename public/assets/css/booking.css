@@ -484,25 +484,38 @@ dialog::backdrop {
   overflow: visible;
 }
 
-.water-rim-film {
+.water-pendant-svg {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 14px;
-  height: 4px;
-  transform-origin: 50% 0%;
-  transform: translateX(-50%) scaleY(0.15);
+  width: 36px;
+  height: 30px;
+  transform: translateX(-50%);
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(102, 68, 50, 0.16));
+}
+
+.water-pendant-path {
+  fill: url(#crystal-drop-grad);
+  stroke: #7B533E;
+  stroke-opacity: 0.44;
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+
+.water-pendant-glint {
   opacity: 0;
+  transform-origin: 18px 0px;
 }
 
 .discover-droplet-crystal {
   position: absolute;
-  top: -1px;
+  top: 0;
   left: 50%;
   width: 16px;
   height: 22px;
-  transform-origin: 50% 0%;
-  transform: translate(-50%, 0px) scale(0.32, 0.08);
+  transform-origin: 50% 62%;
+  transform: translate(-50%, 6px) scale(0.95, 1.02);
   opacity: 0;
   filter: drop-shadow(0 3px 5px rgba(102, 68, 50, 0.24)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.75));
 }
@@ -543,100 +556,123 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .water-stream-left {
-    animation: stream-flow-left 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    animation: stream-flow-left 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   }
 
   .water-stream-right-crystal {
-    animation: stream-flow-right-crystal 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    animation: stream-flow-right-crystal 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   }
 
   .discover-cascade-pill::after {
-    animation: water-confluence-pulse 3.8s ease-in-out infinite;
+    animation: water-confluence-pulse 4.8s ease-in-out infinite;
   }
 
-  .water-rim-film {
-    animation: rim-film-swell 3.8s ease-in-out infinite;
+  .water-pendant-path {
+    animation: pendant-meniscus-morph 4.8s ease-in-out infinite;
+  }
+
+  .water-pendant-glint {
+    animation: pendant-glint-track 4.8s ease-in-out infinite;
   }
 
   .discover-droplet-crystal {
-    animation: single-drop-lifecycle 3.8s linear infinite;
+    animation: detached-drop-fall 4.8s linear infinite;
   }
 
   .discover-splash-crown {
-    animation: crystal-splash-crown 3.8s ease-out infinite;
+    animation: crystal-splash-crown 4.8s ease-out infinite;
   }
 
   .discover-ripple-inner {
-    animation: crystal-ripple-1 3.8s ease-out infinite;
+    animation: crystal-ripple-1 4.8s ease-out infinite;
   }
 
   .discover-ripple-outer {
-    animation: crystal-ripple-2 3.8s ease-out infinite;
+    animation: crystal-ripple-2 4.8s ease-out infinite;
   }
 
   .discover-arrow-down {
-    animation: discover-bob 2.4s ease-in-out infinite;
+    animation: discover-bob 2.8s ease-in-out infinite;
   }
 }
 
-@keyframes rim-film-swell {
+@keyframes pendant-meniscus-morph {
   0%, 16% {
     opacity: 0;
-    transform: translateX(-50%) scaleX(0.6) scaleY(0.15);
+    d: path("M 4 0 C 9 0 11.5 0.2 13 0.3 C 13.8 0.38 14.3 0.45 15 0.5 C 16 0.55 17 0.6 18 0.6 C 19 0.6 20 0.55 21 0.5 C 21.7 0.45 22.2 0.38 23 0.3 C 24.5 0.2 27 0 32 0 Z");
   }
   26% {
-    opacity: 0.9;
-    transform: translateX(-50%) scaleX(1.0) scaleY(0.72);
+    opacity: 0.96;
+    d: path("M 2.5 0 C 7.5 0 10.1 1.1 11.2 3.0 C 11.6 3.8 11.6 4.4 11.6 5.2 C 11.6 7.3 14.4 8.6 18 8.6 C 21.6 8.6 24.4 7.3 24.4 5.2 C 24.4 4.4 24.4 3.8 24.8 3.0 C 25.9 1.1 28.5 0 33.5 0 Z");
   }
-  44% {
-    opacity: 0.95;
-    transform: translateX(-50%) scaleX(0.95) scaleY(0.92);
+  38% {
+    opacity: 1;
+    d: path("M 1.5 0 C 8.4 0 11.6 2.5 13.2 6.8 C 13.8 8.5 10.8 10.6 10.8 13.2 C 10.8 17.0 14.0 19.8 18 19.8 C 22.0 19.8 25.2 17.0 25.2 13.2 C 25.2 10.6 22.2 8.5 22.8 6.8 C 24.4 2.5 27.6 0 34.5 0 Z");
   }
-  48% {
-    opacity: 0.82;
-    transform: translateX(-50%) scaleX(0.75) scaleY(0.42);
+  47% {
+    opacity: 1;
+    d: path("M 2.5 0 C 9.6 0 15.6 3.0 16.6 10.6 C 17.0 13.6 10.5 16.6 10.5 20.6 C 10.5 24.9 13.8 28.2 18 28.2 C 22.2 28.2 25.5 24.9 25.5 20.6 C 25.5 16.6 19.0 13.6 19.4 10.6 C 20.4 3.0 26.4 0 33.5 0 Z");
   }
-  52%, 100% {
+  49% {
+    opacity: 0.94;
+    d: path("M 3.5 0 C 9.2 0 13.8 1.6 15.2 4.4 C 16.0 6.0 16.4 6.8 16.8 7.6 C 17.2 8.6 17.5 9.4 18 9.4 C 18.5 9.4 18.8 8.6 19.2 7.6 C 19.6 6.8 20.0 6.0 20.8 4.4 C 22.2 1.6 26.8 0 32.5 0 Z");
+  }
+  53% {
+    opacity: 0.72;
+    d: path("M 4 0 C 9.2 0 12.2 0.5 13.6 1.0 C 14.5 1.4 15.2 1.7 15.8 2.0 C 16.6 2.3 17.3 2.5 18 2.5 C 18.7 2.5 19.4 2.3 20.2 2.0 C 20.8 1.7 21.5 1.4 22.4 1.0 C 23.8 0.5 26.8 0 32 0 Z");
+  }
+  57%, 100% {
     opacity: 0;
-    transform: translateX(-50%) scaleX(0.55) scaleY(0.08);
+    d: path("M 4 0 C 9 0 11.5 0.2 13 0.3 C 13.8 0.38 14.3 0.45 15 0.5 C 16 0.55 17 0.6 18 0.6 C 19 0.6 20 0.55 21 0.5 C 21.7 0.45 22.2 0.38 23 0.3 C 24.5 0.2 27 0 32 0 Z");
   }
 }
 
-@keyframes single-drop-lifecycle {
-  0%, 17% {
+@keyframes pendant-glint-track {
+  0%, 22% {
     opacity: 0;
-    transform: translate(-50%, 0px) scale(0.32, 0.08);
+    transform: translate(0px, 2px) scale(0.5);
   }
-  22% {
-    opacity: 0.78;
-    transform: translate(-50%, 0px) scale(0.84, 0.24);
+  30% {
+    opacity: 0.85;
+    transform: translate(-1px, 4px) scale(0.85);
   }
-  34% {
+  39% {
+    opacity: 0.94;
+    transform: translate(-2px, 11px) scale(1);
+  }
+  47% {
     opacity: 0.96;
-    transform: translate(-50%, 0px) scale(1.04, 0.62);
+    transform: translate(-2.2px, 18px) scale(1.05);
   }
-  45% {
-    opacity: 1;
-    transform: translate(-50%, 1px) scale(0.94, 0.98);
+  48%, 100% {
+    opacity: 0;
+    transform: translate(-2.2px, 18px) scale(0.6);
+  }
+}
+
+@keyframes detached-drop-fall {
+  0%, 47.4% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.95, 1.0);
   }
   48% {
     opacity: 1;
-    transform: translate(-50%, 4px) scale(0.86, 1.14);
+    transform: translate(-50%, 6px) scale(0.94, 1.04);
   }
-  55% {
+  54% {
     opacity: 1;
-    transform: translate(-50%, 10px) scale(0.92, 1.04);
+    transform: translate(-50%, 11px) scale(0.90, 1.12);
   }
-  66% {
+  64% {
     opacity: 1;
-    transform: translate(-50%, 24px) scale(0.94, 1.08);
+    transform: translate(-50%, 23px) scale(0.93, 1.08);
   }
   76% {
     opacity: 1;
-    transform: translate(-50%, 41px) scale(0.95, 1.12);
+    transform: translate(-50%, 40px) scale(0.95, 1.12);
   }
   79% {
-    opacity: 0.85;
+    opacity: 0.86;
     transform: translate(-50%, 45px) scale(1.32, 0.38);
   }
   82%, 100% {

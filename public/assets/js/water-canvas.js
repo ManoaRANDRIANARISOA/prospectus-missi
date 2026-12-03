@@ -237,8 +237,8 @@
         texture2D(u_tex, v_uv - dy).r +
         texture2D(u_tex, v_uv + dy).r
       ) * 0.25;
-      info.g += (avg - info.r) * 1.94;
-      info.g *= 0.990;
+      info.g += (avg - info.r) * 1.86;
+      info.g *= 0.988;
       info.r += info.g;
 
       float edgeDist = min(min(v_uv.x, 1.0 - v_uv.x), min(v_uv.y, 1.0 - v_uv.y));
@@ -397,13 +397,13 @@
 
   function rebuildRenderTargets(viewW, viewH) {
     const aspect = Math.max(0.4, viewW / Math.max(1, viewH));
-    const major = 256;
+    const major = 300;
     if (aspect >= 1) {
       simW = major;
-      simH = Math.max(110, Math.round(major / aspect));
+      simH = Math.max(125, Math.round(major / aspect));
     } else {
       simH = major;
-      simW = Math.max(110, Math.round(major * aspect));
+      simW = Math.max(125, Math.round(major * aspect));
     }
     destroyRenderTarget(rtA);
     destroyRenderTarget(rtB);
@@ -535,9 +535,9 @@
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
-  // Initial ambient droplets for lively water sensation at landing
-  addDrop(0.28, 0.62, 0.032, 0.078);
-  addDrop(0.74, 0.42, 0.028, -0.068);
+  // Initial calm ambient droplets at landing
+  addDrop(0.28, 0.62, 0.036, 0.056);
+  addDrop(0.74, 0.42, 0.032, -0.048);
 
   // Pointer interaction: smooth continuous trail queued cleanly per animation frame
   function clientToNorm(cx, cy) {
@@ -572,7 +572,7 @@
       y0: lastClientY,
       x1: pt.x,
       y1: pt.y,
-      speed: Math.min(dist * 45.0, 1.0)
+      speed: Math.min(dist * 38.0, 1.0)
     });
     if (queuedSegments.length > 6) queuedSegments.shift();
 
@@ -584,15 +584,15 @@
   window.addEventListener('pointerdown', (e) => {
     const pt = clientToNorm(e.clientX, e.clientY);
     if (!pt) return;
-    addDrop(pt.x, pt.y, 0.030, -0.095);
+    addDrop(pt.x, pt.y, 0.034, -0.072);
   }, { passive: true });
 
-  // Gentle idle water droplets so the surface breathes lightly without noise
+  // Peaceful infrequent droplets so the surface stays calmly alive
   let ambientTimer = setInterval(() => {
     if (!pausedByVisibility && !document.hidden && activeFramesLeft < 60) {
-      addDrop(0.15 + Math.random() * 0.7, 0.22 + Math.random() * 0.56, 0.026, -0.055);
+      addDrop(0.15 + Math.random() * 0.7, 0.22 + Math.random() * 0.56, 0.030, -0.042);
     }
-  }, 4800);
+  }, 7200);
 
   function tick(ts) {
     if (pausedByVisibility || document.hidden) {
@@ -607,23 +607,20 @@
     if (queuedSegments.length > 0) {
       for (let i = 0; i < queuedSegments.length; i++) {
         const seg = queuedSegments[i];
-        const strength = 0.022 + seg.speed * 0.028;
-        const radius = 0.017 + seg.speed * 0.007;
+        const strength = 0.015 + seg.speed * 0.018;
+        const radius = 0.022 + seg.speed * 0.008;
         addWake(seg.x0, seg.y0, seg.x1, seg.y1, radius, strength);
       }
       queuedSegments.length = 0;
     }
 
-    // Two wave steps per 60fps tick -> light, lively water speed rather than viscous oil
-    stepAccumulator += dt * 120.0;
+    // Serene unhurried water cadence (~52 wave steps/sec) instead of agitated ripples
+    stepAccumulator += dt * 52.0;
     let substeps = 0;
-    while (stepAccumulator >= 0.85 && substeps < 3) {
+    while (stepAccumulator >= 0.9 && substeps < 2) {
       stepSimulation();
       stepAccumulator -= 1.0;
       substeps++;
-    }
-    if (substeps === 0 && activeFramesLeft > 0) {
-      stepSimulation();
     }
     updateNormals();
 
@@ -697,9 +694,9 @@
         const nx = (sRect.left + sRect.width * 0.5 - cRect.left) / cRect.width;
         const ny = 1.0 - (sRect.bottom - cRect.top) / cRect.height;
         if (nx > 0.05 && nx < 0.95 && ny > 0.05 && ny < 0.95) {
-          addDrop(nx, ny, 0.028, -0.072);
+          addDrop(nx, ny, 0.032, -0.056);
         }
-      }, 2888);
+      }, 3696);
     };
     scheduleImpact();
     dropEl.addEventListener('animationiteration', scheduleImpact, { passive: true });
