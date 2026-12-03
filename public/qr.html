@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kit QR Code Événementiel &amp; Affiche A4 | Missi Innovation</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/missi_favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/intl.css">
+  <style>
+    :root {
+      --qr-ink: #2A1C16;
+      --qr-brown: #3B2820;
+      --qr-copper: #7B533E;
+      --qr-sand: #EDE4D8;
+      --qr-lin: #F6F1E9;
+      --qr-card: #FFFFFF;
+      --qr-border: #DDD2C4;
+    }
+
+    body {
+      background: var(--qr-lin);
+      color: var(--qr-brown);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+    }
+
+    .qr-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .qr-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--qr-border);
+    }
+
+    .qr-title-wrap h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      color: var(--qr-ink);
+      margin: 0.25rem 0 0.2rem;
+      line-height: 1.15;
+    }
+
+    .qr-title-wrap p {
+      margin: 0;
+      color: #6B574B;
+      font-size: 0.92rem;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .qr-panel {
+      background: var(--qr-card);
+      border: 1px solid var(--qr-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 26px rgba(59, 40, 32, 0.06);
+    }
+
+    .qr-section-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--qr-copper);
+      margin-bottom: 0.65rem;
+    }
+
+    .qr-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .qr-preset-btn {
+      text-align: left;
+      padding: 0.72rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--qr-border);
+      background: #FCF9F4;
+      color: var(--qr-brown);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .qr-preset-btn:hover {
+      border-color: var(--qr-copper);
+      background: #F7EFE5;
+    }
+
+    .qr-preset-btn.is-active {
+      border-color: var(--qr-copper);
+      background: #EFE4D6;
+      box-shadow: inset 0 0 0 1px var(--qr-copper);
+    }
+
+    .qr-preset-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--qr-ink);
+    }
+
+    .qr-preset-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: #6B574B;
+      margin-top: 2px;
+    }
+
+    .qr-field {
+      margin-bottom: 1rem;
+    }
+
+    .qr-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--qr-brown);
+    }
+
+    .qr-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--qr-border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.88rem;
+      background: #FCF9F4;
+      color: var(--qr-ink);
+    }
+
+    .qr-input-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+    }
+
+    .qr-url-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .copy-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-inline-size: 42px;
+      min-block-size: 40px;
+      padding: 0 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--qr-copper);
+      background: var(--qr-copper);
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #613F2E;
+    }
+
+    .copy-btn .icon-check {
+      display: none;
+    }
+
+    .copy-btn[data-copied] .icon-copy {
+      display: none;
+    }
+
+    .copy-btn[data-copied] .icon-check {
+      display: inline-block;
+    }
+
+    .copy-tip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      right: 0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--qr-ink);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .copy-btn[data-copied] + .copy-tip,
+    .copy-btn[data-failed] + .copy-tip {
+      opacity: 1;
+    }
+
+    .qr-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: #5C463B;
+      cursor: pointer;
+    }
+
+    .qr-checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--qr-copper);
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Carte Chevalet / Affiche A4 */
+    .qr-poster {
+      background: #FFFFFF;
+      border: 2px solid var(--qr-border);
+      border-radius: 22px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 12px 34px rgba(59, 40, 32, 0.08);
+    }
+
+    .qr-poster-logo {
+      display: inline-block;
+      margin-bottom: 0.9rem;
+    }
+
+    .qr-poster-kicker {
+      display: inline-block;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      background: #F4ECE2;
+      color: var(--qr-copper);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.7rem;
+    }
+
+    .qr-poster h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.48rem;
+      color: var(--qr-ink);
+      margin: 0 0 0.45rem;
+      line-height: 1.2;
+    }
+
+    .qr-poster-sub {
+      color: #6B574B;
+      font-size: 0.9rem;
+      margin: 0 auto 1.35rem;
+      max-width: 36ch;
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 2px solid #E5D9CA;
+      box-shadow: 0 6px 20px rgba(59, 40, 32, 0.07);
+    }
+
+    .qr-frame svg {
+      width: 248px;
+      height: 248px;
+      display: block;
+    }
+
+    .qr-scan-cta {
+      margin: 1.1rem 0 0.35rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--qr-copper);
+    }
+
+    .qr-readable-url {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: #6B574B;
+      word-break: break-all;
+      margin: 0;
+    }
+
+    .qr-poster-foot {
+      margin-top: 1.35rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--qr-border);
+      display: flex;
+      justify-content: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: #6B574B;
+    }
+
+    /* Plein écran stand */
+    .qr-fullscreen-modal {
+      border: none;
+      padding: 1.5rem;
+      background: var(--qr-lin);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    .qr-fullscreen-modal::backdrop {
+      background: rgba(42, 28, 22, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    @media (max-width: 900px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-presets {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .qr-header,
+      .qr-controls-col,
+      .qr-no-print {
+        display: none !important;
+      }
+      .qr-shell {
+        max-width: none;
+        padding: 0;
+      }
+      .qr-grid {
+        display: block;
+      }
+      .qr-poster {
+        border: 2px solid #C8A282;
+        box-shadow: none;
+        padding: 28mm 18mm;
+        border-radius: 14px;
+      }
+      .qr-poster h2 {
+        font-size: 24pt;
+      }
+      .qr-poster-sub {
+        font-size: 12pt;
+      }
+      .qr-frame svg {
+        width: 95mm;
+        height: 95mm;
+      }
+      .qr-scan-cta {
+        font-size: 13pt;
+      }
+      .qr-readable-url {
+        font-size: 10pt;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="qr-shell">
+    <header class="qr-header">
+      <div class="qr-title-wrap">
+        <a href="/" style="display:inline-block;">
+          <img src="/assets/img/brand/missi-logo-horizontal.svg" alt="Missi Innovation" width="128" height="42">
+        </a>
+        <h1>Kit QR Code Événementiel &amp; Salon</h1>
+        <p>Générateur vectoriel sans expiration (niveau de correction H) prêt pour kakemono, carte de visite, affiche A4 ou scan sur stand.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="/" class="btn btn-secondary">Portail International</a>
+        <a href="/mg" class="btn btn-primary">Portail Madagascar</a>
+      </div>
+    </header>
+
+    <main class="qr-grid">
+      <section class="qr-panel qr-controls-col" aria-label="Paramètres du QR Code">
+        <span class="qr-section-label">1. Choisir la destination du scan</span>
+        <div class="qr-presets" id="qr-presets">
+          <button type="button" class="qr-preset-btn is-active"
+            data-url="https://missi-innovation.web.app/mg"
+            data-kicker="Madagascar • Progiciels &amp; Services IT"
+            data-headline="Équipez et sécurisez votre établissement de A à Z"
+            data-sub="Progiciels hors-ligne, matériel caisse, sites web SEO &amp; assistance sur site sous 48h.">
+            <strong>Portail Madagascar (/mg)</strong>
+            <span>Salons locaux, écoles, hôtels &amp; PME</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/"
+            data-kicker="Europe &amp; International • Partenaire A à Z"
+            data-headline="Logiciels, Sites SEO, Automatisation &amp; SAV E-commerce"
+            data-sub="Développement dès 25 €/h &amp; SAV / Community Management dès 8 €/h.">
+            <strong>Portail International FR (/)</strong>
+            <span>Événements B2B francophones &amp; e-commerce</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/configurateur"
+            data-kicker="Simulateur Instantané"
+            data-headline="Estimez votre solution sur-mesure en 1 minute"
+            data-sub="Sélectionnez vos modules métier et obtenez un devis PDF immédiatement.">
+            <strong>Configurateur de Devis</strong>
+            <span>Scan rapide pour chiffrer un besoin</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/web/site-vitrine"
+            data-kicker="Présence Web &amp; Visibilité Google"
+            data-headline="Site Web Connecté &amp; Référencement SEO inclus"
+            data-sub="Hébergement Google Cloud 0 Ar/mois, fiche Maps &amp; WhatsApp direct.">
+            <strong>Offre Site Web &amp; SEO</strong>
+            <span>Prospects cherchant un site visible sur Google</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/hotellerie/presentation-visuelle"
+            data-kicker="Hôtellerie &amp; Restauration • ResiPro"
+            data-headline="Pilotez chambres, bar, cuisine &amp; caisse hors-ligne"
+            data-sub="Démonstration interactive des 10 écrans ResiPro Suite.">
+            <strong>Hôtellerie — ResiPro</strong>
+            <span>Salons tourisme &amp; hôteliers-restaurateurs</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/education/presentation-visuelle"
+            data-kicker="Écoles, Lycées &amp; Pédagogies • Study Agent"
+            data-headline="Gestion scolaire, écolages &amp; bulletins hors-ligne"
+            data-sub="Adaptable MEN, Lycées Français AEFE, Anglophone, Freinet &amp; Montessori.">
+            <strong>Éducation — Study Agent</strong>
+            <span>Directions d'écoles et établissements privés</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://missi-innovation.web.app/en"
+            data-kicker="Global B2B Partner • End-to-End"
+            data-headline="Custom Software, SEO Websites &amp; Customer Ops"
+            data-sub="Engineering from €25/hr and outsourced e-commerce support from €8/hr.">
+            <strong>International Portal (/en)</strong>
+            <span>English-speaking partners &amp; founders</span>
+          </button>
+          <button type="button" class="qr-preset-btn"
+            data-url="https://wa.me/261347151789?text=Bonjour%20Missi%20Innovation%2C%20rencontr%C3%A9%20lors%20d%27un%20%C3%A9v%C3%A9nement%2C%20je%20souhaite%20%C3%A9changer."
+            data-kicker="Contact Instantané"
+            data-headline="Discutons de votre projet sur WhatsApp"
+            data-sub="Scannez pour démarrer directement la conversation avec l'équipe Missi.">
+            <strong>WhatsApp Direct Événement</strong>
+            <span>Capture immédiate de leads sur stand</span>
+          </button>
+        </div>
+
+        <span class="qr-section-label">2. Personnaliser le lien &amp; le texte imprimé</span>
+        <div class="qr-field">
+          <label for="qr-custom-url">URL cible du QR Code</label>
+          <div class="qr-url-row">
+            <input id="qr-custom-url" class="qr-input qr-input-mono" type="url"
+              value="https://missi-innovation.web.app/mg">
+            <span class="copy-wrap">
+              <button type="button" class="copy-btn" command="--copy" commandfor="qr-custom-url"
+                aria-label="Copier le lien complet du QR code">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Copier</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </div>
+
+        <label class="qr-checkbox-row">
+          <input id="qr-utm-toggle" type="checkbox" checked>
+          <span>Ajouter le marqueur de suivi événement (<code>?utm_source=evenement&amp;utm_medium=qr</code>)</span>
+        </label>
+
+        <div class="qr-field">
+          <label for="qr-headline-input">Titre affiché sur l'affiche / carte</label>
+          <input id="qr-headline-input" class="qr-input" type="text"
+            value="Équipez et sécurisez votre établissement de A à Z">
+        </div>
+
+        <div class="qr-field">
+          <label for="qr-sub-input">Sous-titre descriptif</label>
+          <input id="qr-sub-input" class="qr-input" type="text"
+            value="Progiciels hors-ligne, matériel caisse, sites web SEO &amp; assistance sur site sous 48h.">
+        </div>
+
+        <div class="qr-actions">
+          <button id="btn-download-svg" type="button" class="btn btn-primary">Télécharger SVG (Vectoriel)</button>
+          <button id="btn-download-png" type="button" class="btn btn-secondary">Télécharger PNG HD (1200 px)</button>
+          <button id="btn-print-a4" type="button" class="btn btn-primary">Imprimer Affiche A4</button>
+          <button id="btn-fullscreen" type="button" class="btn btn-secondary">Afficher en Plein Écran</button>
+        </div>
+      </section>
+
+      <section class="qr-poster-col" aria-label="Aperçu prêt à imprimer">
+        <article id="qr-poster-card" class="qr-poster">
+          <div class="qr-poster-logo">
+            <img src="/assets/img/brand/missi-logo-horizontal.svg" alt="Missi Innovation" width="132" height="44">
+          </div>
+          <div>
+            <span id="qr-poster-kicker" class="qr-poster-kicker">Madagascar &bull; Progiciels &amp; Services IT</span>
+          </div>
+          <h2 id="qr-poster-headline">Équipez et sécurisez votre établissement de A à Z</h2>
+          <p id="qr-poster-sub" class="qr-poster-sub">
+            Progiciels hors-ligne, matériel caisse, sites web SEO &amp; assistance sur site sous 48h.
+          </p>
+          <div id="qr-svg-frame" class="qr-frame" aria-label="Code QR scannable Missi Innovation"></div>
+          <p class="qr-scan-cta">Scannez avec l'appareil photo de votre téléphone</p>
+          <p id="qr-display-url" class="qr-readable-url"></p>
+          <div class="qr-poster-foot">
+            <span>WhatsApp : +261 34 71 517 89</span>
+            <span>missiinnovation@gmail.com</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="qr-fs-dialog" class="qr-fullscreen-modal" closedby="any" aria-label="QR Code Plein Écran">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <strong style="font-family:'Bricolage Grotesque',sans-serif; font-size:1.05rem;">Mode Stand Événement</strong>
+      <button id="qr-fs-close" type="button" class="btn btn-secondary" style="padding:0.4rem 0.85rem;">Fermer</button>
+    </div>
+    <div id="qr-fs-body"></div>
+  </dialog>
+
+  <script src="/assets/js/qrcode-gen.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const urlInput = document.getElementById('qr-custom-url');
+      const utmToggle = document.getElementById('qr-utm-toggle');
+      const headlineInput = document.getElementById('qr-headline-input');
+      const subInput = document.getElementById('qr-sub-input');
+      const kickerEl = document.getElementById('qr-poster-kicker');
+      const headlineEl = document.getElementById('qr-poster-headline');
+      const subEl = document.getElementById('qr-poster-sub');
+      const displayUrlEl = document.getElementById('qr-display-url');
+      const frameEl = document.getElementById('qr-svg-frame');
+      const fsDialog = document.getElementById('qr-fs-dialog');
+      const fsBody = document.getElementById('qr-fs-body');
+
+      let currentSvgString = '';
+      let baseUrlRaw = urlInput.value.trim();
+
+      function buildFinalUrl(raw) {
+        const clean = (raw || 'https://missi-innovation.web.app/mg').trim();
+        if (!utmToggle.checked || clean.startsWith('https://wa.me/')) return clean;
+        try {
+          const u = new URL(clean);
+          u.searchParams.set('utm_source', 'evenement');
+          u.searchParams.set('utm_medium', 'qr');
+          return u.toString();
+        } catch {
+          return clean;
+        }
+      }
+
+      function generateVectorQrSvg(text) {
+        const qr = window.qrcode(0, 'H');
+        qr.addData(text);
+        qr.make();
+        const count = qr.getModuleCount();
+        const quiet = 2;
+        const size = count + quiet * 2;
+        const rects = [];
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              rects.push(`<rect x="${c + quiet}" y="${r + quiet}" width="1.02" height="1.02" rx="0.16" fill="#2A1C16"/>`);
+            }
+          }
+        }
+        // Embedded Missi Innovation badge strictly <= 17% width (safe inside ECC Level H 30% margin)
+        const badgeSize = Math.round(size * 0.17);
+        const badgePos = (size - badgeSize) / 2;
+        const pad = badgeSize * 0.14;
+        const inner = badgePos + pad;
+        const iw = badgeSize - pad * 2;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="geometricPrecision" role="img" aria-label="QR Code vers ${text.replace(/"/g, '&quot;')}">
+  <rect width="${size}" height="${size}" fill="#FFFFFF"/>
+  ${rects.join('')}
+  <rect x="${badgePos.toFixed(2)}" y="${badgePos.toFixed(2)}" width="${badgeSize}" height="${badgeSize}" rx="${(badgeSize * 0.24).toFixed(2)}" fill="#FFFFFF" stroke="#E5D9CA" stroke-width="0.35"/>
+  <g transform="translate(${inner.toFixed(2)} ${inner.toFixed(2)}) scale(${(iw / 64).toFixed(4)})">
+    <path d="M12 46 V24 C12 18 17 14 23 14 C28 14 31 17 32 22 C33 17 36 14 41 14 C47 14 52 18 52 24 V46" stroke="#3B2820" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+    <circle cx="22.5" cy="9" r="3.4" fill="#7B533E"/>
+    <circle cx="41.5" cy="9" r="3.4" fill="#7B533E"/>
+  </g>
+</svg>`;
+      }
+
+      function renderAll() {
+        const finalUrl = buildFinalUrl(baseUrlRaw);
+        urlInput.value = finalUrl;
+        displayUrlEl.textContent = finalUrl.replace(/^https:\/\//, '');
+        headlineEl.textContent = headlineInput.value || 'Missi Innovation';
+        subEl.textContent = subInput.value || '';
+        currentSvgString = generateVectorQrSvg(finalUrl);
+        frameEl.innerHTML = currentSvgString;
+      }
+
+      document.getElementById('qr-presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.qr-preset-btn');
+        if (!btn) return;
+        document.querySelectorAll('.qr-preset-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        baseUrlRaw = btn.dataset.url;
+        kickerEl.textContent = btn.dataset.kicker;
+        headlineInput.value = btn.dataset.headline;
+        subInput.value = btn.dataset.sub;
+        renderAll();
+      });
+
+      urlInput.addEventListener('input', () => {
+        baseUrlRaw = urlInput.value;
+        const cleanUrl = baseUrlRaw.trim() || 'https://missi-innovation.web.app/mg';
+        displayUrlEl.textContent = cleanUrl.replace(/^https?:\/\//, '');
+        currentSvgString = generateVectorQrSvg(cleanUrl);
+        frameEl.innerHTML = currentSvgString;
+      });
+      utmToggle.addEventListener('change', renderAll);
+      headlineInput.addEventListener('input', renderAll);
+      subInput.addEventListener('input', renderAll);
+
+      document.getElementById('btn-download-svg').addEventListener('click', () => {
+        const blob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'missi-innovation-qr.svg';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      });
+
+      document.getElementById('btn-download-png').addEventListener('click', () => {
+        const img = new Image();
+        const svgBlob = new Blob([currentSvgString], { type: 'image/svg+xml;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1200;
+          canvas.height = 1200;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 1200, 1200);
+          ctx.drawImage(img, 60, 60, 1080, 1080);
+          URL.revokeObjectURL(blobUrl);
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'missi-innovation-qr-hd.png';
+          a.click();
+        };
+        img.src = blobUrl;
+      });
+
+      document.getElementById('btn-print-a4').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        const clone = document.getElementById('qr-poster-card').cloneNode(true);
+        clone.removeAttribute('id');
+        fsBody.innerHTML = '';
+        fsBody.appendChild(clone);
+        fsDialog.showModal();
+      });
+      document.getElementById('qr-fs-close').addEventListener('click', () => fsDialog.close());
+
+      // Copy button implementation following modern-web-guidance copy-button spec
+      const copyTimers = new WeakMap();
+      let lastAnnouncement = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          prev?.focus({ preventScroll: true });
+        }
+      }
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Lien copié' : 'Échec copie';
+        if (message === lastAnnouncement) message += '\u00A0';
+        lastAnnouncement = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      async function runCopy(button, target) {
+        const text = target.matches('input, textarea') ? target.value.trim() : target.innerText.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Clipboard unavailable');
+          }
+          reportCopy(button, true);
+        } catch {
+          if (legacyCopy(text)) {
+            reportCopy(button, true);
+          } else {
+            reportCopy(button, false);
+          }
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command && event.command.startsWith('--copy')) {
+            runCopy(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command^="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) runCopy(button, target);
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+
+</html>

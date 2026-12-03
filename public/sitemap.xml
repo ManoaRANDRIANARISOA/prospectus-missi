@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://missi-innovation.web.app/en"/>
     <xhtml:link rel="alternate" hreflang="fr-MG" href="https://missi-innovation.web.app/mg"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://missi-innovation.web.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://missi-innovation.web.app/en"/>
     <xhtml:link rel="alternate" hreflang="fr-MG" href="https://missi-innovation.web.app/mg"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://missi-innovation.web.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -27,31 +27,31 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://missi-innovation.web.app/en"/>
     <xhtml:link rel="alternate" hreflang="fr-MG" href="https://missi-innovation.web.app/mg"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://missi-innovation.web.app/"/>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/configurateur</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/services/prestations-sur-mesure-et-securite</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/hotellerie/presentation-visuelle</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/hotellerie/resipro</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -69,27 +69,27 @@
   </url>
   <url>
     <loc>https://missi-innovation.web.app/education/presentation-visuelle</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/education/study-agent-freinet</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/education/study-agent-montessori</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/web/site-vitrine</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://missi-innovation.web.app/education/homeschooling-pwa</loc>

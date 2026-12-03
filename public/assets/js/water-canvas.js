@@ -696,7 +696,7 @@
         if (nx > 0.05 && nx < 0.95 && ny > 0.05 && ny < 0.95) {
           addDrop(nx, ny, 0.032, -0.056);
         }
-      }, 3696);
+      }, 3036);
     };
     scheduleImpact();
     dropEl.addEventListener('animationiteration', scheduleImpact, { passive: true });
