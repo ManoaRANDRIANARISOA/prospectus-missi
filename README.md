@@ -1,6 +1,16 @@
-# Missi Innovation — Portail des Solutions Métiers & Dossiers Commerciaux
+# Missi Innovation — Portail Officiel, Services B2B & Progiciels Métiers
 
-Ce projet regroupe l'ensemble des catalogues officiels, propositions commerciales segmentées, fiches prospectus et guides techniques de **Missi Innovation** pour la suite logicielle **Study Agent Pro**, **ResiPro** et les offres partenaires.
+> **Site officiel :** [https://missi-innovation.web.app/](https://missi-innovation.web.app/) &bull; **English :** [/en](https://missi-innovation.web.app/en) &bull; **Madagascar :** [/mg](https://missi-innovation.web.app/mg)
+
+Partenaire technologique & opérationnel de **A à Z** basé à Antananarivo (UTC+3), à destination des entreprises en **France / Europe / International** et à **Madagascar** :
+
+- **Portail International (FR / EN)** : [https://missi-innovation.web.app/](https://missi-innovation.web.app/) &bull; [https://missi-innovation.web.app/en](https://missi-innovation.web.app/en) — Développement logiciel & web sur-mesure (dès 25 €/h), automatisation IA, et externalisation Service Client / SAV e-commerce (mailing, community management, Trustpilot, litiges & rétrofacturations dès 8 €/h).
+- **Portail Madagascar (/mg)** : [https://missi-innovation.web.app/mg](https://missi-innovation.web.app/mg) — Progiciels hors-ligne, matériel caisse, sécurisation box fibre et accompagnement sur site sous 48h.
+- **Sites Web & Référencement SEO** : [https://missi-innovation.web.app/web/site-vitrine](https://missi-innovation.web.app/web/site-vitrine) — Sites rapides optimisés SEO Google (Schema.org, Google Maps, hébergement Cloud 0 Ar/mois).
+- **Study Agent Pro (Éducation)** : [https://missi-innovation.web.app/education/presentation-visuelle](https://missi-innovation.web.app/education/presentation-visuelle) — Également en éditions [Freinet](https://missi-innovation.web.app/education/study-agent-freinet), [Montessori](https://missi-innovation.web.app/education/study-agent-montessori) et [Study Home](https://missi-innovation.web.app/education/homeschooling-pwa).
+- **ResiPro Suite (Hôtellerie & Resto)** : [https://missi-innovation.web.app/hotellerie/presentation-visuelle](https://missi-innovation.web.app/hotellerie/presentation-visuelle) &bull; [Dossier A4](https://missi-innovation.web.app/hotellerie/resipro)
+- **ERP Société & TourAgent Pro** : [ERP PME](https://missi-innovation.web.app/entreprises/erp-societe) &bull; [Tour-Opérateurs](https://missi-innovation.web.app/tourisme/tour-operator) &bull; [Services IT & Sécurité](https://missi-innovation.web.app/services/prestations-sur-mesure-et-securite)
+- **Configurateur de devis en ligne** : [https://missi-innovation.web.app/configurateur](https://missi-innovation.web.app/configurateur)
 
 ---
 
